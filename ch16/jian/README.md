@@ -3,7 +3,7 @@
 데이터: `bank`의 `accounts`·`transactions`, 2026년 7~11월 /
 도구: MySQL 8.4, gpt-6.2-sol·gemini-3.8-flash
 
-포트폴리오 한 장 틀(`../portfolio-template.md`)을 채운 예예요.
+포트폴리오 한 장(`../portfolio-template.md`)이 링크하는 전체 기록의 예예요.
 
 ## 1. 질문
 

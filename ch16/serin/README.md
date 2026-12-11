@@ -3,7 +3,7 @@
 데이터: `shop`의 `customers`·`orders`, 2026년 7월 1일~11월 30일 /
 도구: MySQL 8.4, gpt-6.2-sol·gemini-3.8-flash
 
-포트폴리오 한 장 틀(`../portfolio-template.md`)을 채운 예예요. 첫 구매 후 30일 재구매 코호트를 사전 점검한 뒤
+포트폴리오 한 장(`../portfolio-template.md`)이 링크하는 전체 기록의 예예요. 첫 구매 후 30일 재구매 코호트를 사전 점검한 뒤
 골랐어요(아래 '사전 점검').
 
 ## 1. 질문

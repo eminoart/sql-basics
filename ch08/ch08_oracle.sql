@@ -109,7 +109,7 @@ SELECT TO_CHAR(txn_at, 'YYYY-MM-DD HH24:MI:SS') AS full_time,
 FROM transactions
 WHERE txn_id = 4435;
 
--- 그래서 '그날'을 = 로 찾으면 0행이에요.
+-- 그래서 '그날'을 = 로 세면 0건이에요(결과는 1행, 값 0).
 -- 예측: 1행 / 실제: 1행 (0)
 SELECT COUNT(*) AS txn_count
 FROM transactions
