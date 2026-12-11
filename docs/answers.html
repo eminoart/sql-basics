@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12장 해설 — SQL 개념부터 SQLD·코딩테스트까지</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="series">✦ 비전공 AI 개발</div>
+  <h1>12장 SQLD 실전 1회분 해설</h1>
+  <p class="sub">책 12장 문제지를 90분 안에 다 푼 뒤에 여세요. 정답표가 가까이 있어요.</p>
+</header>
+<nav class="tabs"><a href="index.html">실습 안내</a><a href="play.html">바로 쳐 보기</a><a class="on" href="answers.html">12장 해설</a><a href="https://github.com/eminoart/sql-basics">예제 저장소</a></nav>
+<main class="doc">
+<p class="note">이 쪽은 예제 묶음 <a href="https://github.com/eminoart/sql-basics/blob/main/ch12/answers.md"><code>ch12/answers.md</code></a>와 같은 내용이에요. 본문에 나오는 <code>exam_check.sql</code>·<code>test/exam_check_mysql.sql</code>은 <a href="https://github.com/eminoart/sql-basics/tree/main/ch12"><code>ch12/</code> 폴더</a>에 있어요.</p>
+<p>받는 파일이에요. 답안지·채점표·정답·해설·빈 기록 표가 들어 있어요.
+풀기 전에는 열지 마세요. 답안지와 정답표가 가까이 있어요.</p>
+<p><code>exam.md</code>를 90분 안에 종이에 풀고, 이 파일 순서대로 써요.</p>
+<ol>
+<li>종이에 적어 둔 답을 <strong>답안지</strong>에 옮겨요.</li>
+<li><strong>정답표</strong>로 채점하고 <strong>채점표</strong>에서 과락을 확인해요.</li>
+<li>틀린 문항이 ■ 문항(문제지 제목에 ■, 실행해서 확인할 수 있는
+   문항)이면 <code>exam_check.sql</code>에서 같은 번호의 ■ 표시를 찾아
+   Oracle에서 실행해요. 해설의 '실행' 줄은 이 책 검증 환경의 실제
+   결과예요.</li>
+<li><strong>기록 표</strong>에 내 답, 내 예측, 실행 결과, 함정 이름을 적어요.</li>
+</ol>
+<h2>답안지</h2>
+<table>
+<thead>
+<tr>
+<th>번호</th>
+<th>답</th>
+<th>번호</th>
+<th>답</th>
+<th>번호</th>
+<th>답</th>
+<th>번호</th>
+<th>답</th>
+<th>번호</th>
+<th>답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td></td>
+<td>11</td>
+<td></td>
+<td>21</td>
+<td></td>
+<td>31</td>
+<td></td>
+<td>41</td>
+<td></td>
+</tr>
+<tr>
+<td>02</td>
+<td></td>
+<td>12</td>
+<td></td>
+<td>22</td>
+<td></td>
+<td>32</td>
+<td></td>
+<td>42</td>
+<td></td>
+</tr>
+<tr>
+<td>03</td>
+<td></td>
+<td>13</td>
+<td></td>
+<td>23</td>
+<td></td>
+<td>33</td>
+<td></td>
+<td>43</td>
+<td></td>
+</tr>
+<tr>
+<td>04</td>
+<td></td>
+<td>14</td>
+<td></td>
+<td>24</td>
+<td></td>
+<td>34</td>
+<td></td>
+<td>44</td>
+<td></td>
+</tr>
+<tr>
+<td>05</td>
+<td></td>
+<td>15</td>
+<td></td>
+<td>25</td>
+<td></td>
+<td>35</td>
+<td></td>
+<td>45</td>
+<td></td>
+</tr>
+<tr>
+<td>06</td>
+<td></td>
+<td>16</td>
+<td></td>
+<td>26</td>
+<td></td>
+<td>36</td>
+<td></td>
+<td>46</td>
+<td></td>
+</tr>
+<tr>
+<td>07</td>
+<td></td>
+<td>17</td>
+<td></td>
+<td>27</td>
+<td></td>
+<td>37</td>
+<td></td>
+<td>47</td>
+<td></td>
+</tr>
+<tr>
+<td>08</td>
+<td></td>
+<td>18</td>
+<td></td>
+<td>28</td>
+<td></td>
+<td>38</td>
+<td></td>
+<td>48</td>
+<td></td>
+</tr>
+<tr>
+<td>09</td>
+<td></td>
+<td>19</td>
+<td></td>
+<td>29</td>
+<td></td>
+<td>39</td>
+<td></td>
+<td>49</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td></td>
+<td>20</td>
+<td></td>
+<td>30</td>
+<td></td>
+<td>40</td>
+<td></td>
+<td>50</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>01~10은 1과목, 11~50은 2과목이에요.</p>
+<h2>채점표</h2>
+<p>문항마다 2점이에요. 합격은 총점 60점 이상이고, 과목마다 40% 미만이면
+과락이에요(공식 안내). 아래 8점·32점은 40%를 계산한 값이에요.</p>
+<table>
+<thead>
+<tr>
+<th>과목</th>
+<th>문항</th>
+<th>맞힌 수</th>
+<th>점수(맞힌 수 × 2)</th>
+<th>과락선(미만이면 불합격)</th>
+<th>과락?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1과목 데이터 모델링의 이해</td>
+<td>01~10</td>
+<td></td>
+<td></td>
+<td>8점(4문항)</td>
+<td></td>
+</tr>
+<tr>
+<td>2과목 SQL 기본 및 활용</td>
+<td>11~50</td>
+<td></td>
+<td></td>
+<td>32점(16문항)</td>
+<td></td>
+</tr>
+<tr>
+<td>합계</td>
+<td>50</td>
+<td></td>
+<td></td>
+<td>합격선 60점(30문항)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>총점이 60점 이상이어도 한 과목이라도 과락이면 불합격이에요. 예를 들어
+  1과목 3문항(6점)과 2과목 30문항(60점)이면 66점이지만 1과목 과락이에요.</li>
+<li>시간: 90분 ÷ 50문항 = 문항당 평균 1.8분(계산값).</li>
+</ul>
+<h2>정답표</h2>
+<table>
+<thead>
+<tr>
+<th>번호</th>
+<th>정답</th>
+<th>유형</th>
+<th>함정 이름</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12-01</td>
+<td>②</td>
+<td>설명</td>
+<td>[모델링 단계 뒤바꿈]</td>
+</tr>
+<tr>
+<td>12-02</td>
+<td>④</td>
+<td>설명</td>
+<td>[엔터티와 속성 혼동]</td>
+</tr>
+<tr>
+<td>12-03</td>
+<td>③</td>
+<td>설명</td>
+<td>[파생 속성]</td>
+</tr>
+<tr>
+<td>12-04</td>
+<td>①</td>
+<td>설명</td>
+<td>[식별·비식별 관계]</td>
+</tr>
+<tr>
+<td>12-05</td>
+<td>③</td>
+<td>■ 결과</td>
+<td>[최소성]</td>
+</tr>
+<tr>
+<td>12-06</td>
+<td>①</td>
+<td>설명</td>
+<td>[단일 키 제2정규형]</td>
+</tr>
+<tr>
+<td>12-07</td>
+<td>④</td>
+<td>설명</td>
+<td>[N:M 행 수]</td>
+</tr>
+<tr>
+<td>12-08</td>
+<td>②</td>
+<td>설명</td>
+<td>[트랜잭션 쪼개기]</td>
+</tr>
+<tr>
+<td>12-09</td>
+<td>①</td>
+<td>■ 결과</td>
+<td>[AVG와 NULL]</td>
+</tr>
+<tr>
+<td>12-10</td>
+<td>④</td>
+<td>설명</td>
+<td>[인조식별자 중복]</td>
+</tr>
+<tr>
+<td>12-11</td>
+<td>③</td>
+<td>설명</td>
+<td>[TRUNCATE는 DDL]</td>
+</tr>
+<tr>
+<td>12-12</td>
+<td>①</td>
+<td>■ 결과</td>
+<td>[DISTINCT와 NULL]</td>
+</tr>
+<tr>
+<td>12-13</td>
+<td>④</td>
+<td>■ 오류</td>
+<td>[WHERE에 별칭]</td>
+</tr>
+<tr>
+<td>12-14</td>
+<td>②</td>
+<td>■ 결과</td>
+<td>[빈 문자열 NULL]</td>
+</tr>
+<tr>
+<td>12-15</td>
+<td>①</td>
+<td>■ 결과</td>
+<td>[음수 반올림]</td>
+</tr>
+<tr>
+<td>12-16</td>
+<td>③</td>
+<td>■ 결과</td>
+<td>[DATE 안의 시각]</td>
+</tr>
+<tr>
+<td>12-17</td>
+<td>②</td>
+<td>■ 결과</td>
+<td>[NULLIF·NVL 세기]</td>
+</tr>
+<tr>
+<td>12-18</td>
+<td>④</td>
+<td>■ 결과</td>
+<td>[CASE 첫 WHEN]</td>
+</tr>
+<tr>
+<td>12-19</td>
+<td>③</td>
+<td>■ 결과</td>
+<td>[같지 않음과 NULL]</td>
+</tr>
+<tr>
+<td>12-20</td>
+<td>①</td>
+<td>■ 결과</td>
+<td>[LIKE 한 글자]</td>
+</tr>
+<tr>
+<td>12-21</td>
+<td>④</td>
+<td>■ 결과</td>
+<td>[AND 먼저]</td>
+</tr>
+<tr>
+<td>12-22</td>
+<td>②</td>
+<td>■ 결과</td>
+<td>[같지 않음과 NULL]</td>
+</tr>
+<tr>
+<td>12-23</td>
+<td>①</td>
+<td>■ 오류</td>
+<td>[집계 중첩]</td>
+</tr>
+<tr>
+<td>12-24</td>
+<td>③</td>
+<td>■ 결과</td>
+<td>[빈 집합 집계]</td>
+</tr>
+<tr>
+<td>12-25</td>
+<td>②</td>
+<td>■ 결과</td>
+<td>[NULL 정렬 위치]</td>
+</tr>
+<tr>
+<td>12-26</td>
+<td>④</td>
+<td>■ 오류</td>
+<td>[안 묶은 열]</td>
+</tr>
+<tr>
+<td>12-27</td>
+<td>③</td>
+<td>■ 결과</td>
+<td>[짝 없는 행 빠짐]</td>
+</tr>
+<tr>
+<td>12-28</td>
+<td>①</td>
+<td>■ 결과</td>
+<td>[1:N 부풀림]</td>
+</tr>
+<tr>
+<td>12-29</td>
+<td>④</td>
+<td>■ 결과</td>
+<td>[ON 조건과 외부 조인]</td>
+</tr>
+<tr>
+<td>12-30</td>
+<td>②</td>
+<td>■ 오류</td>
+<td>[CROSS JOIN에 ON]</td>
+</tr>
+<tr>
+<td>12-31</td>
+<td>①</td>
+<td>■ 결과</td>
+<td>[상관 서브쿼리 연결]</td>
+</tr>
+<tr>
+<td>12-32</td>
+<td>③</td>
+<td>■ 오류</td>
+<td>[단일행 서브쿼리]</td>
+</tr>
+<tr>
+<td>12-33</td>
+<td>②</td>
+<td>■ 결과</td>
+<td>[집합 연산 중복·NULL]</td>
+</tr>
+<tr>
+<td>12-34</td>
+<td>④</td>
+<td>■ 오류</td>
+<td>[집합 연산 열 수]</td>
+</tr>
+<tr>
+<td>12-35</td>
+<td>①</td>
+<td>■ 결과</td>
+<td>[ROLLUP 행 수]</td>
+</tr>
+<tr>
+<td>12-36</td>
+<td>②</td>
+<td>■ 결과</td>
+<td>[CUBE 행 수]</td>
+</tr>
+<tr>
+<td>12-37</td>
+<td>④</td>
+<td>■ 결과</td>
+<td>[같은 값 누적]</td>
+</tr>
+<tr>
+<td>12-38</td>
+<td>③</td>
+<td>■ 결과</td>
+<td>[LAG 첫 행 NULL]</td>
+</tr>
+<tr>
+<td>12-39</td>
+<td>①</td>
+<td>■ 결과</td>
+<td>[WITH TIES 동점]</td>
+</tr>
+<tr>
+<td>12-40</td>
+<td>③</td>
+<td>■ 결과</td>
+<td>[PRIOR 방향]</td>
+</tr>
+<tr>
+<td>12-41</td>
+<td>②</td>
+<td>■ 결과</td>
+<td>[CONNECT BY 가지치기]</td>
+</tr>
+<tr>
+<td>12-42</td>
+<td>④</td>
+<td>■ 결과</td>
+<td>[PIVOT 남은 열]</td>
+</tr>
+<tr>
+<td>12-43</td>
+<td>①</td>
+<td>■ 결과</td>
+<td>[UNPIVOT NULL 제외]</td>
+</tr>
+<tr>
+<td>12-44</td>
+<td>③</td>
+<td>■ 결과</td>
+<td>[정규식 덩어리 세기]</td>
+</tr>
+<tr>
+<td>12-45</td>
+<td>④</td>
+<td>설명</td>
+<td>[MERGE 두 갈래]</td>
+</tr>
+<tr>
+<td>12-46</td>
+<td>②</td>
+<td>■ 결과</td>
+<td>[MERGE 더하기]</td>
+</tr>
+<tr>
+<td>12-47</td>
+<td>③</td>
+<td>■ 결과</td>
+<td>[SAVEPOINT 되돌림]</td>
+</tr>
+<tr>
+<td>12-48</td>
+<td>①</td>
+<td>■ 결과</td>
+<td>[DDL 자동 커밋]</td>
+</tr>
+<tr>
+<td>12-49</td>
+<td>④</td>
+<td>■ 오류</td>
+<td>[기본 키 NULL]</td>
+</tr>
+<tr>
+<td>12-50</td>
+<td>②</td>
+<td>설명</td>
+<td>[권한 연쇄 회수]</td>
+</tr>
+</tbody>
+</table>
+<p>정답 분포: ① 13 · ② 12 · ③ 12 · ④ 13. ■ 문항(결과 고르기 32,
+오류 고르기 7)은 <code>exam_check.sql</code>에 같은 번호가 있어요.</p>
+<h2>정답과 해설</h2>
+<p>'실행'은 Oracle AI Database 26ai Free 23.26.4.0.0에서 <code>exam_check.sql</code>을
+돌린 결과예요.
+'MySQL'은 같은 뜻의 쿼리를 MySQL 8.4.13에서 돌린 결과예요
+(<code>test/exam_check_mysql.sql</code>).</p>
+<h3>1과목</h3>
+<p><strong>12-01 정답 ②</strong>
+인덱스와 저장 방식은 물리 모델링에서 정해요. 순서는 개념(무엇을
+담나) → 논리(테이블·열·키) → 물리(저장 방식·인덱스)예요.
+함정 [모델링 단계 뒤바꿈] · 다시 볼 장: 9장 1절</p>
+<p><strong>12-02 정답 ④</strong>
+상품 종류는 계좌 하나를 설명하는 값이라 계좌의 속성이에요
+(<code>accounts.product_type</code>). 지점(지점명·주소·개설일)·계좌·거래는 자기
+속성을 가지고 여러 건을 따로 저장하는 대상이라 엔터티예요.
+함정 [엔터티와 속성 혼동] · 다시 볼 장: 9장 2절</p>
+<p><strong>12-03 정답 ③</strong>
+거래 뒤 잔액은 앞 잔액과 거래 금액으로 계산되는 파생 속성이에요.
+①·④는 업무에서 생긴 기본 속성, ②는 설계 속성이에요.
+함정 [파생 속성] · 다시 볼 장: 9장 2절</p>
+<p><strong>12-04 정답 ①</strong>
+부모 키 <code>player_id</code>가 <code>plots</code>의 기본 키 안에 들어가면 식별 관계,
+<code>purchases</code>처럼 일반 열이면 비식별 관계예요.
+함정 [식별·비식별 관계] · 다시 볼 장: 9장 3·4절</p>
+<p><strong>12-05 정답 ③</strong> ■
+실행: 묶음별로 겹쳐서 남는 행 수가 player_id 3, (player_id, plot_no) 1,
+(player_id, harvest_day) 1, (plot_no, harvest_day) 1, 셋 0, 넷 0이에요.
+셋에서 하나라도 빼면 겹치고, ④는 crop을 빼도 가려내니 더 줄일 수
+있어요(최소성).
+함정 [최소성] · 다시 볼 장: 9장 4절</p>
+<p><strong>12-06 정답 ①</strong>
+(가)는 기본 키가 열 하나라 부분 종속이 없어 제2정규형이지만,
+account_id → branch_id 이행 종속이 있어 제3정규형은 아니에요. (나)는
+키 일부(region_id)에만 종속된 gu_name이 있어 제1정규형이에요.
+함정 [단일 키 제2정규형] · 다시 볼 장: 9장 5절</p>
+<p><strong>12-07 정답 ④</strong>
+셋을 이으면 결제 한 줄에 플레이어 하나·아이템 하나가 붙어 5행이에요.
+12행은 조건 없이 이은 플레이어 × 아이템이에요.
+함정 [N:M 행 수] · 다시 볼 장: 9장 3절, 5장 4절</p>
+<p><strong>12-08 정답 ②</strong>
+이체 두 줄은 한 트랜잭션으로 묶어 함께 커밋하거나 함께 취소해요.
+따로 커밋하면 한 줄만 남을 수 있어요(③).
+함정 [트랜잭션 쪼개기] · 다시 볼 장: 9장 6절, 11장 4절</p>
+<p><strong>12-09 정답 ①</strong> ■
+실행: 2.5, 1.25, 1.25. AVG는 NULL을 빼고 2개로 나누고, NVL로 0을
+넣거나 COUNT(*)로 나누면 4개로 나눠요.
+함정 [AVG와 NULL] · 다시 볼 장: 9장 6절, 4장 2절</p>
+<p><strong>12-10 정답 ④</strong>
+인조식별자는 행을 가려낼 뿐 업무 값의 중복은 막지 못해요(③). 막으려면
+(account_id, txn_at)에 UNIQUE를 걸어 보조식별자로 둬요.
+함정 [인조식별자 중복] · 다시 볼 장: 9장 4절</p>
+<h3>2과목 SQL 기본</h3>
+<p><strong>12-11 정답 ③</strong>
+TRUNCATE는 DDL이에요(Oracle·MySQL 문서 모두). Oracle 문서는
+GRANT·REVOKE도 DDL로 묶지만, 수험서는 DCL로 따로 묶어요. 그래서
+문항이 '수험서의 분류 기준'을 밝혔어요.
+함정 [TRUNCATE는 DDL] · 다시 볼 장: 11장</p>
+<p><strong>12-12 정답 ①</strong> ■
+실행: (가) 4행, (나) 2. DISTINCT는 행 전체를 보고 NULL끼리는 한 묶음으로
+지워요. COUNT(DISTINCT 열)은 NULL을 세지 않아요. MySQL도 같아요.
+함정 [DISTINCT와 NULL] · 다시 볼 장: 1장 4절, 4장 2절</p>
+<p><strong>12-13 정답 ④</strong> ■
+실행: ④만 <code>ORA-00904: "DOUBLE_PRICE": invalid identifier</code>. WHERE는
+SELECT보다 먼저 처리돼 별칭을 몰라요. ORDER BY는 SELECT 뒤라 별칭을
+써요. MySQL도 오류(1054)예요.
+함정 [WHERE에 별칭] · 다시 볼 장: 4장 5절</p>
+<p><strong>12-14 정답 ②</strong> ■
+실행: 농장, 2, 씨앗, NULL. Oracle에서 <code>''</code>는 NULL이라 <code>LENGTH('')</code>도
+NULL이고, <code>||</code>는 NULL을 빈 글자처럼 이어요. MySQL은 <code>''</code> 길이가 0이고
+<code>||</code>가 OR라 셋째 값이 NULL이에요.
+함정 [빈 문자열 NULL] · 다시 볼 장: 8장 4절, 3장 2절</p>
+<p><strong>12-15 정답 ①</strong> ■
+실행: -3, -2, -2, -3. ROUND는 .5를 0에서 먼 쪽으로, TRUNC는 0 쪽으로
+버려요. CEIL은 크거나 같은 정수 가운데 가장 작은 것(-2.5 → -2),
+FLOOR는 작거나 같은 정수 가운데 가장 큰 것(-2.5 → -3)이에요.
+MySQL ROUND(-2.5)도 -3이에요.
+함정 [음수 반올림] · 다시 볼 장: 3장 2절</p>
+<p><strong>12-16 정답 ③</strong> ■
+실행: 155, 2025-07-10, 01:00. DATE끼리 빼면 날 수, 숫자를 더하면 그
+날 수만큼 뒤, 1/24는 한 시간이에요. MySQL은 DATEDIFF·DATE_ADD로 같은
+값이에요.
+함정 [DATE 안의 시각] · 다시 볼 장: 3장 3절, 8장 4절</p>
+<p><strong>12-17 정답 ②</strong> ■
+실행: 23, 14. NULLIF는 '실버'를 NULL로 바꿔 COUNT에서 빼고, 원래 NULL인
+1명도 빠져요(41 − 17 − 1). NVL은 NULL을 '일반'으로 세요(13 + 1).
+함정 [NULLIF·NVL 세기] · 다시 볼 장: 3장 4절, 4장 2절</p>
+<p><strong>12-18 정답 ④</strong> ■
+실행: 저 29, 중 11(2행). CASE는 처음 맞는 WHEN에서 멈춰서 5만 원
+이상도 '중'이 되고 '고'는 나오지 않아요. 넓은 조건을 뒤에 둬요.
+함정 [CASE 첫 WHEN] · 다시 볼 장: 3장 5절</p>
+<p><strong>12-19 정답 ③</strong> ■
+실행: 6, 0. NULL과 비교하면 모름이라 (가)에서 NULL 29건이 빠져요.
+NOT IN 목록에 NULL이 있으면 모든 행이 모름이 돼 0이에요.
+함정 [같지 않음과 NULL] · 다시 볼 장: 2장 3절, 6장 2절</p>
+<p><strong>12-20 정답 ①</strong> ■
+실행: 3, 4. <code>_</code>는 아무 글자 하나, <code>%</code>는 0글자 이상이에요. (가)는 NOV
+뒤 한 글자 다음에 1이 오는 NOV11·NOV_11·NOVX11, (나)는 NOV로 시작해
+1로 끝나는 넷이에요. MySQL도 같아요.
+함정 [LIKE 한 글자] · 다시 볼 장: 2장 2절</p>
+<p><strong>12-21 정답 ④</strong> ■
+실행: 10. AND가 OR보다 먼저라 '도서 전부(8) 또는 2만 원 이상
+식품(2)'이에요. 괄호로 묶으면 3이에요(해설 확인 쿼리).
+함정 [AND 먼저] · 다시 볼 장: 2장 1절</p>
+<p><strong>12-22 정답 ②</strong> ■
+실행: 경기 2(1행). <code>&lt;&gt; '일반'</code>은 NULL인 5번도 걸러서 서울은 골드
+1명만 남고 HAVING에서 빠져요.
+함정 [같지 않음과 NULL] · 다시 볼 장: 2장 3절, 4장 4절</p>
+<p><strong>12-23 정답 ①</strong> ■
+실행: ①만 <code>ORA-00937: not a single-group group function</code>. Oracle은
+GROUP BY와 함께 집계를 한 번 더 겹칠 수 있어 ②는 1행(32925)인데, 그
+옆에 category를 두면 오류예요. ③은 GROUP BY 없이 전체가 한 그룹이에요.
+MySQL에서는 ①·② 모두 오류(1111)예요.
+함정 [집계 중첩] · 다시 볼 장: 4장 5절</p>
+<p><strong>12-24 정답 ③</strong> ■
+실행: (가) 1행(0, NULL), (나) 0행. GROUP BY 없는 집계는 맞는 행이
+없어도 한 행을 내고 COUNT는 0, SUM은 NULL이에요. GROUP BY가 있으면
+그룹이 없어 0행이에요. MySQL도 같아요.
+함정 [빈 집합 집계] · 다시 볼 장: 10장 맛보기 10-03</p>
+<p><strong>12-25 정답 ②</strong> ■
+실행: 10001, 10002, 10003(금리 모두 NULL). Oracle은 NULL을 가장 큰
+값처럼 다뤄 내림차순에서 맨 앞에 둬요. MySQL은 내림차순에서 NULL이
+맨 뒤라 10004, 10020, 10001이에요.
+함정 [NULL 정렬 위치] · 다시 볼 장: 2장 4절, 8장 4절</p>
+<p><strong>12-26 정답 ④</strong> ■
+실행: ④만 <code>ORA-00979: "PRICE": must appear in the GROUP BY clause or be
+used in an aggregate function</code>. GROUP BY 뒤 ORDER BY에는 묶은 열·집계·
+별칭·위치만 와요. ③은 GROUP BY가 없어 SELECT에 없는 열로도 정렬해요.
+MySQL은 1055예요.
+함정 [안 묶은 열] · 다시 볼 장: 4장 5절, 8장 시험 함정</p>
+<p><strong>12-27 정답 ③</strong> ■
+실행: 39. 어느 가격대에도 들지 않는 89,000원 상품 1가지가 INNER
+JOIN에서 빠져요.
+함정 [짝 없는 행 빠짐] · 다시 볼 장: 5장 2절</p>
+<p><strong>12-28 정답 ①</strong> ■
+실행: 4, 516800. 주문 한 줄이 주문상품 4줄에 붙어 129,200원이 네 번
+더해져요.
+함정 [1:N 부풀림] · 다시 볼 장: 5장 4절</p>
+<p><strong>12-29 정답 ④</strong> ■
+실행: 8, 17. (가)는 예금 조건이 ON에 있어 지점 8곳이 모두 남아요.
+(나)는 계좌 14행과 계좌 없는 지점 3곳이에요. MySQL에는 FULL OUTER
+JOIN이 없어요.
+함정 [ON 조건과 외부 조인] · 다시 볼 장: 5장 3절, 8장 5절</p>
+<p><strong>12-30 정답 ②</strong> ■
+실행: ②만 <code>ORA-03048</code>(ON 자리). CROSS JOIN은 조건 없이 모든 짝을 내요
+(①은 8 × 14 = 112). MySQL은 CROSS JOIN … ON을 INNER JOIN처럼 받아
+오류 없이 14행이에요.
+함정 [CROSS JOIN에 ON] · 다시 볼 장: 5장 2절, 8장 5절</p>
+<h3>2과목 SQL 활용</h3>
+<p><strong>12-31 정답 ①</strong> ■
+실행: 2, 3. (가) 분류 평균은 씨앗 200·비료 2000·도구 5000이라 감자
+씨앗과 특급 비료, (나) 전체 평균은 1900이라 고급 비료·특급 비료·황금
+물뿌리개예요. (가)처럼 안쪽이 바깥 행의 열을 쓰는 것이 상관
+서브쿼리예요(수험서에서는 연관 서브쿼리라고도 해요).
+함정 [상관 서브쿼리 연결] · 다시 볼 장: 6장 1절</p>
+<p><strong>12-32 정답 ③</strong> ■
+실행: ③만 <code>ORA-01427: single-row subquery returns more than one row</code>.
+분류별 최댓값이 5행인데 <code>=</code>로 비교했어요. ②처럼 IN이면 6행이에요.
+MySQL은 1242예요.
+함정 [단일행 서브쿼리] · 다시 볼 장: 6장 1절</p>
+<p><strong>12-33 정답 ②</strong> ■
+실행: 2행, 2행, 8행. MINUS·INTERSECT는 중복을 지운 결과를 내고, 집합
+연산은 NULL끼리 같은 값으로 봐요(INTERSECT에 NULL이 남음). MySQL은
+MINUS 대신 EXCEPT로 같은 값이에요.
+함정 [집합 연산 중복·NULL] · 다시 볼 장: 6장 4절</p>
+<p><strong>12-34 정답 ④</strong> ■
+실행: ④만 <code>ORA-01789: query block has incorrect number of result
+columns</code>. 위아래 열 수가 같아야 해요. ②의 ORDER BY는 첫 SELECT의 별칭을
+써요. MySQL은 1222예요.
+함정 [집합 연산 열 수] · 다시 볼 장: 6장 4절</p>
+<p><strong>12-35 정답 ①</strong> ■
+실행: 10. ROLLUP(a, b)는 (a, b) 조합 6 + a 소계 3 + 총계 1이에요.
+CUBE였다면 13(해설 확인 쿼리)이에요. MySQL WITH ROLLUP도 10이에요.
+함정 [ROLLUP 행 수] · 다시 볼 장: 10장 1절</p>
+<p><strong>12-36 정답 ②</strong> ■
+실행: 14, 7. CUBE는 조합 6 + 지역 4 + 종류 3 + 총계 1이에요. GROUPING
+SETS에 적은 묶음만 나와 지역 4 + 종류 3이고, 총계는 <code>()</code>를 넣어야
+나와요(8, 해설 확인 쿼리).
+함정 [CUBE 행 수] · 다시 볼 장: 10장 1절</p>
+<p><strong>12-37 정답 ④</strong> ■
+실행: 1000, 1800, 1800, 2000. ORDER BY만 쓴 누적 합은 기본 범위가
+RANGE라 같은 날 행을 한꺼번에 더해요. 한 줄씩 더하려면 OVER 안
+ORDER BY에 같은 날 안의 순서(<code>amount DESC</code>)까지 적고 ROWS로 범위를
+정해요(1000, 1500, 1800, 2000, 해설 확인 쿼리). 순서 열 없이 ROWS만
+붙이면 같은 날 500·300 중 어느 쪽을 먼저 더할지 정해지지 않아
+실행마다 값이 달라질 수 있어요(Oracle 문서). MySQL도 같아요.
+함정 [같은 값 누적] · 다시 볼 장: 7장 4절</p>
+<p><strong>12-38 정답 ③</strong> ■
+실행: NULL, -20000, -15400, -100000. 첫 행은 앞 행이 없어 LAG가 NULL이고,
+NULL을 빼면 NULL이에요. MySQL도 같아요.
+함정 [LAG 첫 행 NULL] · 다시 볼 장: 7장 4절</p>
+<p><strong>12-39 정답 ①</strong> ■
+실행: 3행, 4행, 2행. WITH TIES는 셋째와 같은 15,800원 한 건을 더 내요.
+(다)는 안쪽에서 정렬하고 바깥에서 ROWNUM을 쓴 8장 꼴이지만, ROWNUM은
+같은 WHERE의 다른 조건(15,800원)을 통과한 행에만 1부터 매겨져요.
+15,800원 두 건이 1·2번이 돼 2행이에요. 작은 3건을 먼저 자르고
+거르는 것(1행)이 아니에요(8장 맛보기 8-02와 같은 이치).
+함정 [WITH TIES 동점] · 다시 볼 장: 7장 장 끝, 8장 4절</p>
+<p><strong>12-40 정답 ③</strong> ■
+실행: 7행, 3행. PRIOR가 붙은 쪽이 앞서 읽은 행이에요. (가)는 앞 행의
+region_id가 parent_id인 행으로 내려가고(강물구 + 동 6), (나)는 앞 행의
+parent_id를 따라 올라가요(조약돌동 → 강물구 → 푸른시).
+함정 [PRIOR 방향] · 다시 볼 장: 10장 2절</p>
+<p><strong>12-41 정답 ②</strong> ■
+실행: 28, 1. (가)는 부모가 없는 푸른시가 INNER JOIN에서 빠져요(LEFT
+JOIN이면 29). (나)는 CONNECT BY 조건이 구에서 막혀 그 아래 동까지
+끊겨요. 같은 조건을 WHERE에 두면 구만 빠져 25예요(해설 확인 쿼리).
+함정 [CONNECT BY 가지치기] · 다시 볼 장: 10장 2절, 5장 5절</p>
+<p><strong>12-42 정답 ④</strong> ■
+실행: 6행, 18행. PIVOT은 FOR·집계에 쓰지 않은 열로 GROUP BY해요.
+households가 행마다 달라 18행이 그대로 남아요. 안쪽 SELECT에서 열을
+골라 넣어요.
+함정 [PIVOT 남은 열] · 다시 볼 장: 10장 3절</p>
+<p><strong>12-43 정답 ①</strong> ■
+실행: 4행, 6행. UNPIVOT은 기본으로 NULL 칸을 버려요. INCLUDE NULLS면
+2 × 3 = 6행이에요.
+함정 [UNPIVOT NULL 제외] · 다시 볼 장: 10장 3절</p>
+<p><strong>12-44 정답 ③</strong> ■
+실행: NOV, 2, FALL-NOV. <code>[A-Z]+</code>의 둘째 덩어리는 NOV, <code>[0-9]+</code>는
+2026·11 두 덩어리, <code>[0-9]</code>를 하나씩 지우면 FALL-NOV예요. MySQL에는
+REGEXP_COUNT가 없어요(1305).
+함정 [정규식 덩어리 세기] · 다시 볼 장: 10장 4절</p>
+<h3>2과목 관리 구문</h3>
+<p><strong>12-45 정답 ④</strong>
+Oracle MERGE는 조건에 맞는 행은 UPDATE, 맞지 않는 행은 INSERT해요.
+DELETE WHERE를 붙여도 맞아서 UPDATE된 행만 지워요(Oracle 문서).
+함정 [MERGE 두 갈래] · 다시 볼 장: 11장 3·6절</p>
+<p><strong>12-46 정답 ②</strong> ■
+실행: 3, 7. 110은 2 + 3 = 5로 고쳐지고 125는 새로 들어가요(1 + 5 + 1).
+함정 [MERGE 더하기] · 다시 볼 장: 11장 3·6절</p>
+<p><strong>12-47 정답 ③</strong> ■
+실행: 2, 5. ROLLBACK TO sp_a는 sp_a 뒤의 2·3을 취소하고 1은 남겨요.
+그 뒤 4를 넣고 커밋했어요. MySQL도 같아요.
+함정 [SAVEPOINT 되돌림] · 다시 볼 장: 11장 4절</p>
+<p><strong>12-48 정답 ①</strong> ■
+실행: 2(합 30). CREATE TABLE 같은 DDL은 실행 전에 앞 트랜잭션을
+커밋해요. ROLLBACK은 그 뒤에 넣은 30만 취소해요. MySQL도 CREATE TABLE이
+암묵적으로 커밋해 같아요.
+함정 [DDL 자동 커밋] · 다시 볼 장: 11장 4·6절</p>
+<p><strong>12-49 정답 ④</strong> ■
+실행: ④만 <code>ORA-01400: cannot insert NULL into
+("…"."EXAM_MEMBER"."MEMBER_ID")</code>. 기본 키는 NULL이 안 돼요. UNIQUE는
+NULL을 여러 개 받고, CHECK는 NULL이면 통과, 14는 경계라 통과해요.
+MySQL은 1048이에요.
+함정 [기본 키 NULL] · 다시 볼 장: 11장 2절</p>
+<p><strong>12-50 정답 ②</strong>
+WITH GRANT OPTION으로 준 객체 권한을 회수하면 B가 C에게 준 권한도
+함께 회수돼요(Oracle REVOKE 문서, 검증 환경에서 C의 조회가
+ORA-00942로 막힘 확인).
+함정 [권한 연쇄 회수] · 다시 볼 장: 11장 시험 함정</p>
+<h2>기록 표</h2>
+<p>틀린 문항과 찍은 문항만 적어도 돼요. '내 예측'과 '실행 결과'는 ■ 문항만이에요(예측은 돌리기 전에).</p>
+<table>
+<thead>
+<tr>
+<th>번호</th>
+<th>내 답</th>
+<th>내 예측</th>
+<th>실행 결과</th>
+<th>함정 이름</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12-01</td>
+<td></td>
+<td>—</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>12-02</td>
+<td></td>
+<td>—</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>12-03</td>
+<td></td>
+<td>—</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>12-04</td>
+<td></td>
+<td>—</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>12-05 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-06</td>
+<td></td>
+<td>—</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>12-07</td>
+<td></td>
+<td>—</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>12-08</td>
+<td></td>
+<td>—</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>12-09 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-10</td>
+<td></td>
+<td>—</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>12-11</td>
+<td></td>
+<td>—</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>12-12 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-13 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-14 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-15 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-16 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-17 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-18 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-19 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-20 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-21 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-22 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-23 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-24 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-25 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-26 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-27 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-28 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-29 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-30 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-31 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-32 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-33 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-34 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-35 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-36 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-37 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-38 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-39 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-40 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-41 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-42 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-43 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-44 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-45</td>
+<td></td>
+<td>—</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>12-46 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-47 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-48 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-49 ■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12-50</td>
+<td></td>
+<td>—</td>
+<td>—</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>함정 이름표</h2>
+<p>이름은 8장 <code>exam_traps.sql</code>과 같은 대괄호 꼴이에요. '다섯 가지'는
+7장 '1부를 마치며'의 행 수·기준 숫자·경계값·NULL·중복 가운데 어디에
+드는지예요(—는 그 밖, 문법·개념 함정). 이름 57개 가운데 8개는 이
+실전 문항에는 없고 앞 장에서 써요. 8장 함정 표(<code>ch08/exam_traps.sql</code>)
+5개, 10장 함정 표(<code>ch10/exam_traps.sql</code>) 2개, 11장 맛보기 11-02의
+[DEFAULT와 NULL]이에요.</p>
+<p>예측이 흔들리면 분류마다 먼저 물을 것을 차례로 물어요.</p>
+<table>
+<thead>
+<tr>
+<th>분류</th>
+<th>먼저 물을 것</th>
+<th>이름 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>행 수</td>
+<td>행이 늘거나 빠지지 않았나?</td>
+<td>14</td>
+</tr>
+<tr>
+<td>기준 숫자</td>
+<td>나눠 센 값·고친 값의 합이 전체·기준과 맞나?</td>
+<td>4</td>
+</tr>
+<tr>
+<td>경계값</td>
+<td>경계나 첫 조건에 걸린 값은?</td>
+<td>4</td>
+</tr>
+<tr>
+<td>NULL</td>
+<td>NULL이 낀 행은 어디로 가나?</td>
+<td>12</td>
+</tr>
+<tr>
+<td>중복</td>
+<td>같은 값이 몇 번 세어지나?</td>
+<td>7</td>
+</tr>
+<tr>
+<td>그 밖(—)</td>
+<td>이 문법·규칙이 허용되나?</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>함정 이름</th>
+<th>다섯 가지</th>
+<th>다시 볼 장</th>
+<th>문항</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[같지 않음과 NULL]</td>
+<td>NULL</td>
+<td>2장 3절, 6장 2절</td>
+<td>12-19, 12-22</td>
+</tr>
+<tr>
+<td>[AVG와 NULL]</td>
+<td>NULL</td>
+<td>4장 2절, 9장 6절</td>
+<td>12-09</td>
+</tr>
+<tr>
+<td>[NULLIF·NVL 세기]</td>
+<td>NULL</td>
+<td>3장 4절</td>
+<td>12-17</td>
+</tr>
+<tr>
+<td>[빈 문자열 NULL]</td>
+<td>NULL</td>
+<td>8장 4절</td>
+<td>12-14</td>
+</tr>
+<tr>
+<td>[NULL 정렬 위치]</td>
+<td>NULL</td>
+<td>2장 4절, 8장 4절</td>
+<td>12-25</td>
+</tr>
+<tr>
+<td>[LAG 첫 행 NULL]</td>
+<td>NULL</td>
+<td>7장 4절</td>
+<td>12-38</td>
+</tr>
+<tr>
+<td>[UNPIVOT NULL 제외]</td>
+<td>NULL</td>
+<td>10장 3절</td>
+<td>12-43</td>
+</tr>
+<tr>
+<td>[기본 키 NULL]</td>
+<td>NULL</td>
+<td>11장 2절</td>
+<td>12-49</td>
+</tr>
+<tr>
+<td>[DEFAULT와 NULL]</td>
+<td>NULL</td>
+<td>11장</td>
+<td>11장 11-02</td>
+</tr>
+<tr>
+<td>[NVL2 순서]</td>
+<td>NULL</td>
+<td>8장</td>
+<td>8장 함정 표</td>
+</tr>
+<tr>
+<td>[DECODE 기본값]</td>
+<td>NULL</td>
+<td>8장</td>
+<td>8장 함정 표</td>
+</tr>
+<tr>
+<td>[소계 NULL 구분]</td>
+<td>NULL</td>
+<td>10장</td>
+<td>10장 함정 표</td>
+</tr>
+<tr>
+<td>[N:M 행 수]</td>
+<td>행 수</td>
+<td>9장 3절, 5장 4절</td>
+<td>12-07</td>
+</tr>
+<tr>
+<td>[AND 먼저]</td>
+<td>행 수</td>
+<td>2장 1절</td>
+<td>12-21</td>
+</tr>
+<tr>
+<td>[빈 집합 집계]</td>
+<td>행 수</td>
+<td>10장 맛보기 10-03</td>
+<td>12-24</td>
+</tr>
+<tr>
+<td>[짝 없는 행 빠짐]</td>
+<td>행 수</td>
+<td>5장 2절</td>
+<td>12-27</td>
+</tr>
+<tr>
+<td>[ON 조건과 외부 조인]</td>
+<td>행 수</td>
+<td>5장 3절, 8장 5절</td>
+<td>12-29</td>
+</tr>
+<tr>
+<td>[ROLLUP 행 수]</td>
+<td>행 수</td>
+<td>10장 1절</td>
+<td>12-35</td>
+</tr>
+<tr>
+<td>[CUBE 행 수]</td>
+<td>행 수</td>
+<td>10장 1절</td>
+<td>12-36</td>
+</tr>
+<tr>
+<td>[PRIOR 방향]</td>
+<td>행 수</td>
+<td>10장 2절</td>
+<td>12-40</td>
+</tr>
+<tr>
+<td>[CONNECT BY 가지치기]</td>
+<td>행 수</td>
+<td>10장 2절</td>
+<td>12-41</td>
+</tr>
+<tr>
+<td>[PIVOT 남은 열]</td>
+<td>행 수</td>
+<td>10장 3절</td>
+<td>12-42</td>
+</tr>
+<tr>
+<td>[SAVEPOINT 되돌림]</td>
+<td>행 수</td>
+<td>11장 4절</td>
+<td>12-47</td>
+</tr>
+<tr>
+<td>[DDL 자동 커밋]</td>
+<td>행 수</td>
+<td>11장 4·6절</td>
+<td>12-48</td>
+</tr>
+<tr>
+<td>[ROWNUM 크다]</td>
+<td>행 수</td>
+<td>8장</td>
+<td>8장 함정 표</td>
+</tr>
+<tr>
+<td>[(+) 빠뜨림]</td>
+<td>행 수</td>
+<td>8장</td>
+<td>8장 함정 표</td>
+</tr>
+<tr>
+<td>[파생 속성]</td>
+<td>기준 숫자</td>
+<td>9장 2절</td>
+<td>12-03</td>
+</tr>
+<tr>
+<td>[트랜잭션 쪼개기]</td>
+<td>기준 숫자</td>
+<td>9장 6절</td>
+<td>12-08</td>
+</tr>
+<tr>
+<td>[상관 서브쿼리 연결]</td>
+<td>기준 숫자</td>
+<td>6장 1절</td>
+<td>12-31</td>
+</tr>
+<tr>
+<td>[MERGE 더하기]</td>
+<td>기준 숫자</td>
+<td>11장 3·6절</td>
+<td>12-46</td>
+</tr>
+<tr>
+<td>[음수 반올림]</td>
+<td>경계값</td>
+<td>3장 2절</td>
+<td>12-15</td>
+</tr>
+<tr>
+<td>[DATE 안의 시각]</td>
+<td>경계값</td>
+<td>3장 3절, 8장 4절</td>
+<td>12-16</td>
+</tr>
+<tr>
+<td>[CASE 첫 WHEN]</td>
+<td>경계값</td>
+<td>3장 5절</td>
+<td>12-18</td>
+</tr>
+<tr>
+<td>[LIKE 한 글자]</td>
+<td>경계값</td>
+<td>2장 2절</td>
+<td>12-20</td>
+</tr>
+<tr>
+<td>[최소성]</td>
+<td>중복</td>
+<td>9장 4절</td>
+<td>12-05</td>
+</tr>
+<tr>
+<td>[인조식별자 중복]</td>
+<td>중복</td>
+<td>9장 4절</td>
+<td>12-10</td>
+</tr>
+<tr>
+<td>[DISTINCT와 NULL]</td>
+<td>중복</td>
+<td>1장 4절</td>
+<td>12-12</td>
+</tr>
+<tr>
+<td>[1:N 부풀림]</td>
+<td>중복</td>
+<td>5장 4절</td>
+<td>12-28</td>
+</tr>
+<tr>
+<td>[집합 연산 중복·NULL]</td>
+<td>중복</td>
+<td>6장 4절</td>
+<td>12-33</td>
+</tr>
+<tr>
+<td>[같은 값 누적]</td>
+<td>중복</td>
+<td>7장 4절</td>
+<td>12-37</td>
+</tr>
+<tr>
+<td>[WITH TIES 동점]</td>
+<td>중복</td>
+<td>7장 장 끝</td>
+<td>12-39</td>
+</tr>
+<tr>
+<td>[모델링 단계 뒤바꿈]</td>
+<td>—</td>
+<td>9장 1절</td>
+<td>12-01</td>
+</tr>
+<tr>
+<td>[엔터티와 속성 혼동]</td>
+<td>—</td>
+<td>9장 2절</td>
+<td>12-02</td>
+</tr>
+<tr>
+<td>[식별·비식별 관계]</td>
+<td>—</td>
+<td>9장 3·4절</td>
+<td>12-04</td>
+</tr>
+<tr>
+<td>[단일 키 제2정규형]</td>
+<td>—</td>
+<td>9장 5절</td>
+<td>12-06</td>
+</tr>
+<tr>
+<td>[TRUNCATE는 DDL]</td>
+<td>—</td>
+<td>11장</td>
+<td>12-11</td>
+</tr>
+<tr>
+<td>[WHERE에 별칭]</td>
+<td>—</td>
+<td>4장 5절</td>
+<td>12-13</td>
+</tr>
+<tr>
+<td>[집계 중첩]</td>
+<td>—</td>
+<td>4장 5절</td>
+<td>12-23</td>
+</tr>
+<tr>
+<td>[안 묶은 열]</td>
+<td>—</td>
+<td>4장 5절, 8장</td>
+<td>12-26</td>
+</tr>
+<tr>
+<td>[CROSS JOIN에 ON]</td>
+<td>—</td>
+<td>5장 2절</td>
+<td>12-30</td>
+</tr>
+<tr>
+<td>[단일행 서브쿼리]</td>
+<td>—</td>
+<td>6장 1절</td>
+<td>12-32</td>
+</tr>
+<tr>
+<td>[집합 연산 열 수]</td>
+<td>—</td>
+<td>6장 4절</td>
+<td>12-34</td>
+</tr>
+<tr>
+<td>[정규식 덩어리 세기]</td>
+<td>—</td>
+<td>10장 4절</td>
+<td>12-44</td>
+</tr>
+<tr>
+<td>[MERGE 두 갈래]</td>
+<td>—</td>
+<td>11장 3·6절</td>
+<td>12-45</td>
+</tr>
+<tr>
+<td>[권한 연쇄 회수]</td>
+<td>—</td>
+<td>11장 시험 함정</td>
+<td>12-50</td>
+</tr>
+<tr>
+<td>[USING 한정자]</td>
+<td>—</td>
+<td>8장</td>
+<td>8장 함정 표</td>
+</tr>
+<tr>
+<td>[계층 정렬 덮어쓰기]</td>
+<td>—</td>
+<td>10장</td>
+<td>10장 함정 표</td>
+</tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>

@@ -1,7 +1,7 @@
 # ch17 AI 개선안: 실제 AI 응답 원문
 
 - 받은 날: 2026-12-11 (UTC 처음 질문 2026-12-11T04:39:22, 실행 계획 질문 2026-12-11T04:39:29)
-- AI 쿼리·인덱스는 `ai_openai_slow.sql`·`ai_gemini_slow.sql`·`ai_openai_explain.sql`·`ai_gemini_explain.sql`에 글자 그대로 옮겼다(`test/check_ai_sources.py`가 대조).
+- AI 쿼리·인덱스는 `ai_openai_slow.sql`·`ai_gemini_slow.sql`·`ai_openai_explain.sql`·`ai_gemini_explain.sql`에 글자 그대로 옮겼다.
 - 두 번 확인:
   - **처음 질문(쿼리 ①)**: 두 AI 모두 `DATE()`를 범위 조건으로 바꾸고 복합 인덱스를 권했다. 확인 1 같은 답: 둘 다 2,710건·132,784(기준과 같음). 확인 2 덜 읽나: OpenAI `(event_type, event_at)`은 range 2,710행·0.007초, Gemini `(event_type, event_at, amount)`는 인덱스만 읽어(Covering) 2,710행·0.002초. 장의 `idx_events_at`(16,492행·0.033초)보다 덜 읽는다. 두 응답 모두 맞다. 단, 쿼리는 그대로 두고 인덱스만 만들면 'buy' 항목 166,700개를 다 보며 날짜를 하나씩 본다(0.023초, EXPLAIN ANALYZE rows=2710은 거른 뒤 값).
   - **실행 계획을 보여 준 질문(쿼리 ③)**: 확인 1 같은 답: 두 응답 모두 13행, 기준(상관 서브쿼리)과 행·값이 같다. 확인 2 덜 읽나: OpenAI `JOIN LATERAL … LIMIT 1`은 '역방향으로 읽어 하나 찾으면 멈춘다'고 했지만 실제 계획은 플레이어마다 1,686개를 읽어 정렬한 뒤 1개를 고른다(`Sort: x.event_at DESC, limit input to 1 row(s) per chunk`, `rows=1686 loops=13`), 0.004초. Gemini `RANK()`는 통계가 새로울 때 21,919행을 읽어 정렬, 0.063초(통계가 치우쳐 계획이 갈리면 events 100만 행을 다 읽어 약 1.00초. Gemini 설명 '약 2.1만 행을 한 번'은 통계가 새로울 때만 맞다, README 'RANK 계획이 갈린다'). 둘 다 고치기 전(약 3,700만, 4.21초)보다 훨씬 덜 읽지만 장의 고친 쿼리(613, 0.004초)보다는 많이 읽는다(시간은 OpenAI판이 장의 쿼리와 비슷). OpenAI 설명의 '멈춘다'는 실행 계획과 다르다.

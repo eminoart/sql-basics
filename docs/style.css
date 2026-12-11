@@ -56,3 +56,7 @@ textarea#sql { width: 100%; min-height: 190px; font-size: 15px; padding: 12px; b
 .result td.null { color: var(--sub); font-style: italic; }
 .result td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .schema { font-size: 13px; color: var(--sub); }
+main.doc { max-width: 860px; line-height: 1.7; }
+main.doc table { margin: 8px 0 16px; }
+main.doc th, main.doc td { border: 1px solid #e2def5; padding: 4px 8px; vertical-align: top; }
+main.doc pre { background: #f6f4fe; padding: 10px 12px; overflow-x: auto; border-radius: 6px; }

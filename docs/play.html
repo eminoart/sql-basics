@@ -12,7 +12,7 @@
   <h1>바로 쳐 보기</h1>
   <p class="sub">설치 전이나 이동 중에, 1~7장 쿼리를 작은 판 데이터로 브라우저에서 돌려 봐요.</p>
 </header>
-<nav class="tabs"><a href="index.html">실습 안내</a><a class="on" href="play.html">바로 쳐 보기</a><a href="https://github.com/eminoart/sql-basics">예제 저장소</a></nav>
+<nav class="tabs"><a href="index.html">실습 안내</a><a class="on" href="play.html">바로 쳐 보기</a><a href="answers.html">12장 해설</a><a href="https://github.com/eminoart/sql-basics">예제 저장소</a></nav>
 <main>
 <p class="note warn"><strong>이 창은 MySQL이 아니에요.</strong> 브라우저 안의 SQLite 엔진에 MySQL 함수 몇 가지를 흉내 내어 붙인 연습장이에요. 데이터도 행이 수십 개뿐인 작은 판이라 <strong>숫자가 책 본문과 달라요</strong>(예: 새싹마켓 주문 43행). 오류 문구, <code>ONLY_FULL_GROUP_BY</code> 같은 MySQL 규칙, 실행 계획은 여기서 볼 수 없어요. 책의 실습은 내 PC의 MySQL 8.4에서 해 주세요.</p>
 
@@ -39,6 +39,21 @@ LIMIT 5;</textarea>
     <div id="status">엔진을 불러오는 중…</div>
     <div class="result" id="result"></div>
     <details style="margin-top:12px"><summary>표와 열 보기</summary><div class="schema" id="schema"></div></details>
+    <details style="margin-top:6px"><summary>작은 판 기준 숫자 (내 결과와 맞춰 보기)</summary>
+      <div class="schema">
+        <p>책 본문의 숫자는 전체 판이에요. 여기서는 아래 숫자와 맞춰 보세요. 책의 쿼리 목록 단추에도 작은 판 행 수가 적혀 있어요.</p>
+        <table>
+          <thead><tr><th>회사</th><th>표마다 행 수</th></tr></thead>
+          <tbody>
+            <tr><td>새싹마켓(shop)</td><td>products 40 · customers 41 · orders 43 · order_items 86</td></tr>
+            <tr><td>다온은행(bank)</td><td>branches 8 · customers 12 · accounts 14 · transactions 58</td></tr>
+            <tr><td>별빛농장(game)</td><td>players 30 · logins 140 · items 30 · purchases 33</td></tr>
+            <tr><td>푸른시(civic)</td><td>regions 29 · population 72 · complaint_types 8 · complaints 80</td></tr>
+          </tbody>
+        </table>
+        <p>새싹마켓 검산용: 주문 상태 완료 37 · 취소 4 · 환불 2(합 43), 등급이 NULL인 고객 1명, 주문이 없는 고객 4명, 완료 주문 금액 합 2,379,100원, <code>orders</code>와 <code>order_items</code>를 이으면 86행.</p>
+      </div>
+    </details>
     <details style="margin-top:6px"><summary>MySQL과 다른 점</summary>
       <ul class="schema">
         <li><code>shop.orders</code>처럼 DB 이름을 붙여도 되고 빼도 돼요. <code>USE shop;</code>을 쓰면 위의 회사 데이터가 바뀌어요.</li>
