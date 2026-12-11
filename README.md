@@ -25,7 +25,7 @@
 `ch13/test/grade.py`(16장은 `ch16/test/grade.py`, 같은 파일)는 코테 채점을 흉내 내요. 기대 출력과 내 출력을 열 이름·순서 → 행 수 → 정렬 → 값 순서로 대 보고, 먼저 걸린 곳 하나를 알려 줘요. 실제 플랫폼의 채점 방식과 같다는 보장은 없는 연습용이에요.
 
 1. 내 쿼리 결과를 탭으로 구분한 파일(첫 줄 열 이름)로 저장해요. 예: `mysql --batch -e "쿼리" game > my_13-1.tsv`
-2. `python3 ch13/test/grade.py ch13/expected/13-1.tsv my_13-1.tsv`를 실행해요(파이썬 3 필요). 종료 코드 0은 통과, 1은 틀림이에요.
+2. `python3 ch13/test/grade.py ch13/expected/13-1.tsv my_13-1.tsv`를 실행해요(파이썬 3 필요, Windows는 `python3` 대신 `py`). 종료 코드 0은 통과, 1은 틀림이에요.
 
 파이썬이 없으면 `expected/` 파일을 열어 행 수 → 첫 행·끝 행 → 정렬 기준 열 순서로 눈으로 대 보세요.
 
