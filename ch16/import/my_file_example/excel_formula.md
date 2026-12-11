@@ -41,7 +41,3 @@ INSERT INTO my_list VALUES (2, '김예시', '2026-04-17', NULL);
 INSERT INTO my_list VALUES (3, '박샘플', '2026-05-02', '자료는 D:\\메모 폴더');
 ```
 
-> 이 결과는 엑셀에서 낸 값이 아니에요. 이 책 검증 환경(리눅스)에는
-> 엑셀이 없어, 같은 규칙을 파이썬으로 흉내 낸 `test/my_file_formula.py`로
-> 만들었어요. 실제 엑셀(Windows·macOS)에서 같은 결과가 나오는지는
-> 출간 전 작가 확인 항목이에요(`prepub-checklist.md` 16장).

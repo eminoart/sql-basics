@@ -8,7 +8,6 @@
 3. INSERT: 만든 문장(또는 같은 결과인 `02_insert.sql`)을 실행해요.
 4. 확인: `03_check.sql`로 행 수 3, 메모 NULL 1, `'`·`\`를 보고 표를 지워요.
 
-실행 출력: `../../_output/my_file_example.txt`
 
 자주 겪는 오류: `02_insert.sql`을 두 번 실행하면 `ERROR 1062 ... Duplicate
 entry '1'`이 나요(번호가 기본 키라 같은 행을 또 못 넣어요). 확인만 다시
