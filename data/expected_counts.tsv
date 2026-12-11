@@ -1,0 +1,17 @@
+db_name	table_name	row_count
+shop	products	40
+shop	customers	200
+shop	orders	2003
+shop	order_items	3467
+bank	branches	8
+bank	customers	300
+bank	accounts	536
+bank	transactions	5068
+game	players	600
+game	logins	6576
+game	items	30
+game	purchases	948
+civic	regions	29
+civic	population	120
+civic	complaint_types	8
+civic	complaints	2400

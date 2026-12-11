@@ -1,0 +1,920 @@
+{
+ "generated": "2026-12-11",
+ "engine": "sql.js 1.13.0 (SQLite 3.49.1)",
+ "compared_with": "MySQL 8.4.13",
+ "same": 146,
+ "total": 147,
+ "chapters": [
+  {
+   "ch": 1,
+   "items": [
+    {
+     "domain": "shop",
+     "note": "products 한 행 = 상품 1가지 (기본 키 product_id)",
+     "sql": "SELECT * FROM products LIMIT 5;",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "customers 한 행 = 고객 1명 (기본 키 customer_id)",
+     "sql": "SELECT * FROM customers LIMIT 5;",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "orders 한 행 = 주문 1건 (기본 키 order_id)",
+     "sql": "SELECT * FROM orders LIMIT 5;",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "order_items 한 행 = 주문에 담긴 상품 1줄 (주문 1건에 여러 줄)",
+     "sql": "SELECT * FROM order_items LIMIT 5;",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "원하는 열만 꺼내기",
+     "sql": "SELECT order_id, order_date, status, total_amount\nFROM orders\nLIMIT 5;",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "계산 열과 별칭: 주문상품 한 줄의 금액",
+     "sql": "SELECT order_item_id,\n       order_id,\n       quantity,\n       unit_price,\n       quantity * unit_price AS line_amount\nFROM order_items\nLIMIT 5;",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "DISTINCT: 겹치는 값을 한 번씩만",
+     "sql": "SELECT DISTINCT status FROM orders;",
+     "rows": 3
+    },
+    {
+     "domain": "shop",
+     "note": "DISTINCT: 겹치는 값을 한 번씩만",
+     "sql": "SELECT DISTINCT city FROM customers;",
+     "rows": 7
+    }
+   ]
+  },
+  {
+   "ch": 2,
+   "items": [
+    {
+     "domain": "shop",
+     "note": "",
+     "sql": "SELECT order_id, order_date, status, total_amount\nFROM orders\nWHERE status = '취소';",
+     "rows": 4
+    },
+    {
+     "domain": "shop",
+     "note": "",
+     "sql": "SELECT order_id, order_date, status, total_amount\nFROM orders\nWHERE status = '환불';",
+     "rows": 2
+    },
+    {
+     "domain": "shop",
+     "note": "완료 주문은 1,000행이 넘어요. 상태 줄은 'OK, 1000 records retrieved'이고 다음 쪽 버튼이 켜져요(1,000행보다 많다는 뜻). 그래서 검산으로 구해요: 2,003 - 141 - 59 = 1,803 (4장에서 세요)",
+     "sql": "SELECT order_id, order_date, status, total_amount\nFROM orders\nWHERE status = '완료';",
+     "rows": 37
+    },
+    {
+     "domain": "shop",
+     "note": "완료가 아닌 주문은 141 + 59 예요.",
+     "sql": "SELECT order_id, order_date, status, total_amount\nFROM orders\nWHERE status <> '완료';",
+     "rows": 6
+    },
+    {
+     "domain": "shop",
+     "note": "30만 원 이상인 주문",
+     "sql": "SELECT order_id, order_date, status, total_amount\nFROM orders\nWHERE total_amount >= 300000;",
+     "rows": 0
+    },
+    {
+     "domain": "shop",
+     "note": "취소나 환불된 주문 가운데 카드로 낸 것",
+     "sql": "SELECT order_id, status, pay_method, total_amount\nFROM orders\nWHERE (status = '취소' OR status = '환불')\n  AND pay_method = '카드';",
+     "rows": 2
+    },
+    {
+     "domain": "shop",
+     "note": "NOT으로 '완료가 아닌' 주문",
+     "sql": "SELECT order_id, status, total_amount\nFROM orders\nWHERE NOT status = '완료';",
+     "rows": 6
+    },
+    {
+     "domain": "shop",
+     "note": "11월 완료 주문. order_date는 DATE라 11월 30일도 들어가요.",
+     "sql": "SELECT order_id, order_date, status, total_amount\nFROM orders\nWHERE status = '완료'\n  AND order_date BETWEEN '2026-11-01' AND '2026-11-30';",
+     "rows": 13
+    },
+    {
+     "domain": "shop",
+     "note": "IN으로 쓰면 OR를 괄호로 묶을 일이 없어요.",
+     "sql": "SELECT order_id, status, pay_method, total_amount\nFROM orders\nWHERE status IN ('취소', '환불')\n  AND pay_method = '카드';",
+     "rows": 2
+    },
+    {
+     "domain": "shop",
+     "note": "이름에 '청소기'가 들어간 상품",
+     "sql": "SELECT product_id, product_name, price\nFROM products\nWHERE product_name LIKE '%청소기%';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "",
+     "sql": "SELECT customer_id, name, grade\nFROM customers\nWHERE grade IS NULL;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "",
+     "sql": "SELECT customer_id, name, grade\nFROM customers\nWHERE grade IS NOT NULL;",
+     "rows": 40
+    },
+    {
+     "domain": "shop",
+     "note": "3값 논리: 'VIP다' + 'VIP가 아니다' + '모름'",
+     "sql": "SELECT customer_id, name, grade\nFROM customers\nWHERE grade = 'VIP';",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "",
+     "sql": "SELECT customer_id, name, grade\nFROM customers\nWHERE grade <> 'VIP';",
+     "rows": 35
+    },
+    {
+     "domain": "shop",
+     "note": "12 + 183 + 5 = 200. 등급이 NULL인 5명은 위 두 결과 어디에도 없어요. NULL과 비교하면 참도 거짓도 아닌 '모름'이에요. VIP가 아닌 고객을 빠짐없이 뽑으려면 NULL도 함께 물어요.",
+     "sql": "SELECT customer_id, name, grade\nFROM customers\nWHERE grade <> 'VIP' OR grade IS NULL;",
+     "rows": 36
+    },
+    {
+     "domain": "shop",
+     "note": "금액이 가장 큰 주문 5건. 첫 행이 408,500원이에요.",
+     "sql": "SELECT order_id, order_date, status, total_amount\nFROM orders\nORDER BY total_amount DESC\nLIMIT 5;",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "여러 열로 정렬: 최근 날짜 먼저, 같은 날이면 금액 큰 순",
+     "sql": "SELECT order_id, order_date, total_amount\nFROM orders\nORDER BY order_date DESC, total_amount DESC\nLIMIT 5;",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "NULL의 자리: MySQL은 오름차순에서 NULL을 맨 앞에 둬요.",
+     "sql": "SELECT customer_id, name, grade\nFROM customers\nORDER BY grade, customer_id\nLIMIT 7;",
+     "rows": 7
+    },
+    {
+     "domain": "shop",
+     "note": "",
+     "sql": "SELECT order_id, order_date, total_amount\nFROM orders\nWHERE status = '완료'\n  AND order_date BETWEEN '2026-11-01' AND '2026-11-30'\nORDER BY total_amount DESC\nLIMIT 5;",
+     "rows": 5
+    }
+   ]
+  },
+  {
+   "ch": 3,
+   "items": [
+    {
+     "domain": "shop",
+     "note": "공백만 든 칸(' ')은 빈 문자열('')과 다른 값이에요. TRIM으로 앞뒤 공백을 지우면 같아져요. 1이 참, 0이 거짓이에요.",
+     "sql": "SELECT ' ' = '' AS is_same,\n       TRIM(' ') = '' AS is_same_after_trim;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "성만 꺼내고, 이름 뒤에 '님'을 붙여요.",
+     "sql": "SELECT customer_id,\n       name,\n       SUBSTRING(name, 1, 1) AS family_name,\n       CONCAT(name, '님') AS greeting\nFROM customers\nORDER BY customer_id\nLIMIT 5;",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "글자 수는 CHAR_LENGTH, LENGTH는 바이트 수예요.",
+     "sql": "SELECT product_name,\n       CHAR_LENGTH(product_name) AS char_count,\n       LENGTH(product_name) AS byte_count\nFROM products\nWHERE category = '디지털'\nORDER BY product_id;",
+     "rows": 8
+    },
+    {
+     "domain": "shop",
+     "note": "띄어쓰기 없이 찾기: 상품 이름의 공백을 지우고 비교해요.",
+     "sql": "SELECT product_id, product_name, price\nFROM products\nWHERE REPLACE(product_name, ' ', '') LIKE '%핸디청소기%';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "10% 할인가를 천 원 단위로: 반올림(ROUND)과 버림(TRUNCATE)",
+     "sql": "SELECT product_name,\n       price,\n       ROUND(price * 0.9, -3) AS sale_round,\n       TRUNCATE(price * 0.9, -3) AS sale_truncate\nFROM products\nWHERE category = '디지털'\nORDER BY product_id;",
+     "rows": 8
+    },
+    {
+     "domain": "shop",
+     "note": "주문 번호 500번마다 하나씩: 연·월·요일과 '연-월' 글자",
+     "sql": "SELECT order_date,\n       YEAR(order_date) AS order_year,\n       MONTH(order_date) AS order_month,\n       DAYNAME(order_date) AS day_name,\n       DATE_FORMAT(order_date, '%Y-%m') AS order_ym\nFROM orders\nWHERE order_id IN (10001, 10500, 11000, 11500, 12000)\nORDER BY order_id;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "배송까지 걸린 날 수와 반품 기한(주문 뒤 7일, 이 책의 규칙) 배송 전이면 delivered_date가 NULL이라 날 수도 NULL이에요.",
+     "sql": "SELECT order_date,\n       delivered_date,\n       DATEDIFF(delivered_date, order_date) AS delivery_days,\n       DATE_ADD(order_date, INTERVAL 7 DAY) AS return_deadline\nFROM orders\nWHERE order_date = '2026-11-27'\nORDER BY order_id\nLIMIT 8;",
+     "rows": 0
+    },
+    {
+     "domain": "shop",
+     "note": "등급이 NULL이면 '미정'으로 보여 줘요. 저장된 값은 그대로예요.",
+     "sql": "SELECT customer_id,\n       name,\n       grade,\n       IFNULL(grade, '미정') AS grade_label\nFROM customers\nORDER BY grade, customer_id\nLIMIT 7;",
+     "rows": 7
+    },
+    {
+     "domain": "shop",
+     "note": "COALESCE는 괄호 안에서 NULL이 아닌 첫 값을 돌려줘요.",
+     "sql": "SELECT order_id,\n       coupon_code,\n       COALESCE(coupon_code, '쿠폰 없음') AS coupon_label\nFROM orders\nWHERE order_date = '2026-11-27'\nORDER BY order_id\nLIMIT 8;",
+     "rows": 0
+    },
+    {
+     "domain": "shop",
+     "note": "글자를 숫자·날짜로: 따옴표 안의 '12'는 글자예요.",
+     "sql": "SELECT '12' + 1 AS auto_cast,\n       CAST('12' AS SIGNED) + 1 AS with_cast,\n       CAST('2026-11-30' AS DATE) AS to_date;",
+     "rows": 1
+    },
+    {
+     "domain": "civic",
+     "note": "",
+     "sql": "SELECT complaint_id, status, processed_date\nFROM complaints\nWHERE NULLIF(processed_date, '') IS NULL\nORDER BY complaint_id;",
+     "rows": 19
+    },
+    {
+     "domain": "shop",
+     "note": "11월 30일 주문에 금액 구간 라벨을 붙여요.",
+     "sql": "SELECT order_id,\n       total_amount,\n       CASE\n         WHEN total_amount < 30000 THEN '3만 원 미만'\n         WHEN total_amount < 70000 THEN '3만~7만 원'\n         ELSE '7만 원 이상'\n       END AS amount_band\nFROM orders\nWHERE order_date = '2026-11-30'\nORDER BY order_id;",
+     "rows": 0
+    },
+    {
+     "domain": "shop",
+     "note": "경계값: 30000원과 70000원은 첫 WHEN에 걸릴까요? 0이면 거짓이라 다음 WHEN으로 내려가요.",
+     "sql": "SELECT 30000 < 30000 AS first_when,\n       70000 < 70000 AS second_when;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "단순형 CASE: 값 하나를 차례로 견줘요.",
+     "sql": "SELECT order_id,\n       status,\n       CASE status\n         WHEN '완료' THEN '매출'\n         ELSE '매출 아님'\n       END AS sales_flag\nFROM orders\nWHERE order_date = '2026-11-30'\nORDER BY order_id;",
+     "rows": 0
+    },
+    {
+     "domain": "game",
+     "note": "도윤의 첫 쿼리. 1,000행이 넘어 상태 줄은 'OK, 1000 records retrieved'이고 다음 쪽 버튼이 켜져요. 몇 행인지는 4장에서 세요.",
+     "sql": "SELECT player_id, login_at\nFROM logins\nWHERE login_at BETWEEN '2026-11-01' AND '2026-11-30';",
+     "rows": 130
+    },
+    {
+     "domain": "game",
+     "note": "같은 범위에서 가장 늦은 접속 5건. 11월 30일이 보이나요? Workbench는 login_at 칸에 날짜만 보여 줘요. 시각은 DATE_FORMAT으로 글자로 바꾼 login_time에서 읽어요.",
+     "sql": "SELECT player_id,\n       login_at,\n       DATE_FORMAT(login_at, '%Y-%m-%d %H:%i:%s') AS login_time\nFROM logins\nWHERE login_at BETWEEN '2026-11-01' AND '2026-11-30'\nORDER BY login_at DESC\nLIMIT 5;",
+     "rows": 5
+    },
+    {
+     "domain": "game",
+     "note": "11월 30일 하루만 같은 방식으로 뽑으면? '2026-11-30'은 그날 0시 0분 0초 한 점이에요.",
+     "sql": "SELECT player_id, login_at\nFROM logins\nWHERE login_at BETWEEN '2026-11-30' AND '2026-11-30';",
+     "rows": 0
+    },
+    {
+     "domain": "game",
+     "note": "이상~미만으로: 30일 0시 이상, 12월 1일 0시 미만",
+     "sql": "SELECT player_id, login_at\nFROM logins\nWHERE login_at >= '2026-11-30'\n  AND login_at < '2026-12-01';",
+     "rows": 10
+    },
+    {
+     "domain": "game",
+     "note": "열을 DATE()로 감싸도 답은 같아요(17장에서 느린 까닭을 봐요).",
+     "sql": "SELECT player_id, login_at\nFROM logins\nWHERE DATE(login_at) = '2026-11-30';",
+     "rows": 10
+    },
+    {
+     "domain": "game",
+     "note": "11월 전체를 이상~미만으로. 가장 늦은 접속이 30일 밤이에요.",
+     "sql": "SELECT player_id,\n       login_at,\n       DATE_FORMAT(login_at, '%Y-%m-%d %H:%i:%s') AS login_time\nFROM logins\nWHERE login_at >= '2026-11-01'\n  AND login_at < '2026-12-01'\nORDER BY login_at DESC\nLIMIT 5;",
+     "rows": 5
+    },
+    {
+     "domain": "game",
+     "note": "완성: 11월 접속 전부에 날짜와 시간대를 붙여요. 1,000행이 넘어요. 몇 행인지, 날마다 몇 명인지는 4장에서 세요.",
+     "sql": "SELECT player_id,\n       login_at,\n       DATE(login_at) AS login_day,\n       CASE\n         WHEN HOUR(login_at) < 6 THEN '새벽'\n         WHEN HOUR(login_at) < 18 THEN '낮'\n         WHEN HOUR(login_at) < 22 THEN '저녁'\n         ELSE '밤'\n       END AS time_band\nFROM logins\nWHERE login_at >= '2026-11-01'\n  AND login_at < '2026-12-01'\nORDER BY login_at;",
+     "rows": 140
+    },
+    {
+     "domain": "game",
+     "note": "검산: 경계 시각 세 개. 10월 31일 23:59:59는 11월이 아니에요. 자정을 넘긴 접속은 접속한 시각(login_at)의 날짜로 봐요.",
+     "sql": "SELECT DATE_FORMAT(login_at, '%Y-%m-%d %H:%i:%s') AS login_time,\n       logout_at,\n       DATE(login_at) AS login_day,\n       CASE\n         WHEN HOUR(login_at) < 6 THEN '새벽'\n         WHEN HOUR(login_at) < 18 THEN '낮'\n         WHEN HOUR(login_at) < 22 THEN '저녁'\n         ELSE '밤'\n       END AS time_band\nFROM logins\nWHERE login_at IN ('2026-10-31 23:59:59',\n                   '2026-11-01 00:00:00',\n                   '2026-11-30 23:59:59')\nORDER BY login_at;",
+     "rows": 0
+    },
+    {
+     "domain": "game",
+     "note": "검산: 위 세 시각 가운데 11월 범위에 드는 것은 두 개예요.",
+     "sql": "SELECT login_at,\n       DATE_FORMAT(login_at, '%Y-%m-%d %H:%i:%s') AS login_time,\n       logout_at\nFROM logins\nWHERE login_at IN ('2026-10-31 23:59:59',\n                   '2026-11-01 00:00:00',\n                   '2026-11-30 23:59:59')\n  AND login_at >= '2026-11-01'\n  AND login_at < '2026-12-01';",
+     "rows": 0
+    }
+   ]
+  },
+  {
+   "ch": 4,
+   "items": [
+    {
+     "domain": "shop",
+     "note": "여는 장면: 등급별 고객 수를 두 가지로 세기",
+     "sql": "SELECT grade,\n       COUNT(*) AS row_count,\n       COUNT(grade) AS grade_count\nFROM customers\nGROUP BY grade\nORDER BY grade;",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "2장에서 검산으로 구한 완료 주문 1,803건을 직접 세요.",
+     "sql": "SELECT COUNT(*) AS order_count\nFROM orders\nWHERE status = '완료';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "주문 2,003건이 한 줄로 접혀요.",
+     "sql": "SELECT COUNT(*) AS order_count,\n       SUM(total_amount) AS total_sales,\n       MIN(total_amount) AS min_amount,\n       MAX(total_amount) AS max_amount\nFROM orders;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "완료 주문만 더한 매출",
+     "sql": "SELECT COUNT(*) AS order_count,\n       SUM(total_amount) AS total_sales\nFROM orders\nWHERE status = '완료';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "AVG는 NULL을 빼고 나눠요. 배송일이 없는 주문은 빠져요.",
+     "sql": "SELECT COUNT(*) AS order_count,\n       COUNT(delivered_date) AS delivered_count,\n       AVG(DATEDIFF(delivered_date, order_date)) AS avg_days\nFROM orders;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "배송일 없는 주문을 0으로 채우면 2003으로 나눠 평균이 작아져요.",
+     "sql": "SELECT AVG(DATEDIFF(delivered_date, order_date)) AS avg_days,\n       AVG(IFNULL(DATEDIFF(delivered_date, order_date), 0))\n         AS avg_days_zero\nFROM orders;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "행 수, 등급이 있는 고객 수, 서로 다른 등급 수",
+     "sql": "SELECT COUNT(*) AS row_count,\n       COUNT(grade) AS grade_count,\n       COUNT(DISTINCT grade) AS grade_kinds\nFROM customers;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "주문 건수와 주문한 사람 수",
+     "sql": "SELECT COUNT(*) AS order_count,\n       COUNT(DISTINCT customer_id) AS customer_count\nFROM orders;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "상태별 주문 수. 검산: 1803 + 141 + 59 = 2003",
+     "sql": "SELECT status,\n       COUNT(*) AS order_count\nFROM orders\nGROUP BY status\nORDER BY status;",
+     "rows": 3
+    },
+    {
+     "domain": "shop",
+     "note": "월별 완료 매출. 검산: 다섯 달 합 = 104072200",
+     "sql": "SELECT DATE_FORMAT(order_date, '%Y-%m') AS order_month,\n       COUNT(*) AS order_count,\n       SUM(total_amount) AS total_sales\nFROM orders\nWHERE status = '완료'\nGROUP BY DATE_FORMAT(order_date, '%Y-%m')\nORDER BY order_month;",
+     "rows": 3
+    },
+    {
+     "domain": "shop",
+     "note": "열 둘로 묶기: 월 × 결제 수단. 검산: order_count 합 = 1803",
+     "sql": "SELECT DATE_FORMAT(order_date, '%Y-%m') AS order_month,\n       pay_method,\n       COUNT(*) AS order_count\nFROM orders\nWHERE status = '완료'\nGROUP BY DATE_FORMAT(order_date, '%Y-%m'), pay_method\nORDER BY order_month, pay_method;",
+     "rows": 7
+    },
+    {
+     "domain": "shop",
+     "note": "주문이 20건 이상인 날. 묶은 뒤 그룹을 걸러요.",
+     "sql": "SELECT order_date,\n       COUNT(*) AS order_count\nFROM orders\nGROUP BY order_date\nHAVING COUNT(*) >= 20\nORDER BY order_date;",
+     "rows": 0
+    },
+    {
+     "domain": "shop",
+     "note": "25건 이상이면",
+     "sql": "SELECT order_date,\n       COUNT(*) AS order_count\nFROM orders\nGROUP BY order_date\nHAVING COUNT(*) >= 25\nORDER BY order_date;",
+     "rows": 0
+    },
+    {
+     "domain": "shop",
+     "note": "WHERE로 완료만 남긴 뒤 묶으면 날마다 건수가 줄어요.",
+     "sql": "SELECT order_date,\n       COUNT(*) AS order_count\nFROM orders\nWHERE status = '완료'\nGROUP BY order_date\nHAVING COUNT(*) >= 20\nORDER BY order_date;",
+     "rows": 0
+    },
+    {
+     "domain": "shop",
+     "note": "완료 주문을 결제 수단별로, 200건 이상인 수단만, 매출 큰 순",
+     "sql": "SELECT pay_method,\n       COUNT(*) AS order_count,\n       SUM(total_amount) AS total_sales\nFROM orders\nWHERE status = '완료'\nGROUP BY pay_method\nHAVING COUNT(*) >= 200\nORDER BY total_sales DESC;",
+     "rows": 0
+    },
+    {
+     "domain": "shop",
+     "note": "",
+     "sql": "SELECT DATE_FORMAT(order_date, '%Y-%m') AS order_month,\n       COUNT(*) AS order_count,\n       SUM(CASE WHEN status = '완료' THEN 1 ELSE 0 END) AS completed,\n       SUM(CASE WHEN status = '취소' THEN 1 ELSE 0 END) AS canceled,\n       SUM(CASE WHEN status = '환불' THEN 1 ELSE 0 END) AS refunded\nFROM orders\nGROUP BY DATE_FORMAT(order_date, '%Y-%m')\nORDER BY order_month;",
+     "rows": 3
+    },
+    {
+     "domain": "shop",
+     "note": "검산: 세 열을 전체로 다시 세면 2장의 숫자와 같아야 해요.",
+     "sql": "SELECT SUM(CASE WHEN status = '완료' THEN 1 ELSE 0 END) AS completed,\n       SUM(CASE WHEN status = '취소' THEN 1 ELSE 0 END) AS canceled,\n       SUM(CASE WHEN status = '환불' THEN 1 ELSE 0 END) AS refunded,\n       COUNT(*) AS order_count\nFROM orders;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "3장의 금액 구간을 세요. 검산: 세 구간 합 = 2003",
+     "sql": "SELECT SUM(CASE WHEN total_amount < 30000 THEN 1 ELSE 0 END)\n         AS small_count,\n       SUM(CASE WHEN total_amount >= 30000\n                 AND total_amount < 70000 THEN 1 ELSE 0 END)\n         AS medium_count,\n       SUM(CASE WHEN total_amount >= 70000 THEN 1 ELSE 0 END)\n         AS large_count,\n       COUNT(*) AS order_count\nFROM orders;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "비율과 ROUND: MySQL의 /는 정수끼리 나눠도 소수가 나와요.",
+     "sql": "SELECT 588 / 2003 AS ratio,\n       588 DIV 2003 AS int_div;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "쿠폰을 쓴 주문 비율(%)",
+     "sql": "SELECT COUNT(coupon_code) AS coupon_orders,\n       COUNT(*) AS order_count,\n       ROUND(100 * COUNT(coupon_code) / COUNT(*), 1) AS coupon_pct\nFROM orders;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "고객 전체. 여는 장면 row_count 합: 5 + 12 + 29 + 45 + 109",
+     "sql": "SELECT COUNT(*) AS customer_count\nFROM customers;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "완료 매출 전체. 월별 total_sales 합과 같아야 해요. 21021600 + 19516900 + 19152500 + 18808800 + 25572400",
+     "sql": "SELECT SUM(total_amount) AS total_sales\nFROM orders\nWHERE status = '완료';",
+     "rows": 1
+    }
+   ]
+  },
+  {
+   "ch": 5,
+   "items": [
+    {
+     "domain": "shop",
+     "note": "주문이 가장 많은 67번 고객의 주문 수",
+     "sql": "SELECT COUNT(*) AS order_count\nFROM orders\nWHERE customer_id = 67;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "같은 고객의 이름·등급은 고객 표에 한 번만 적혀 있어요.",
+     "sql": "SELECT customer_id,\n       name,\n       grade\nFROM customers\nWHERE customer_id = 67;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "잇기 전: 주문 표의 행 수",
+     "sql": "SELECT COUNT(*) AS row_count\nFROM orders;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "주문에 고객 이름·등급을 붙여요. 앞 5행만 봐요.",
+     "sql": "SELECT o.order_id,\n       o.customer_id,\n       c.name,\n       c.grade,\n       o.total_amount\nFROM orders o\nINNER JOIN customers c ON c.customer_id = o.customer_id\nORDER BY o.order_id\nLIMIT 5;",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "잇기 뒤: 행 수. 검산: 잇기 전 2003행 → 잇기 뒤 1995행",
+     "sql": "SELECT COUNT(*) AS row_count\nFROM orders o\nINNER JOIN customers c ON c.customer_id = o.customer_id;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "8행은 어디 갔을까요? 주문 표의 고객 번호를 큰 쪽부터 봐요. 고객 표의 번호는 1~200이에요.",
+     "sql": "SELECT customer_id,\n       COUNT(*) AS order_count\nFROM orders\nGROUP BY customer_id\nORDER BY customer_id DESC\nLIMIT 5;",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "고객 표를 모두 남기고 주문을 붙여요. 짝 없는 쪽은 NULL이에요. 12번은 주문 1건, 13번은 4건, 14번은 주문이 없어요.",
+     "sql": "SELECT c.customer_id,\n       c.name,\n       o.order_id,\n       o.total_amount\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nWHERE c.customer_id BETWEEN 12 AND 14\nORDER BY c.customer_id, o.order_id;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "잇기 뒤 행 수. 검산: 고객 200행 → 잇기 뒤 2007행",
+     "sql": "SELECT COUNT(*) AS row_count\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.customer_id;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "짝 없는 행 찾기: 주문이 없는 고객",
+     "sql": "SELECT c.customer_id,\n       c.name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nWHERE o.order_id IS NULL\nORDER BY c.customer_id;",
+     "rows": 4
+    },
+    {
+     "domain": "shop",
+     "note": "거꾸로: 고객 표에 없는 번호의 주문",
+     "sql": "SELECT o.order_id,\n       o.customer_id,\n       o.status,\n       o.total_amount\nFROM orders o\nLEFT JOIN customers c ON c.customer_id = o.customer_id\nWHERE c.customer_id IS NULL\nORDER BY o.order_id;",
+     "rows": 2
+    },
+    {
+     "domain": "shop",
+     "note": "검산: 주문한 고객 수. 200 = 188 + 12, 191 = 188 + 3",
+     "sql": "SELECT COUNT(DISTINCT o.customer_id) AS customer_count\nFROM orders o\nINNER JOIN customers c ON c.customer_id = o.customer_id;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "고객을 붙이면 완료 매출이 줄어요. 검산: 완료 주문 1803행 → 잇기 뒤 1796행",
+     "sql": "SELECT COUNT(*) AS row_count,\n       SUM(o.total_amount) AS total_sales\nFROM orders o\nINNER JOIN customers c ON c.customer_id = o.customer_id\nWHERE o.status = '완료';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "빠진 몫: 고객 표에 없는 번호의 완료 주문 검산: 104072200 - 103507700 = 564500",
+     "sql": "SELECT COUNT(*) AS row_count,\n       SUM(o.total_amount) AS total_sales\nFROM orders o\nLEFT JOIN customers c ON c.customer_id = o.customer_id\nWHERE c.customer_id IS NULL\n  AND o.status = '완료';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "주문 표를 모두 남기면 완료 매출이 그대로예요.",
+     "sql": "SELECT COUNT(*) AS row_count,\n       SUM(o.total_amount) AS total_sales\nFROM orders o\nLEFT JOIN customers c ON c.customer_id = o.customer_id\nWHERE o.status = '완료';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "잇기 전: 완료 주문 수",
+     "sql": "SELECT COUNT(*) AS row_count\nFROM orders\nWHERE status = '완료';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "주문 10005번에 주문상품을 붙여요. 상품이 세 줄이에요.",
+     "sql": "SELECT o.order_id,\n       o.total_amount,\n       oi.product_id,\n       oi.quantity,\n       oi.unit_price\nFROM orders o\nINNER JOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.order_id = 10005\nORDER BY oi.order_item_id;",
+     "rows": 3
+    },
+    {
+     "domain": "shop",
+     "note": "잇기 뒤 행 수. 검산: 완료 주문 1803행 → 잇기 뒤 3124행",
+     "sql": "SELECT COUNT(*) AS row_count\nFROM orders o\nINNER JOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.status = '완료';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "붙인 뒤 주문 금액을 더하면 두 배가 넘어요.",
+     "sql": "SELECT COUNT(*) AS row_count,\n       SUM(o.total_amount) AS total_sales\nFROM orders o\nINNER JOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.status = '완료';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "주문 한 건이 몇 줄로 되풀이됐나: 줄이 많은 주문 5건",
+     "sql": "SELECT o.order_id,\n       COUNT(*) AS item_rows,\n       o.total_amount\nFROM orders o\nINNER JOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.status = '완료'\nGROUP BY o.order_id, o.total_amount\nORDER BY item_rows DESC, o.order_id\nLIMIT 5;",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "DISTINCT로 덮어도 맞지 않아요(4장 자주 하는 실수). 금액이 같은 다른 주문까지 한 번만 더해져요.",
+     "sql": "SELECT SUM(DISTINCT o.total_amount) AS total_sales\nFROM orders o\nINNER JOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.status = '완료';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "total_amount는 주문 표 한 행의 값이에요. 주문상품이 필요 없으면 붙이지 않아요.",
+     "sql": "SELECT COUNT(*) AS row_count,\n       SUM(total_amount) AS total_sales\nFROM orders\nWHERE status = '완료';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "주문–주문상품–상품: 상품 이름과 분류를 붙여요. 앞 5행만.",
+     "sql": "SELECT o.order_id,\n       p.product_name,\n       p.category,\n       oi.quantity\nFROM orders o\nINNER JOIN order_items oi ON oi.order_id = o.order_id\nINNER JOIN products p ON p.product_id = oi.product_id\nWHERE o.status = '완료'\nORDER BY o.order_id, oi.order_item_id\nLIMIT 5;",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "검산: 주문상품 한 줄에 상품은 하나라 행 수가 그대로예요. 주문+주문상품 3124행 → 상품까지 3124행",
+     "sql": "SELECT COUNT(*) AS row_count\nFROM orders o\nINNER JOIN order_items oi ON oi.order_id = o.order_id\nINNER JOIN products p ON p.product_id = oi.product_id\nWHERE o.status = '완료';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "고객까지 넷을 이으면 고객 표에 없는 번호의 상품 줄이 빠져요. 검산: 3124행 → 3107행",
+     "sql": "SELECT COUNT(*) AS row_count\nFROM orders o\nINNER JOIN customers c ON c.customer_id = o.customer_id\nINNER JOIN order_items oi ON oi.order_id = o.order_id\nINNER JOIN products p ON p.product_id = oi.product_id\nWHERE o.status = '완료';",
+     "rows": 1
+    },
+    {
+     "domain": "bank",
+     "note": "지안의 첫 쿼리: 고객·계좌·거래를 다 잇고 고객별 잔액 합계",
+     "sql": "SELECT c.customer_id,\n       c.name,\n       SUM(a.balance) AS total_balance\nFROM customers c\nINNER JOIN accounts a ON a.customer_id = c.customer_id\nINNER JOIN transactions t ON t.account_id = a.account_id\nGROUP BY c.customer_id, c.name\nORDER BY c.customer_id;",
+     "rows": 9
+    },
+    {
+     "domain": "bank",
+     "note": "같은 잇기로 잔액을 모두 더하면",
+     "sql": "SELECT SUM(a.balance) AS total_balance\nFROM customers c\nINNER JOIN accounts a ON a.customer_id = c.customer_id\nINNER JOIN transactions t ON t.account_id = a.account_id;",
+     "rows": 1
+    },
+    {
+     "domain": "bank",
+     "note": "세린의 검산: 계좌 표만 더한 마감 잔액",
+     "sql": "SELECT COUNT(*) AS account_count,\n       SUM(balance) AS total_balance\nFROM accounts;",
+     "rows": 1
+    },
+    {
+     "domain": "bank",
+     "note": "행 수 확인: 계좌 536행 → 셋을 이은 뒤 몇 행, 계좌·고객은 몇",
+     "sql": "SELECT COUNT(*) AS row_count,\n       COUNT(DISTINCT a.account_id) AS account_count,\n       COUNT(DISTINCT c.customer_id) AS customer_count\nFROM customers c\nINNER JOIN accounts a ON a.customer_id = c.customer_id\nINNER JOIN transactions t ON t.account_id = a.account_id;",
+     "rows": 1
+    },
+    {
+     "domain": "bank",
+     "note": "계좌마다 거래가 몇 줄인가: 고객 1~4번 잔액이 거래 줄 수만큼 되풀이돼요. 0줄이면 INNER JOIN에서 빠져요.",
+     "sql": "SELECT a.customer_id,\n       a.account_id,\n       a.balance,\n       COUNT(t.txn_id) AS txn_rows\nFROM accounts a\nLEFT JOIN transactions t ON t.account_id = a.account_id\nWHERE a.customer_id <= 4\nGROUP BY a.customer_id, a.account_id, a.balance\nORDER BY a.account_id;",
+     "rows": 5
+    },
+    {
+     "domain": "bank",
+     "note": "빠진 몫: 거래가 없는 계좌",
+     "sql": "SELECT COUNT(*) AS account_count,\n       SUM(a.balance) AS total_balance\nFROM accounts a\nLEFT JOIN transactions t ON t.account_id = a.account_id\nWHERE t.txn_id IS NULL;",
+     "rows": 1
+    },
+    {
+     "domain": "bank",
+     "note": "따라 풀기 완성: 거래 표를 빼고 고객·계좌만 이어요.",
+     "sql": "SELECT c.customer_id,\n       c.name,\n       COUNT(*) AS account_count,\n       SUM(a.balance) AS total_balance\nFROM customers c\nINNER JOIN accounts a ON a.customer_id = c.customer_id\nGROUP BY c.customer_id, c.name\nORDER BY c.customer_id;",
+     "rows": 11
+    },
+    {
+     "domain": "bank",
+     "note": "검산: 잇기 뒤 행 수와 합. 계좌 536행 → 잇기 뒤 536행",
+     "sql": "SELECT COUNT(*) AS row_count,\n       COUNT(DISTINCT c.customer_id) AS customer_count,\n       SUM(a.balance) AS total_balance\nFROM customers c\nINNER JOIN accounts a ON a.customer_id = c.customer_id;",
+     "rows": 1
+    },
+    {
+     "domain": "bank",
+     "note": "검산: 계좌가 없는 고객. 300 = 286 + 14",
+     "sql": "SELECT COUNT(*) AS customer_count\nFROM customers c\nLEFT JOIN accounts a ON a.customer_id = c.customer_id\nWHERE a.account_id IS NULL;",
+     "rows": 1
+    }
+   ]
+  },
+  {
+   "ch": 6,
+   "items": [
+    {
+     "domain": "civic",
+     "note": "여는 장면: 11월에 방문 민원이 한 건도 없는 동",
+     "sql": "SELECT region_id,\n       region_name\nFROM regions\nWHERE region_level = '동'\n  AND region_id NOT IN (\n      SELECT region_id\n      FROM complaints\n      WHERE channel = '방문'\n        AND received_at >= '2026-11-01'\n        AND received_at < '2026-12-01'\n  );",
+     "rows": 18
+    },
+    {
+     "domain": "civic",
+     "note": "0행이면 안쪽부터. 괄호 안 쿼리만 따로 실행해요.",
+     "sql": "SELECT region_id\nFROM complaints\nWHERE channel = '방문'\n  AND received_at >= '2026-11-01'\n  AND received_at < '2026-12-01';",
+     "rows": 6
+    },
+    {
+     "domain": "civic",
+     "note": "안쪽 결과를 세어 봐요. 16행 가운데 동 번호가 있는 행은?",
+     "sql": "SELECT COUNT(*) AS row_count,\n       COUNT(region_id) AS region_count\nFROM complaints\nWHERE channel = '방문'\n  AND received_at >= '2026-11-01'\n  AND received_at < '2026-12-01';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "안쪽만: 평균 주문 금액",
+     "sql": "SELECT AVG(total_amount) AS avg_amount\nFROM orders;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "평균 주문 금액보다 큰 주문 수. 2,003건의 절반보다 많을까요?",
+     "sql": "SELECT COUNT(*) AS order_count\nFROM orders\nWHERE total_amount > (\n    SELECT AVG(total_amount)\n    FROM orders\n);",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "안쪽만: 가장 비싼 가격",
+     "sql": "SELECT MAX(price) AS max_price\nFROM products;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "가장 비싼 상품의 행. 4장 MAX는 값만, 이제 그 행을 꺼내요.",
+     "sql": "SELECT product_id,\n       product_name,\n       category,\n       price\nFROM products\nWHERE price = (\n    SELECT MAX(price)\n    FROM products\n);",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "SELECT 자리에도 값 하나를 둘 수 있어요. 비싼 상품 셋과 평균의 차이",
+     "sql": "SELECT product_name,\n       price,\n       price - (SELECT AVG(price) FROM products) AS over_avg\nFROM products\nORDER BY price DESC\nLIMIT 3;",
+     "rows": 3
+    },
+    {
+     "domain": "shop",
+     "note": "11월에 주문한 고객. 4장의 170명과 비교해 봐요.",
+     "sql": "SELECT COUNT(*) AS customer_count\nFROM customers\nWHERE customer_id IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_date >= '2026-11-01'\n      AND order_date < '2026-12-01'\n);",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "주문한 적이 있는 고객: 바깥 행마다 안쪽에 짝이 있는지 봐요.",
+     "sql": "SELECT COUNT(*) AS customer_count\nFROM customers c\nWHERE EXISTS (\n    SELECT 1\n    FROM orders o\n    WHERE o.customer_id = c.customer_id\n);",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "주문이 없는 고객: NOT EXISTS",
+     "sql": "SELECT COUNT(*) AS customer_count\nFROM customers c\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM orders o\n    WHERE o.customer_id = c.customer_id\n);",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "같은 질문을 NOT IN으로. orders.customer_id에는 NULL이 없어요.",
+     "sql": "SELECT COUNT(*) AS customer_count\nFROM customers\nWHERE customer_id NOT IN (\n    SELECT customer_id\n    FROM orders\n);",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "같은 질문을 5장 LEFT JOIN으로",
+     "sql": "SELECT COUNT(*) AS customer_count\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nWHERE o.order_id IS NULL;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "NOT IN 목록에 NULL이 하나 섞이면: 1은 참, NULL은 모름",
+     "sql": "SELECT 101 NOT IN (102, 103) AS without_null,\n       101 NOT IN (102, 103, NULL) AS with_null;",
+     "rows": 1
+    },
+    {
+     "domain": "civic",
+     "note": "여는 장면 고치기: NOT EXISTS는 행이 있는지만 봐요.",
+     "sql": "SELECT r.region_id,\n       r.region_name\nFROM regions r\nWHERE r.region_level = '동'\n  AND NOT EXISTS (\n      SELECT 1\n      FROM complaints c\n      WHERE c.region_id = r.region_id\n        AND c.channel = '방문'\n        AND c.received_at >= '2026-11-01'\n        AND c.received_at < '2026-12-01'\n  );",
+     "rows": 18
+    },
+    {
+     "domain": "civic",
+     "note": "여는 장면 고치기: 또는 안쪽에서 NULL을 먼저 빼요.",
+     "sql": "SELECT region_id,\n       region_name\nFROM regions\nWHERE region_level = '동'\n  AND region_id NOT IN (\n      SELECT region_id\n      FROM complaints\n      WHERE channel = '방문'\n        AND received_at >= '2026-11-01'\n        AND received_at < '2026-12-01'\n        AND region_id IS NOT NULL\n  );",
+     "rows": 18
+    },
+    {
+     "domain": "shop",
+     "note": "안쪽만: 주문별 상품 금액 합. 주문 한 건이 한 행이에요. Workbench는 1,000행씩 쪽으로 나눠 보여요(행 수는 아래에서 세요).",
+     "sql": "SELECT order_id,\n       SUM(quantity * unit_price) AS item_sum\nFROM order_items\nGROUP BY order_id;",
+     "rows": 43
+    },
+    {
+     "domain": "shop",
+     "note": "안쪽을 괄호로 싸서 FROM에 두면 행 수를 셀 수 있어요.",
+     "sql": "SELECT COUNT(*) AS row_count\nFROM (\n    SELECT order_id,\n           SUM(quantity * unit_price) AS item_sum\n    FROM order_items\n    GROUP BY order_id\n) ol;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "주문별로 먼저 묶은 뒤 주문 표와 이어요. 행이 부풀지 않아요.",
+     "sql": "SELECT COUNT(*) AS order_count,\n       SUM(o.total_amount) AS total_sales,\n       SUM(ol.item_sum) AS item_sales\nFROM orders o\nINNER JOIN (\n    SELECT order_id,\n           SUM(quantity * unit_price) AS item_sum\n    FROM order_items\n    GROUP BY order_id\n) ol ON ol.order_id = o.order_id\nWHERE o.status = '완료';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "같은 쿼리를 WITH로: 안쪽을 앞으로 꺼내 이름을 붙여요.",
+     "sql": "WITH order_lines AS (\n    SELECT order_id,\n           SUM(quantity * unit_price) AS item_sum\n    FROM order_items\n    GROUP BY order_id\n)\nSELECT COUNT(*) AS order_count,\n       SUM(o.total_amount) AS total_sales,\n       SUM(ol.item_sum) AS item_sales\nFROM orders o\nINNER JOIN order_lines ol ON ol.order_id = o.order_id\nWHERE o.status = '완료';",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "UNION: 둘을 합치고 겹친 행은 하나로",
+     "sql": "SELECT customer_id\nFROM orders\nWHERE order_date >= '2026-10-01'\n  AND order_date < '2026-11-01'\nUNION\nSELECT customer_id\nFROM orders\nWHERE order_date >= '2026-11-01'\n  AND order_date < '2026-12-01'\nORDER BY customer_id;",
+     "rows": 15
+    },
+    {
+     "domain": "shop",
+     "note": "UNION ALL: 겹친 행도 그대로",
+     "sql": "SELECT customer_id\nFROM orders\nWHERE order_date >= '2026-10-01'\n  AND order_date < '2026-11-01'\nUNION ALL\nSELECT customer_id\nFROM orders\nWHERE order_date >= '2026-11-01'\n  AND order_date < '2026-12-01'\nORDER BY customer_id;",
+     "rows": 15
+    },
+    {
+     "domain": "shop",
+     "note": "INTERSECT: 두 달 모두 주문한 고객",
+     "sql": "SELECT customer_id\nFROM orders\nWHERE order_date >= '2026-10-01'\n  AND order_date < '2026-11-01'\nINTERSECT\nSELECT customer_id\nFROM orders\nWHERE order_date >= '2026-11-01'\n  AND order_date < '2026-12-01'\nORDER BY customer_id;",
+     "rows": 0
+    },
+    {
+     "domain": "shop",
+     "note": "EXCEPT: 10월엔 주문했지만 11월엔 안 한 고객",
+     "sql": "SELECT customer_id\nFROM orders\nWHERE order_date >= '2026-10-01'\n  AND order_date < '2026-11-01'\nEXCEPT\nSELECT customer_id\nFROM orders\nWHERE order_date >= '2026-11-01'\n  AND order_date < '2026-12-01'\nORDER BY customer_id;",
+     "rows": 0
+    },
+    {
+     "domain": "shop",
+     "note": "순서를 바꾸면: 11월엔 주문했지만 10월엔 안 한 고객",
+     "sql": "SELECT customer_id\nFROM orders\nWHERE order_date >= '2026-11-01'\n  AND order_date < '2026-12-01'\nEXCEPT\nSELECT customer_id\nFROM orders\nWHERE order_date >= '2026-10-01'\n  AND order_date < '2026-11-01'\nORDER BY customer_id;",
+     "rows": 15
+    },
+    {
+     "domain": "shop",
+     "note": "FULL OUTER JOIN 흉내: 고객 쪽 짝 없는 행 + 주문 쪽 짝 없는 행 LEFT JOIN 2007행, RIGHT JOIN 2003행. 겹친 1995행은 UNION이 하나로.",
+     "sql": "SELECT COUNT(*) AS row_count\nFROM (\n    SELECT c.customer_id, o.order_id\n    FROM customers c\n    LEFT JOIN orders o ON o.customer_id = c.customer_id\n    UNION\n    SELECT c.customer_id, o.order_id\n    FROM customers c\n    RIGHT JOIN orders o ON o.customer_id = c.customer_id\n) fo;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "UNION ALL로 바꾸면 겹친 1995행이 두 번씩 남아요.",
+     "sql": "SELECT COUNT(*) AS row_count\nFROM (\n    SELECT c.customer_id, o.order_id\n    FROM customers c\n    LEFT JOIN orders o ON o.customer_id = c.customer_id\n    UNION ALL\n    SELECT c.customer_id, o.order_id\n    FROM customers c\n    RIGHT JOIN orders o ON o.customer_id = c.customer_id\n) fo;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "짝 없는 행만 보기: 주문 없는 고객 12 + 고객 표에 없는 번호의 주문 8",
+     "sql": "SELECT c.customer_id,\n       o.customer_id AS order_customer,\n       o.order_id\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nWHERE o.order_id IS NULL\nUNION ALL\nSELECT c.customer_id,\n       o.customer_id AS order_customer,\n       o.order_id\nFROM customers c\nRIGHT JOIN orders o ON o.customer_id = c.customer_id\nWHERE c.customer_id IS NULL;",
+     "rows": 6
+    },
+    {
+     "domain": "shop",
+     "note": "",
+     "sql": "WITH line_counts AS (\n    SELECT order_id,\n           COUNT(*) AS line_count\n    FROM order_items\n    GROUP BY order_id\n),\ndone_orders AS (\n    SELECT o.customer_id,\n           o.total_amount,\n           lc.line_count\n    FROM orders o\n    INNER JOIN line_counts lc ON lc.order_id = o.order_id\n    WHERE o.status = '완료'\n)\nSELECT customer_id,\n       SUM(total_amount) AS total_sales,\n       SUM(line_count) AS line_count\nFROM done_orders\nGROUP BY customer_id\nORDER BY total_sales DESC;",
+     "rows": 34
+    },
+    {
+     "domain": "shop",
+     "note": "검산: 마지막 SELECT만 바꿔요. 매출 104072200(5장 219815200 아님), 상품 줄 수 합 = 완료 주문에 붙은 주문상품 행 수(3124)",
+     "sql": "WITH line_counts AS (\n    SELECT order_id,\n           COUNT(*) AS line_count\n    FROM order_items\n    GROUP BY order_id\n),\ndone_orders AS (\n    SELECT o.customer_id,\n           o.total_amount,\n           lc.line_count\n    FROM orders o\n    INNER JOIN line_counts lc ON lc.order_id = o.order_id\n    WHERE o.status = '완료'\n),\ncustomer_sales AS (\n    SELECT customer_id,\n           SUM(total_amount) AS total_sales,\n           SUM(line_count) AS line_count\n    FROM done_orders\n    GROUP BY customer_id\n)\nSELECT COUNT(*) AS customer_count,\n       SUM(total_sales) AS total_sales,\n       SUM(line_count) AS line_count\nFROM customer_sales;",
+     "rows": 1
+    }
+   ]
+  },
+  {
+   "ch": 7,
+   "items": [
+    {
+     "domain": "game",
+     "note": "",
+     "sql": "SELECT level,\n       MAX(exp) AS max_exp\nFROM players\nGROUP BY level\nORDER BY level;",
+     "rows": 16
+    },
+    {
+     "domain": "shop",
+     "note": "같은 분류 평균 가격을 GROUP BY와 OVER로 구해요. GROUP BY: 분류마다 한 줄로 접혀요.",
+     "sql": "SELECT category,\n       AVG(price) AS category_avg\nFROM products\nGROUP BY category\nORDER BY category;",
+     "rows": 5
+    },
+    {
+     "domain": "shop",
+     "note": "OVER: 상품 행은 그대로 두고 옆에 분류 평균을 붙여요.",
+     "sql": "SELECT product_name,\n       category,\n       price,\n       AVG(price) OVER (PARTITION BY category) AS category_avg\nFROM products\nORDER BY category, price DESC;",
+     "rows": 40
+    },
+    {
+     "domain": "shop",
+     "note": "OVER ()처럼 괄호가 비면 표 전체가 한 묶음이에요.",
+     "sql": "SELECT product_name,\n       price,\n       AVG(price) OVER () AS all_avg\nFROM products\nORDER BY price DESC;",
+     "rows": 40
+    },
+    {
+     "domain": "shop",
+     "note": "■ 2절 순위 함수와 동점: 비싼 상품부터 번호 셋 39900원과 34900원이 두 개씩이에요.",
+     "sql": "SELECT product_id,\n       price,\n       ROW_NUMBER() OVER (ORDER BY price DESC) AS row_no,\n       RANK() OVER (ORDER BY price DESC) AS rank_no,\n       DENSE_RANK() OVER (ORDER BY price DESC) AS dense_no\nFROM products\nORDER BY price DESC, product_id\nLIMIT 10;",
+     "rows": 10
+    },
+    {
+     "domain": "shop",
+     "note": "이 단계만 실행: 상품별 완료 매출(주문상품 기준, 5장)",
+     "sql": "WITH product_sales AS (\n    SELECT p.category,\n           p.product_name,\n           SUM(oi.quantity * oi.unit_price) AS total_sales\n    FROM order_items oi\n    INNER JOIN orders o ON o.order_id = oi.order_id\n    INNER JOIN products p ON p.product_id = oi.product_id\n    WHERE o.status = '완료'\n    GROUP BY p.category, p.product_name\n)\nSELECT COUNT(*) AS row_count,\n       SUM(total_sales) AS total_sales\nFROM product_sales;",
+     "rows": 1
+    },
+    {
+     "domain": "shop",
+     "note": "순위를 붙이는 단계를 하나 더 두고, 바깥에서 걸러요.",
+     "sql": "WITH product_sales AS (\n    SELECT p.category,\n           p.product_name,\n           SUM(oi.quantity * oi.unit_price) AS total_sales\n    FROM order_items oi\n    INNER JOIN orders o ON o.order_id = oi.order_id\n    INNER JOIN products p ON p.product_id = oi.product_id\n    WHERE o.status = '완료'\n    GROUP BY p.category, p.product_name\n),\nranked AS (\n    SELECT category,\n           product_name,\n           total_sales,\n           RANK() OVER (PARTITION BY category\n                        ORDER BY total_sales DESC) AS sales_rank\n    FROM product_sales\n)\nSELECT category,\n       product_name,\n       total_sales,\n       sales_rank\nFROM ranked\nWHERE sales_rank <= 3\nORDER BY category, sales_rank;",
+     "rows": 15
+    },
+    {
+     "domain": "shop",
+     "note": "■ 4절 누적과 LAG: 월별 완료 매출, 누적, 전월 대비 검산: 마지막 달의 누적 = 완료 매출 104072200",
+     "sql": "WITH monthly AS (\n    SELECT DATE_FORMAT(order_date, '%Y-%m') AS order_month,\n           SUM(total_amount) AS total_sales\n    FROM orders\n    WHERE status = '완료'\n    GROUP BY DATE_FORMAT(order_date, '%Y-%m')\n)\nSELECT order_month,\n       total_sales,\n       SUM(total_sales) OVER (ORDER BY order_month) AS running_sales,\n       total_sales - LAG(total_sales) OVER (ORDER BY order_month)\n         AS sales_change\nFROM monthly\nORDER BY order_month;",
+     "rows": 3
+    },
+    {
+     "domain": "game",
+     "note": "완성: RANK는 3위가 여럿이면 모두 3위로 남겨요.",
+     "sql": "WITH ranked AS (\n    SELECT level,\n           player_id,\n           exp,\n           RANK() OVER (PARTITION BY level\n                        ORDER BY exp DESC) AS rank_no\n    FROM players\n)\nSELECT level,\n       player_id,\n       exp,\n       rank_no\nFROM ranked\nWHERE rank_no <= 3\nORDER BY level, rank_no, player_id;",
+     "rows": 27
+    },
+    {
+     "domain": "game",
+     "note": "검산: 세 함수로 자르면 각각 몇 명?",
+     "sql": "WITH ranked AS (\n    SELECT level,\n           ROW_NUMBER() OVER (PARTITION BY level\n                              ORDER BY exp DESC) AS row_no,\n           RANK() OVER (PARTITION BY level\n                        ORDER BY exp DESC) AS rank_no,\n           DENSE_RANK() OVER (PARTITION BY level\n                              ORDER BY exp DESC) AS dense_no\n    FROM players\n)\nSELECT SUM(CASE WHEN row_no <= 3 THEN 1 ELSE 0 END) AS by_row_number,\n       SUM(CASE WHEN rank_no <= 3 THEN 1 ELSE 0 END) AS by_rank,\n       SUM(CASE WHEN dense_no <= 3 THEN 1 ELSE 0 END) AS by_dense_rank\nFROM ranked;",
+     "rows": 1
+    },
+    {
+     "domain": "game",
+     "note": "플레이어가 3명이 안 되는 레벨",
+     "sql": "SELECT level,\n       COUNT(*) AS player_count\nFROM players\nGROUP BY level\nHAVING COUNT(*) < 3\nORDER BY level;",
+     "rows": 13
+    }
+   ]
+  }
+ ]
+}

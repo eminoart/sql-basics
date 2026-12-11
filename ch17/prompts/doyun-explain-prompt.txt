@@ -1,0 +1,64 @@
+MySQL 8.4에서 실행하는 아래 쿼리가 느려. 실행 계획을 같이 붙일 테니, 이 계획을 보고 무엇이 느린지 설명하고 더 빠르게 고친 쿼리를 줘. 아래 요청서대로 답해 줘.
+
+[테이블 구조]
+테이블: players(player_id, nickname, joined_at, platform, level, exp)
+테이블: events(event_id, player_id, event_at, event_type, item_id, amount)
+지금 있는 인덱스:
+- players: PRIMARY KEY(player_id)
+- events: PRIMARY KEY(event_id), idx_events_at(event_at), idx_events_player_at(player_id, event_at)
+
+[한 행의 뜻]
+- players: 플레이어 1명이 한 행이야. 600명이야.
+- events: 게임 안 이벤트 1번이 한 행이야. 100만 행쯤 되고, 한 플레이어에 1,600행 안팎이야. event_at은 이벤트가 일어난 시각(DATETIME)이야.
+
+[질문]
+레벨 22 이상인 플레이어마다 가장 마지막 이벤트(시각과 종류)를 구하는 쿼리야. 지금 쿼리는 이거야.
+
+```sql
+SELECT p.player_id, e.event_at, e.event_type
+FROM players p
+JOIN events e ON e.player_id = p.player_id
+WHERE p.level >= 22
+  AND e.event_at = (SELECT MAX(x.event_at)
+                    FROM events x
+                    WHERE x.player_id = e.player_id)
+ORDER BY p.player_id;
+```
+
+[실행 계획]
+EXPLAIN 결과:
+```
++----+--------------------+-------+------------+-------+----------------------+----------------------+---------+------------------+------+----------+-------------+
+| id | select_type        | table | partitions | type  | possible_keys        | key                  | key_len | ref              | rows | filtered | Extra       |
++----+--------------------+-------+------------+-------+----------------------+----------------------+---------+------------------+------+----------+-------------+
+|  1 | PRIMARY            | p     | NULL       | index | PRIMARY              | PRIMARY              | 4       | NULL             |  600 |    33.33 | Using where |
+|  1 | PRIMARY            | e     | NULL       | ref   | idx_events_player_at | idx_events_player_at | 4       | game.p.player_id | 1656 |   100.00 | Using where |
+|  2 | DEPENDENT SUBQUERY | x     | NULL       | ref   | idx_events_player_at | idx_events_player_at | 4       | game.e.player_id | 1656 |   100.00 | Using index |
++----+--------------------+-------+------------+-------+----------------------+----------------------+---------+------------------+------+----------+-------------+
+```
+
+EXPLAIN ANALYZE 결과:
+```
+-> Nested loop inner join  (cost=116037 rows=331360) (actual time=555..7115 rows=13 loops=1)
+    -> Filter: (p.`level` >= 22)  (cost=61 rows=200) (actual time=0.0319..0.256 rows=13 loops=1)
+        -> Index scan on p using PRIMARY  (cost=61 rows=600) (actual time=0.0269..0.179 rows=600 loops=1)
+    -> Filter: (e.event_at = (select #2))  (cost=415 rows=1657) (actual time=547..547 rows=1 loops=13)
+        -> Index lookup on e using idx_events_player_at (player_id=p.player_id)  (cost=415 rows=1657) (actual time=0.405..4.25 rows=1686 loops=13)
+        -> Select #2 (subquery in condition; dependent)
+            -> Aggregate: max(x.event_at)  (cost=335 rows=1) (actual time=0.321..0.321 rows=1 loops=21919)
+                -> Covering index lookup on x using idx_events_player_at (player_id=e.player_id)  (cost=169 rows=1657) (actual time=0.018..0.196 rows=1687 loops=21919)
+```
+
+[조건]
+- 고친 쿼리는 지금 쿼리와 결과가 같아야 해(행 수, 값, 정렬).
+- 플레이어의 마지막 시각에 이벤트가 둘 이상이면 지금 쿼리처럼 모두 나와야 해.
+- 인덱스를 새로 만들자고 하면 CREATE INDEX 문을 함께 주고, 지금 있는 인덱스와 겹치는지도 말해 줘.
+- 옵티마이저 힌트나 서버 설정 변경은 쓰지 마.
+
+[출력 명세]
+- 실행 계획에서 느린 이유: 두세 줄
+- 고친 쿼리: SQL 하나
+- 고친 쿼리가 왜 덜 읽는지: 두세 줄
+
+[DBMS·버전]
+MySQL 8.4

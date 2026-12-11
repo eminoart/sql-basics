@@ -1,0 +1,12 @@
+{
+ "prompt": "MySQL 8.4에서 실행할 SQL을 짜 줘. 아래 요청서대로 짜 줘.\n\n[테이블 구조]\n테이블: orders(order_id, customer_id, order_date, status, pay_method, coupon_code, total_amount, delivered_date)\n테이블: order_items(order_item_id, order_id, product_id, quantity, unit_price)\n테이블: products(product_id, product_name, category, price)\n\n[한 행의 뜻]\n- orders: 주문 1건이 한 행이야. total_amount는 그 주문의 결제 금액이야.\n- order_items: 주문에 담긴 상품 1줄이 한 행이야. 주문 하나에 여러 줄이 있을 수 있어.\n- products: 상품 1가지가 한 행이야.\n\n[질문]\n쿠폰을 쓴 주문은 몇 건이고, 그 주문들의 매출은 얼마야?\n\n[조건]\n- 쿠폰을 쓰지 않은 주문은 coupon_code가 NULL이야. 빈 글자('')도 쿠폰을 쓰지 않은 것으로 봐.\n- status에 들어 있는 값은 '완료', '취소', '환불' 세 가지야. 매출은 '완료'인 주문만 세.\n- 기간은 정하지 않아(모든 주문).\n- 금액은 orders.total_amount를 써.\n\n[출력 명세]\n- 열(이 순서대로): coupon_orders, coupon_sales\n- coupon_orders: 조건에 맞는 주문 수\n- coupon_sales: 그 주문들의 total_amount 합\n- 결과는 1행\n\n[DBMS·버전]\nMySQL 8.4",
+ "date": "2026-12-11T04:18:25.228035+00:00",
+ "openai": {
+  "model": "gpt-6.2-sol",
+  "text": "```sql\nSELECT\n    COUNT(*) AS coupon_orders,\n    COALESCE(SUM(total_amount), 0) AS coupon_sales\nFROM orders\nWHERE status = '완료'\n  AND coupon_code IS NOT NULL\n  AND CHAR_LENGTH(coupon_code) > 0;\n```\n\n쿠폰을 사용한 완료 주문만 집계합니다. `orders`에서 바로 집계하므로 상품 줄 수에 따라 주문이나 매출이 중복 계산되지 않습니다. 조건에 맞는 주문이 없으면 두 열 모두 `0`인 한 행을 반환합니다."
+ },
+ "gemini": {
+  "model": "gemini-3.8-flash",
+  "text": "요청하신 조건에 맞추어 작성한 MySQL 8.4용 SQL 쿼리입니다.\n\n```sql\nSELECT \n    COUNT(*) AS coupon_orders,\n    COALESCE(SUM(total_amount), 0) AS coupon_sales\nFROM orders\nWHERE status = '완료'\n  AND coupon_code IS NOT NULL\n  AND coupon_code <> '';\n```\n\n### [설명]\n- **`WHERE status = '완료'`**: '완료' 상태인 주문만 필터링합니다.\n- **`coupon_code IS NOT NULL AND coupon_code <> ''`**: `NULL`이거나 빈 문자열(`''`)인 경우를 제외하여 쿠폰을 사용한 주문만 집계합니다.\n- **`COUNT(*)`**: 조건에 해당하는 주문 건수를 구합니다 (`coupon_orders`).\n- **`COALESCE(SUM(total_amount), 0)`**: 조건에 맞는 주문의 결제 금액 합계를 구하며, 대상 데이터가 없을 경우 `NULL` 대신 `0`을 반환합니다 (`coupon_sales`)."
+ }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실습 안내 — SQL 개념부터 SQLD·코딩테스트까지</title>
+<meta name="description" content="『SQL 개념부터 SQLD·코딩테스트까지』 실습 사이트: 예제 받기, 장별 실습 안내, 브라우저에서 바로 쳐 보는 SQL 창">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="series">✦ 비전공 AI 개발</div>
+  <h1>SQL 개념부터 <span class="hi">SQLD·</span>코딩테스트까지</h1>
+  <p class="sub">AI가 짠 쿼리를 검증하고 튜닝하는 사람이 되는 한 권 — 실습 사이트</p>
+</header>
+<nav class="tabs"><a class="on" href="index.html">실습 안내</a><a href="play.html">바로 쳐 보기</a><a href="https://github.com/eminoart/sql-basics">예제 저장소</a></nav>
+<main>
+
+<div class="grid" style="grid-template-columns: 220px 1fr; align-items:start">
+  <img src="img/cover-web.jpg" alt="책 앞표지" style="width:100%;border-radius:8px;border:1px solid var(--line)">
+  <div>
+    <p>책을 따라 할 때 필요한 것을 한곳에 모았어요. 실습 장소는 <strong>내 노트북의 MySQL 8.4</strong>예요. 설치와 네 회사 데이터 불러오기는 0장이 안내해요.</p>
+    <p>이 사이트에서 할 수 있는 일:</p>
+    <ul>
+      <li>예제 묶음 받기(장별 폴더와 실습 데이터)</li>
+      <li>장마다 어디서 무엇으로 실습하는지 확인하기</li>
+      <li>설치 전이나 이동 중에 1~7장 쿼리를 브라우저에서 작은 판 데이터로 쳐 보기</li>
+    </ul>
+    <p><a class="btn" href="https://github.com/eminoart/sql-basics/archive/refs/heads/main.zip">예제 묶음 받기(ZIP)</a> <a class="btn ghost" href="play.html">브라우저에서 바로 쳐 보기</a></p>
+  </div>
+</div>
+
+<h2 id="get">예제 묶음 받기</h2>
+<ol class="steps">
+  <li>위의 <strong>예제 묶음 받기(ZIP)</strong>를 누르거나, <a href="https://github.com/eminoart/sql-basics">저장소</a>에서 <code>Code</code> ▸ <code>Download ZIP</code>을 눌러요.</li>
+  <li>받은 파일을 풀면 <code>sql-basics-main</code> 폴더가 나와요. 이 폴더 이름을 <code>sql-lab</code>으로 바꿔 <strong>문서</strong> 폴더에 옮겨요.</li>
+  <li>폴더 모양이 이렇게 되면 0장을 그대로 따라 할 수 있어요.</li>
+</ol>
+<pre>문서/sql-lab/
+├─ ch00/ … ch17/      장별 쿼리 파일
+├─ data/              네 회사 데이터(load_all.sql, check_env.sql, mini/)
+├─ README.md
+└─ LICENSE</pre>
+<p class="note">불러오기가 끝났는지는 <code>data/check_env.sql</code>로 확인해요. 16행이 모두 <code>OK</code>면 준비 끝이에요. <code>data/mini/</code>의 작은 판은 브라우저 실습용이라 <strong>내 PC의 MySQL에서는 실행하지 않아요</strong>(같은 이름의 표를 지워요).</p>
+
+<h2 id="chapters">장별 실습</h2>
+<p>폴더 이름을 누르면 그 장의 쿼리 파일로 가요. 브라우저 칸에 ✓가 있는 장은 <a href="play.html">바로 쳐 보기</a>에서 본문 쿼리를 작은 판으로 돌려 볼 수 있어요.</p>
+<div class="card" style="padding:4px 8px">
+<table>
+<thead><tr><th style="width:64px">장</th><th>제목</th><th style="width:28%">실습 장소</th><th style="width:90px">브라우저</th></tr></thead>
+<tbody>
+<tr><td>0장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch00"><code>ch00/</code></a></td><td>실습 환경: 내 노트북에 MySQL을 차리고 네 회사 데이터 불러오기</td><td>내 PC의 MySQL 8.4(MySQL Workbench)</td><td></td></tr>
+<tr><td>1장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch01"><code>ch01/</code></a></td><td>테이블과 첫 쿼리: 한 행은 무엇인가</td><td>내 PC의 MySQL 8.4(MySQL Workbench)</td><td>✓</td></tr>
+<tr><td>2장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch02"><code>ch02/</code></a></td><td>WHERE와 정렬: 원하는 행만 거르고, NULL이라는 '모름' 다루기</td><td>내 PC의 MySQL 8.4(MySQL Workbench)</td><td>✓</td></tr>
+<tr><td>3장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch03"><code>ch03/</code></a></td><td>함수와 CASE: 글자·숫자·날짜를 다듬고 나누기</td><td>내 PC의 MySQL 8.4(MySQL Workbench)</td><td>✓</td></tr>
+<tr><td>4장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch04"><code>ch04/</code></a></td><td>집계와 GROUP BY: 여러 행을 한 줄로</td><td>내 PC의 MySQL 8.4(MySQL Workbench)</td><td>✓</td></tr>
+<tr><td>5장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch05"><code>ch05/</code></a></td><td>JOIN: 테이블을 잇고 행 수를 세어 보기</td><td>내 PC의 MySQL 8.4(MySQL Workbench)</td><td>✓</td></tr>
+<tr><td>6장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch06"><code>ch06/</code></a></td><td>서브쿼리·WITH·집합 연산: 쿼리 안의 쿼리</td><td>내 PC의 MySQL 8.4(MySQL Workbench)</td><td>✓</td></tr>
+<tr><td>7장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch07"><code>ch07/</code></a></td><td>윈도우 함수: 행을 남긴 채 순위와 누적 구하기</td><td>내 PC의 MySQL 8.4(MySQL Workbench)</td><td>✓</td></tr>
+<tr><td>8장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch08"><code>ch08/</code></a></td><td>SQLD 지도와 Oracle 첫 실행: 한 쿼리, 두 방언</td><td>dbfiddle.uk 또는 FreeSQL(Oracle) + 내 PC의 MySQL 8.4</td><td></td></tr>
+<tr><td>9장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch09"><code>ch09/</code></a></td><td>데이터 모델링: 엔터티·관계·식별자·정규화</td><td>내 PC의 MySQL 8.4(MySQL Workbench)</td><td></td></tr>
+<tr><td>10장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch10"><code>ch10/</code></a></td><td>Oracle로 익히는 SQL 활용: 그룹 함수·계층형 질의·PIVOT·정규 표현식</td><td>내 PC의 MySQL 8.4 + dbfiddle.uk 또는 FreeSQL(Oracle)</td><td></td></tr>
+<tr><td>11장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch11"><code>ch11/</code></a></td><td>관리 구문: 테이블을 만들고, 고치고, 되돌리기</td><td>내 PC의 MySQL 8.4(sandbox DB) + Oracle</td><td></td></tr>
+<tr><td>12장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch12"><code>ch12/</code></a></td><td>SQLD 실전 1회분: 90분을 재고 풀고, 결과는 실행해서 확인하기</td><td>종이와 시계, 채점은 내 PC의 MySQL 8.4</td><td></td></tr>
+<tr><td>13장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch13"><code>ch13/</code></a></td><td>코딩테스트 풀이 루틴: 문제 읽기부터 출력 형식까지</td><td>내 PC의 MySQL 8.4(MySQL Workbench)</td><td></td></tr>
+<tr><td>14장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch14"><code>ch14/</code></a></td><td>유형별 실전 세트와 타이머 모의 코테: 여섯 카테고리에서 한 단계 위까지</td><td>내 PC의 MySQL 8.4(MySQL Workbench)</td><td></td></tr>
+<tr><td>15장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch15"><code>ch15/</code></a></td><td>AI에게 SQL 맡기기: 요청서를 쓰고 다섯 가지로 검증하기</td><td>내 PC의 MySQL 8.4(MySQL Workbench)</td><td></td></tr>
+<tr><td>16장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch16"><code>ch16/</code></a></td><td>네 사람의 직무 과제: 금융·게임·공공·쇼핑 쿼리를 AI와 완성하기</td><td>내 PC의 MySQL 8.4(MySQL Workbench)</td><td></td></tr>
+<tr><td>17장<br><a href="https://github.com/eminoart/sql-basics/tree/main/ch17"><code>ch17/</code></a></td><td>AI와 튜닝: 실행 계획을 읽고 인덱스로 느린 쿼리 고치기</td><td>내 PC의 MySQL 8.4(MySQL Workbench)</td><td></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="routes">읽는 길</h2>
+<p>목적이 급하면 길을 골라 읽어도 돼요. 어느 길이든 0장(실습 환경)과 1부(개념)는 지나가요.</p>
+<div class="card" style="padding:4px 8px">
+<table>
+<thead><tr><th>길</th><th>이런 사람</th><th>읽는 순서</th></tr></thead>
+<tbody>
+<tr><td><strong>처음부터</strong></td><td>SQL이 처음이거나 세 목적을 다 노리는 사람</td><td>0장 → 1부 → 2부 → 3부 → 4부</td></tr>
+<tr><td><strong>SQLD만</strong></td><td>시험이 먼저인 사람</td><td>0장 → 1부 → 2부(8~12장). 4부는 시험 뒤에</td></tr>
+<tr><td><strong>코테만</strong></td><td>코딩테스트가 먼저인 사람</td><td>0장 → 1부 → 3부(13·14장) → 15장</td></tr>
+<tr><td><strong>AI·실무로 바로</strong></td><td>직무 결과물이 급한 사람</td><td>0장 → 1부 → 4부(15~17장). 9장 3절·5절은 읽기</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="stuck">막힐 때</h2>
+<ul>
+  <li>오류 메시지는 오류 번호(예: <code>ERROR 1054</code>)와 맨 끝 문구부터 읽어요. 장 폴더마다 <code>README.md</code>에 그 장에서 자주 겪는 오류 표가 있어요.</li>
+  <li>내 결과와 책의 결과가 다르면 먼저 <code>data/check_env.sql</code>로 데이터가 제대로 들어 있는지 확인해요.</li>
+  <li>책의 오류를 찾았다면 <a href="https://github.com/eminoart/sql-basics/issues">저장소 Issues</a>에 장과 쪽, 내 화면을 적어 남겨 주세요.</li>
+</ul>
+
+<h2 id="license">라이선스</h2>
+<p>예제 쿼리·스크립트는 MIT 라이선스, 실습 데이터(<code>data/</code>, 모두 가상 데이터)는 CC0 1.0이에요. 책 본문과 그림은 저작권법의 보호를 받으므로 이 저장소에 싣지 않아요. 브라우저 실습창은 <a href="https://github.com/sql-js/sql.js">sql.js</a>(MIT)를 써요.</p>
+</main>
+<footer>© 2026 이민호, 이진범 · 『SQL 개념부터 SQLD·코딩테스트까지』 실습 사이트 · 데이터는 모두 가상이며 실존 인물·회사와 관계없어요.</footer>
+</body>
+</html>

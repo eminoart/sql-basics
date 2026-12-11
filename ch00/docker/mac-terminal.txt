@@ -1,0 +1,24 @@
+# 인텔 Mac 터미널용 명령. # 줄은 설명이라 복사하지 않는다.
+
+# 1) 이미지 받기 (태그는 꼭 8.4)
+docker pull mysql:8.4
+
+# 2) 컨테이너 띄우기: 아래 다섯 줄을 한 번에 복사한다.
+#    Root_2026 은 책의 예시 비밀번호다. 내 PC에서는 바꿔 쓴다.
+docker run -d --name sqlbook \
+  -p 127.0.0.1:3306:3306 \
+  -e MYSQL_ROOT_PASSWORD=Root_2026 \
+  -v sqlbook-data:/var/lib/mysql \
+  mysql:8.4
+
+# 3) 상태 확인: STATUS 가 Up, 로그 끝에 ready for connections
+docker ps
+docker logs --tail 3 sqlbook
+
+# 4) 멈추기 / 다시 켜기 (데이터는 그대로 남는다)
+docker stop sqlbook
+docker start sqlbook
+
+# 5) 지우기: 컨테이너와 데이터 볼륨을 모두 지운다.
+docker rm -f sqlbook
+docker volume rm sqlbook-data

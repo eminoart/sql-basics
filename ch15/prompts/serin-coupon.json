@@ -1,0 +1,12 @@
+{
+ "prompt": "MySQL 8.4에서 쿠폰 쓴 주문의 매출을 구하는 SQL 짜 줘.\n\n테이블:\norders(order_id, customer_id, order_date, status, pay_method, coupon_code, total_amount, delivered_date)\norder_items(order_item_id, order_id, product_id, quantity, unit_price)\nproducts(product_id, product_name, category, price)",
+ "date": "2026-12-11T01:34:06.008932+00:00",
+ "openai": {
+  "model": "gpt-6.2-sol",
+  "text": "쿠폰을 사용한 주문의 총매출은 `orders` 테이블에서 `total_amount`를 합산하면 됩니다. `total_amount`가 쿠폰 할인 적용 후 주문 금액이라고 가정합니다.\n\n```sql\nSELECT COALESCE(SUM(total_amount), 0) AS coupon_sales\nFROM orders\nWHERE coupon_code IS NOT NULL\n  AND TRIM(coupon_code) <> '';\n```\n\n`NULL`이거나 비어 있는 쿠폰 코드는 제외하고, 해당 주문이 없으면 `0`을 반환합니다. 주문 단위 금액을 합산하므로 `order_items`나 `products`를 조인할 필요가 없습니다.\n\n이 쿼리는 주문 상태를 구분하지 않습니다. 취소·환불 주문을 매출에서 빼려면 실제 `status` 값에 맞춰 매출로 인정하는 상태만 포함하세요."
+ },
+ "gemini": {
+  "model": "gemini-3.8-flash",
+  "text": "쿠폰을 사용한 주문의 매출을 구하는 가장 기본적이고 실무적인 쿼리입니다.\n\n매출은 실제 결제 금액인 `orders` 테이블의 `total_amount`를 기준으로 계산하며, 취소/환불된 주문을 제외하는 것이 일반적입니다.\n\n---\n\n### 1. 쿠폰 적용 주문의 전체 매출 합계\n\n```sql\nSELECT \n    COUNT(order_id)       AS coupon_order_count, -- 쿠폰 사용 주문 건수\n    SUM(total_amount)     AS total_sales         -- 총 매출\nFROM \n    orders\nWHERE \n    coupon_code IS NOT NULL \n    AND coupon_code != ''\n    -- 취소/환불 주문 제외 (상태값은 실제 사용하는 코드에 맞게 수정하세요)\n    AND status NOT IN ('CANCELLED', 'REFUNDED');\n```\n\n---\n\n### 2. 쿠폰 코드별 매출 집계 (통계용)\n\n어떤 쿠폰이 얼마의 매출을 냈는지 확인하고 싶을 때 사용합니다.\n\n```sql\nSELECT \n    coupon_code,\n    COUNT(order_id)   AS order_count,\n    SUM(total_amount) AS total_sales,\n    AVG(total_amount) AS avg_order_value -- 객단가\nFROM \n    orders\nWHERE \n    coupon_code IS NOT NULL \n    AND coupon_code != ''\n    AND status NOT IN ('CANCELLED', 'REFUNDED')\nGROUP BY \n    coupon_code\nORDER BY \n    total_sales DESC;\n```\n\n---\n\n### 💡 참고 사항 (비즈니스 로직 확인 필요)\n\n1. **`total_amount`의 의미:**\n   * `total_amount`가 **'쿠폰 할인이 이미 적용된 최종 결제 금액'**이라면 위 쿼리가 맞습니다.\n   * 만약 **'할인 전 원래 상품 금액'** 기준의 매출을 구해야 한다면 `order_items` 테이블과 조인하여 `SUM(quantity * unit_price)`로 계산해야 합니다.\n2. **`status` 조건:**\n   * 결제 완료(`COMPLETED`, `PAID`) 또는 배송 완료(`DELIVERED`)된 정상 주문만 집계하도록 `status` 조건을 프로젝트의 상태값에 맞춰 수정해 주세요."
+ }
+}

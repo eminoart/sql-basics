@@ -1,0 +1,30 @@
+MySQL 8.4에서 실행할 SQL을 짜 줘. 아래 요청서대로 짜 줘.
+
+[테이블 구조]
+테이블: players(player_id, nickname, joined_at, platform, level, exp)
+테이블: logins(login_id, player_id, login_at, logout_at)
+
+[한 행의 뜻]
+- players: 플레이어 1명이 한 행이야. joined_at은 가입한 날짜와 시각(DATETIME)이야.
+- logins: 접속 1번이 한 행이야. 한 플레이어가 하루에 여러 번 접속하기도 해. login_at은 접속을 시작한 시각, logout_at은 끝난 시각이고 비정상 종료면 NULL이야. 밤에 시작해 자정을 넘겨 다음 날 끝난 접속도 있어.
+
+[질문]
+2026년 10월 1일부터 11월 23일까지 가입한 신규 플레이어의 7일 재접속률을 가입 월·플랫폼별로 구해 줘.
+
+[조건]
+- 하루는 0시부터 다음 날 0시 전까지(달력 날짜)로 봐. 가입한 날이 0일째야.
+- 재접속: 1일째부터 7일째까지, 즉 가입 다음 날 0시 이상 ~ 가입일 + 8일 0시 미만에 접속을 시작한(login_at) 기록이 한 번이라도 있으면 재접속한 사람 1명으로 세.
+- 대상: joined_at이 2026-10-01 0시 이상 ~ 2026-11-24 0시 미만인 플레이어. 접속 기록은 2026-11-30까지만 있어서 그 뒤 가입자는 뺐어.
+- platform 값은 'Android', 'iOS', 'PC' 세 가지야.
+
+[출력 명세]
+- 열(이 순서대로): join_month, platform, new_players, returned_players, return_rate
+- join_month: 가입 월, 'YYYY-MM' 모양의 글자
+- new_players: 대상 플레이어 수
+- returned_players: 그 가운데 재접속한 사람 수
+- return_rate: returned_players / new_players × 100, 소수 첫째 자리까지 반올림
+- 정렬: join_month 오름차순, 같으면 platform 오름차순
+- 결과는 가입 월·플랫폼마다 한 행
+
+[DBMS·버전]
+MySQL 8.4

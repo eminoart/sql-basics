@@ -1,0 +1,17 @@
+db_name	table_name	row_count
+shop_mini	products	40
+shop_mini	customers	41
+shop_mini	orders	43
+shop_mini	order_items	86
+bank_mini	branches	8
+bank_mini	customers	12
+bank_mini	accounts	14
+bank_mini	transactions	58
+game_mini	players	30
+game_mini	logins	140
+game_mini	items	30
+game_mini	purchases	33
+civic_mini	regions	29
+civic_mini	population	72
+civic_mini	complaint_types	8
+civic_mini	complaints	80

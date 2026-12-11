@@ -1,0 +1,75 @@
+Oracle AI Database 26ai에서 실행할 SQL로 바꿔 줘. 아래 요청서대로 바꿔 줘.
+
+[테이블 구조]
+테이블: complaints(complaint_id, received_at, type_id, region_id, address, channel, status, processed_date)
+테이블: regions(region_id, region_name, region_level, parent_id)
+Oracle 쪽 자료형: received_at은 DATE(시·분·초까지 담김), processed_date는 VARCHAR2(10)야.
+
+[한 행의 뜻]
+- complaints: 민원 1건이 한 행이야. processed_date는 처리한 날을 'YYYY-MM-DD' 모양 글자로 담고, 처리하지 않은 민원은 NULL이야(MySQL에서 빈 글자('')였던 값도 Oracle 테이블에는 NULL로 들어 있어). region_id는 민원이 들어온 동이고, 모르면 NULL이야.
+- regions: 시·구·동 1곳이 한 행이야. region_level은 '시', '구', '동' 가운데 하나야. parent_id는 바로 위 지역이야(동 → 구, 구 → 시, 시는 NULL).
+
+[질문]
+아래 MySQL 8.4 쿼리를 Oracle에서 같은 결과가 나오는 쿼리로 바꿔 줘. 구마다 민원 수, 미처리 민원 수, 미처리 비율, 처리된 민원의 평균 처리 기간을 구하는 쿼리야.
+
+```sql
+WITH complaint_stats AS (
+    SELECT
+        gu.region_id AS gu_id,
+        COUNT(*) AS complaint_count,
+        SUM(
+            CASE WHEN c.processed_date IS NULL OR c.processed_date = ''
+                 THEN 1 ELSE 0 END
+        ) AS unprocessed_count,
+        AVG(
+            DATEDIFF(
+                STR_TO_DATE(NULLIF(c.processed_date, ''), '%Y-%m-%d'),
+                DATE(c.received_at)
+            )
+        ) AS avg_processing_days
+    FROM complaints AS c
+    LEFT JOIN regions AS dong
+        ON dong.region_id = c.region_id
+       AND dong.region_level = '동'
+    LEFT JOIN regions AS gu
+        ON gu.region_id = dong.parent_id
+       AND gu.region_level = '구'
+    GROUP BY gu.region_id
+),
+report_rows AS (
+    SELECT region_id AS gu_id, region_name AS gu_name
+    FROM regions
+    WHERE region_level = '구'
+
+    UNION ALL
+
+    SELECT NULL, '지역 미상'
+)
+SELECT
+    r.gu_name,
+    COALESCE(s.complaint_count, 0) AS complaints,
+    COALESCE(s.unprocessed_count, 0) AS unprocessed,
+    ROUND(
+        100.0 * s.unprocessed_count / NULLIF(s.complaint_count, 0),
+        1
+    ) AS unprocessed_rate,
+    ROUND(s.avg_processing_days, 1) AS avg_days
+FROM report_rows AS r
+LEFT JOIN complaint_stats AS s
+    ON r.gu_id <=> s.gu_id
+ORDER BY r.gu_id IS NULL, r.gu_id;
+```
+
+[조건]
+- 같은 데이터에서 MySQL 쿼리와 결과 행·값이 같아야 해.
+- MySQL에만 있는 문법·함수는 Oracle에 있는 것으로 바꿔 줘.
+- 처리 기간은 접수한 날짜와 처리한 날짜의 날짜 차(일)야. 시각은 빼고 날짜만 비교해.
+
+[출력 명세]
+- 열(이 순서대로): gu_name, complaints, unprocessed, unprocessed_rate, avg_days
+- 비율과 평균은 소수 첫째 자리까지 반올림
+- 정렬: 구의 region_id 오름차순, '지역 미상'은 맨 끝
+- 결과는 구마다 한 행 + '지역 미상' 한 행
+
+[DBMS·버전]
+바꾸기 전: MySQL 8.4 / 바꾼 뒤: Oracle AI Database 26ai

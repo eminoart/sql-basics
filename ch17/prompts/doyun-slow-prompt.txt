@@ -1,0 +1,11 @@
+MySQL 8.4에서 이 쿼리가 느린데 빠르게 해 줘. events 테이블은 100만 행쯤 돼.
+
+테이블:
+events(event_id, player_id, event_at, event_type, item_id, amount)
+
+```sql
+SELECT COUNT(*) AS buy_events, SUM(amount) AS buy_amount
+FROM events
+WHERE DATE(event_at) = '2026-11-30'
+  AND event_type = 'buy';
+```

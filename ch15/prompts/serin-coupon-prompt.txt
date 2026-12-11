@@ -1,0 +1,6 @@
+MySQL 8.4에서 쿠폰 쓴 주문의 매출을 구하는 SQL 짜 줘.
+
+테이블:
+orders(order_id, customer_id, order_date, status, pay_method, coupon_code, total_amount, delivered_date)
+order_items(order_item_id, order_id, product_id, quantity, unit_price)
+products(product_id, product_name, category, price)

@@ -1,0 +1,31 @@
+MySQL 8.4에서 실행할 SQL을 짜 줘. 아래 요청서대로 짜 줘.
+
+[테이블 구조]
+테이블: complaints(complaint_id, received_at, type_id, region_id, address, channel, status, processed_date)
+테이블: regions(region_id, region_name, region_level, parent_id)
+
+[한 행의 뜻]
+- complaints: 민원 1건이 한 행이야. received_at은 접수한 날짜와 시각(DATETIME)이야. processed_date는 처리한 날인데 글자 열(VARCHAR(10), 'YYYY-MM-DD' 모양)이고, 처리하지 않은 민원은 NULL이거나 빈 글자('')야. region_id는 민원이 들어온 동이고, 모르면 NULL이야.
+- regions: 시·구·동 1곳이 한 행이야. region_level은 '시', '구', '동' 가운데 하나야. parent_id는 바로 위 지역이야(동 → 구, 구 → 시, 시는 NULL).
+
+[질문]
+구마다 민원 수, 미처리 민원 수, 미처리 비율, 처리된 민원의 평균 처리 기간을 구해 줘.
+
+[조건]
+- 미처리: processed_date가 NULL이거나 빈 글자('')인 민원.
+- 처리 기간: 접수한 날짜와 처리한 날짜의 날짜 차(일). 접수한 날 처리하면 0일. 평균에는 처리된 민원만 넣어.
+- 기간은 정하지 않아(모든 민원).
+- region_id가 NULL인 민원은 '지역 미상' 한 행으로 모아 줘.
+
+[출력 명세]
+- 열(이 순서대로): gu_name, complaints, unprocessed, unprocessed_rate, avg_days
+- gu_name: 구 이름. 지역을 모르면 '지역 미상'
+- complaints: 민원 수
+- unprocessed: 미처리 민원 수
+- unprocessed_rate: unprocessed / complaints × 100, 소수 첫째 자리까지 반올림
+- avg_days: 평균 처리 기간(일), 소수 첫째 자리까지 반올림
+- 정렬: 구의 region_id 오름차순, '지역 미상'은 맨 끝
+- 결과는 구마다 한 행 + '지역 미상' 한 행
+
+[DBMS·버전]
+MySQL 8.4

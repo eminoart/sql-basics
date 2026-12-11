@@ -1,0 +1,29 @@
+MySQL 8.4에서 실행할 SQL을 짜 줘. 아래 요청서대로 짜 줘.
+
+[테이블 구조]
+테이블: orders(order_id, customer_id, order_date, status, pay_method, coupon_code, total_amount, delivered_date)
+테이블: order_items(order_item_id, order_id, product_id, quantity, unit_price)
+테이블: products(product_id, product_name, category, price)
+
+[한 행의 뜻]
+- orders: 주문 1건이 한 행이야. total_amount는 그 주문의 결제 금액이야.
+- order_items: 주문에 담긴 상품 1줄이 한 행이야. 주문 하나에 여러 줄이 있을 수 있어.
+- products: 상품 1가지가 한 행이야.
+
+[질문]
+쿠폰을 쓴 주문은 몇 건이고, 그 주문들의 매출은 얼마야?
+
+[조건]
+- 쿠폰을 쓰지 않은 주문은 coupon_code가 NULL이야. 빈 글자('')도 쿠폰을 쓰지 않은 것으로 봐.
+- status에 들어 있는 값은 '완료', '취소', '환불' 세 가지야. 매출은 '완료'인 주문만 세.
+- 기간은 정하지 않아(모든 주문).
+- 금액은 orders.total_amount를 써.
+
+[출력 명세]
+- 열(이 순서대로): coupon_orders, coupon_sales
+- coupon_orders: 조건에 맞는 주문 수
+- coupon_sales: 그 주문들의 total_amount 합
+- 결과는 1행
+
+[DBMS·버전]
+MySQL 8.4

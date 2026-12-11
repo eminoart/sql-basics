@@ -1,0 +1,32 @@
+MySQL 8.4에서 실행할 SQL을 짜 줘. 아래 요청서대로 짜 줘.
+
+[테이블 구조]
+테이블: accounts(account_id, customer_id, branch_id, product_type, interest_rate, opened_date, closed_date, balance)
+테이블: transactions(txn_id, account_id, txn_at, txn_type, amount, balance_after, transfer_id, channel)
+
+[한 행의 뜻]
+- accounts: 계좌 1개가 한 행이야. closed_date는 해지한 날이고, 해지하지 않은 계좌는 NULL이야. balance는 지금 잔액이야.
+- transactions: 거래 1건이 한 행이야. 계좌 하나에 거래가 여러 줄 있어. amount는 늘 양수이고, 들어온 돈인지 나간 돈인지는 txn_type으로 알아. 이체는 보낸 계좌의 '이체출금'과 받은 계좌의 '이체입금' 두 줄이 같은 transfer_id로 묶여 있어. txn_at은 날짜와 시각(DATETIME)이야.
+
+[질문]
+상품 종류별로 2026년 7월부터 11월까지 달마다 그달 말에 열려 있던 계좌 수, 그달 순입금(들어온 돈 − 나간 돈), 7월부터 그달까지의 누적 순입금을 구해 줘.
+
+[조건]
+- product_type 값은 '입출금', '적금', '예금' 세 가지야.
+- txn_type 값은 '입금', '출금', '이체입금', '이체출금' 네 가지야. 들어온 돈은 입금·이체입금, 나간 돈은 출금·이체출금이야.
+- 기간: txn_at이 2026-07-01 0시 이상 ~ 2026-12-01 0시 미만인 거래.
+- 그달 말에 열려 있던 계좌: opened_date가 그달 마지막 날 이하이고, closed_date가 NULL이거나 그달 마지막 날보다 뒤인 계좌.
+- 해지한 계좌라도 해지 전에 일어난 거래는 순입금에 넣어.
+- 거래가 한 건도 없는 상품·달도 순입금 0으로 한 행을 보여 줘.
+
+[출력 명세]
+- 열(이 순서대로): product_type, ym, open_accounts, net_amount, cumulative_net
+- ym: 'YYYY-MM' 모양의 글자
+- open_accounts: 그달 말에 열려 있던 계좌 수
+- net_amount: 그달 순입금(원, 정수)
+- cumulative_net: 그 상품의 7월부터 그달까지 net_amount 합
+- 정렬: product_type 오름차순, 같으면 ym 오름차순
+- 결과는 상품·달마다 한 행
+
+[DBMS·버전]
+MySQL 8.4

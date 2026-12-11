@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바로 쳐 보기 — SQL 개념부터 SQLD·코딩테스트까지</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="series">✦ 비전공 AI 개발</div>
+  <h1>바로 쳐 보기</h1>
+  <p class="sub">설치 전이나 이동 중에, 1~7장 쿼리를 작은 판 데이터로 브라우저에서 돌려 봐요.</p>
+</header>
+<nav class="tabs"><a href="index.html">실습 안내</a><a class="on" href="play.html">바로 쳐 보기</a><a href="https://github.com/eminoart/sql-basics">예제 저장소</a></nav>
+<main>
+<p class="note warn"><strong>이 창은 MySQL이 아니에요.</strong> 브라우저 안의 SQLite 엔진에 MySQL 함수 몇 가지를 흉내 내어 붙인 연습장이에요. 데이터도 행이 수십 개뿐인 작은 판이라 <strong>숫자가 책 본문과 달라요</strong>(예: 새싹마켓 주문 43행). 오류 문구, <code>ONLY_FULL_GROUP_BY</code> 같은 MySQL 규칙, 실행 계획은 여기서 볼 수 없어요. 책의 실습은 내 PC의 MySQL 8.4에서 해 주세요.</p>
+
+<div class="play" style="margin-top:16px">
+  <aside class="side card">
+    <div style="font-weight:700;margin-bottom:4px">책의 쿼리 <span class="chip" id="count"></span></div>
+    <div class="schema" style="margin-bottom:6px">작은 판에서 MySQL 8.4와 결과가 같은지 확인한 것만 실었어요. 누르면 편집 칸에 들어가요.</div>
+    <div id="exlist">불러오는 중…</div>
+  </aside>
+  <section>
+    <div class="toolbar">
+      <label>회사 데이터 <select id="domain">
+        <option value="shop">새싹마켓(shop)</option>
+        <option value="bank">다온은행(bank)</option>
+        <option value="game">별빛농장(game)</option>
+        <option value="civic">푸른시(civic)</option>
+      </select></label>
+      <button class="btn" id="run" disabled>실행 (Ctrl+Enter)</button>
+      <button class="btn ghost" id="reset" title="작은 판 데이터를 처음 상태로">데이터 되돌리기</button>
+    </div>
+    <textarea id="sql" spellcheck="false">SELECT order_id, order_date, status, total_amount
+FROM shop.orders
+LIMIT 5;</textarea>
+    <div id="status">엔진을 불러오는 중…</div>
+    <div class="result" id="result"></div>
+    <details style="margin-top:12px"><summary>표와 열 보기</summary><div class="schema" id="schema"></div></details>
+    <details style="margin-top:6px"><summary>MySQL과 다른 점</summary>
+      <ul class="schema">
+        <li><code>shop.orders</code>처럼 DB 이름을 붙여도 되고 빼도 돼요. <code>USE shop;</code>을 쓰면 위의 회사 데이터가 바뀌어요.</li>
+        <li><code>YEAR</code>·<code>DATE_FORMAT</code>·<code>DATEDIFF</code>·<code>DATE_ADD(…, INTERVAL n DAY)</code>·<code>CONCAT</code>·<code>CHAR_LENGTH</code>·<code>IF</code>·<code>ROUND</code>·<code>TRUNCATE</code>·<code>DIV</code> 같은 자주 쓰는 함수는 흉내 내요. 그 밖의 MySQL 전용 함수는 오류가 날 수 있어요.</li>
+        <li>MySQL이라면 오류가 나는 쿼리(예: GROUP BY에 없는 열을 SELECT에 둠)가 여기서는 그냥 실행될 수 있어요.</li>
+        <li>나눗셈 결과의 소수 자리 수, 같은 값끼리의 정렬 순서는 MySQL과 다르게 보일 수 있어요.</li>
+        <li>글자 비교는 대소문자를 가려요(MySQL 기본 콜레이션은 가리지 않음).</li>
+        <li>바꾼 데이터(INSERT·UPDATE·DELETE)는 이 탭 안에서만 남아요. 새로 고치거나 '데이터 되돌리기'를 누르면 처음으로 돌아가요.</li>
+      </ul>
+    </details>
+  </section>
+</div>
+</main>
+<footer>작은 판 데이터는 모두 가상이며 CC0 1.0이에요. 엔진: <a href="https://github.com/sql-js/sql.js">sql.js</a>(MIT, SQLite). <span id="verified"></span></footer>
+<script src="vendor/sql-wasm.js"></script>
+<script src="js/mysql-compat.js"></script>
+<script src="js/play.js"></script>
+</body>
+</html>
