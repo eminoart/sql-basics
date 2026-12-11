@@ -90,10 +90,11 @@
       $("count").textContent = `${data.same}개`;
       $("verified").textContent = `쿼리 목록: 작은 판에서 ${data.compared_with}와 결과를 맞춰 본 ${data.total}개 가운데 ${data.same}개(${data.generated}).`;
       const titles = {"0": "실습 환경", "1": "테이블과 첫 쿼리", "2": "WHERE와 정렬", "3": "함수와 CASE", "4": "집계와 GROUP BY", "5": "JOIN", "6": "서브쿼리·WITH·집합 연산", "7": "윈도우 함수", "8": "SQLD 지도와 Oracle 첫 실행", "9": "데이터 모델링", "10": "Oracle로 익히는 SQL 활용", "11": "관리 구문", "12": "SQLD 실전 1회분", "13": "코딩테스트 풀이 루틴", "14": "유형별 실전 세트와 타이머 모의 코테", "15": "AI에게 SQL 맡기기", "16": "네 사람의 직무 과제", "17": "AI와 튜닝"};
+      const want = +new URLSearchParams(location.search).get("ch") || 1;
       $("exlist").innerHTML = "";
       for (const c of data.chapters) {
         const det = document.createElement("details");
-        if (c.ch === 1) det.open = true;
+        if (c.ch === want) { det.open = true; setTimeout(() => { const s = $("exlist").closest(".side"); if (s && c.ch !== 1) s.scrollTop = det.offsetTop - s.offsetTop; }, 0); }
         det.innerHTML = `<summary>${c.ch}장 ${esc(titles[c.ch] || "")} <span class="chip">${c.items.length}</span></summary>`;
         c.items.forEach((it, i) => {
           const b = document.createElement("button");

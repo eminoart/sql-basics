@@ -1,22 +1,29 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
+<html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>바로 쳐 보기 — SQL 개념부터 SQLD·코딩테스트까지</title>
+<meta name="description" content="1~7장 쿼리를 작은 판 데이터로 브라우저에서 돌려 보는 연습장">
+<meta property="og:title" content="바로 쳐 보기 — SQL 개념부터 SQLD·코딩테스트까지">
+<meta property="og:description" content="1~7장 쿼리를 작은 판 데이터로 브라우저에서 돌려 보는 연습장">
+<meta property="og:image" content="https://eminoart.github.io/sql-basics/img/hero.jpg">
+<meta name="theme-color" content="#7a5af5">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="top">
-  <div class="series">✦ 비전공 AI 개발</div>
-  <h1>바로 쳐 보기</h1>
-  <p class="sub">설치 전이나 이동 중에, 1~7장 쿼리를 작은 판 데이터로 브라우저에서 돌려 봐요.</p>
-</header>
-<nav class="tabs"><a href="index.html">실습 안내</a><a class="on" href="play.html">바로 쳐 보기</a><a href="answers.html">12장 해설</a><a href="https://github.com/eminoart/sql-basics">예제 저장소</a></nav>
-<main>
-<p class="note warn"><strong>이 창은 MySQL이 아니에요.</strong> 브라우저 안의 SQLite 엔진에 MySQL 함수 몇 가지를 흉내 내어 붙인 연습장이에요. 데이터도 행이 수십 개뿐인 작은 판이라 <strong>숫자가 책 본문과 달라요</strong>(예: 새싹마켓 주문 43행). 오류 문구, <code>ONLY_FULL_GROUP_BY</code> 같은 MySQL 규칙, 실행 계획은 여기서 볼 수 없어요. 책의 실습은 내 PC의 MySQL 8.4에서 해 주세요.</p>
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><i></i><span>SQL 개념부터 SQLD·코딩테스트까지</span></a>
+<nav class="menu" aria-label="사이트 메뉴"><a href="start.html">시작</a><a href="part1.html">1부</a><a href="part2.html">2부</a><a href="part3.html">3부</a><a href="part4.html">4부</a><a class=on href="play.html">바로 쳐 보기</a><a href="answers.html">12장 해설</a><a href="https://github.com/eminoart/sql-basics">저장소</a></nav>
+</div></header>
+<section class="phero slim"><div class="wrap">
+<div class="num">바로 쳐 보기</div>
+<p>설치 전이나 이동 중에, 1~7장 쿼리를 작은 판 데이터로 브라우저에서 돌려 봐요.</p>
+</div></section>
+<main class="wrap playpage">
+<div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><p><strong>이 창은 MySQL이 아니에요.</strong> 브라우저 안의 SQLite 엔진에 MySQL 함수 몇 가지를 흉내 내어 붙인 연습장이에요. 데이터도 행이 수십 개뿐인 작은 판이라 <strong>숫자가 책 본문과 달라요</strong>(예: 새싹마켓 주문 43행). 오류 문구, <code>ONLY_FULL_GROUP_BY</code> 같은 MySQL 규칙, 실행 계획은 여기서 볼 수 없어요. 책의 실습은 내 PC의 MySQL 8.4에서 해 주세요.</p></div>
 
-<div class="play" style="margin-top:16px">
+<div class="play">
   <aside class="side card">
     <div style="font-weight:700;margin-bottom:4px">책의 쿼리 <span class="chip" id="count"></span></div>
     <div class="schema" style="margin-bottom:6px">작은 판에서 MySQL 8.4와 결과가 같은지 확인한 것만 실었어요. 누르면 편집 칸에 들어가요.</div>
@@ -30,16 +37,16 @@
         <option value="game">별빛농장(game)</option>
         <option value="civic">푸른시(civic)</option>
       </select></label>
-      <button class="btn" id="run" disabled>실행 (Ctrl+Enter)</button>
-      <button class="btn ghost" id="reset" title="작은 판 데이터를 처음 상태로">데이터 되돌리기</button>
+      <button class="btn btn-p sm" id="run" disabled>실행 (Ctrl+Enter)</button>
+      <button class="btn btn-g sm" id="reset" title="작은 판 데이터를 처음 상태로">데이터 되돌리기</button>
     </div>
     <textarea id="sql" spellcheck="false">SELECT order_id, order_date, status, total_amount
 FROM shop.orders
 LIMIT 5;</textarea>
     <div id="status">엔진을 불러오는 중…</div>
     <div class="result" id="result"></div>
-    <details style="margin-top:12px"><summary>표와 열 보기</summary><div class="schema" id="schema"></div></details>
-    <details style="margin-top:6px"><summary>작은 판 기준 숫자 (내 결과와 맞춰 보기)</summary>
+    <details class="fold"><summary>표와 열 보기</summary><div class="schema" id="schema"></div></details>
+    <details class="fold"><summary>작은 판 기준 숫자 (내 결과와 맞춰 보기)</summary>
       <div class="schema">
         <p>책 본문의 숫자는 전체 판이에요. 여기서는 아래 숫자와 맞춰 보세요. 책의 쿼리 목록 단추에도 작은 판 행 수가 적혀 있어요.</p>
         <table>
@@ -54,7 +61,7 @@ LIMIT 5;</textarea>
         <p>새싹마켓 검산용: 주문 상태 완료 37 · 취소 4 · 환불 2(합 43), 등급이 NULL인 고객 1명, 주문이 없는 고객 4명, 완료 주문 금액 합 2,379,100원, <code>orders</code>와 <code>order_items</code>를 이으면 86행.</p>
       </div>
     </details>
-    <details style="margin-top:6px"><summary>MySQL과 다른 점</summary>
+    <details class="fold"><summary>MySQL과 다른 점</summary>
       <ul class="schema">
         <li><code>shop.orders</code>처럼 DB 이름을 붙여도 되고 빼도 돼요. <code>USE shop;</code>을 쓰면 위의 회사 데이터가 바뀌어요.</li>
         <li><code>YEAR</code>·<code>DATE_FORMAT</code>·<code>DATEDIFF</code>·<code>DATE_ADD(…, INTERVAL n DAY)</code>·<code>CONCAT</code>·<code>CHAR_LENGTH</code>·<code>IF</code>·<code>ROUND</code>·<code>TRUNCATE</code>·<code>DIV</code> 같은 자주 쓰는 함수는 흉내 내요. 그 밖의 MySQL 전용 함수는 오류가 날 수 있어요.</li>
@@ -67,7 +74,10 @@ LIMIT 5;</textarea>
   </section>
 </div>
 </main>
-<footer>작은 판 데이터는 모두 가상이며 CC0 1.0이에요. 엔진: <a href="https://github.com/sql-js/sql.js">sql.js</a>(MIT, SQLite). <span id="verified"></span></footer>
+<footer><div class="wrap">
+<div>© 2026 이민호, 이진범 · 「SQL 개념부터 SQLD·코딩테스트까지」 실습 사이트 · 데이터의 사람·회사·숫자는 모두 가상이에요. 엔진: <a href="https://github.com/sql-js/sql.js">sql.js</a>(MIT, SQLite). <span id="verified"></span></div>
+<div><a href="https://github.com/eminoart/sql-basics">GitHub 저장소</a> · <a href="https://github.com/eminoart/sql-basics/issues">오류 알리기</a></div>
+</div></footer>
 <script src="vendor/sql-wasm.js"></script>
 <script src="js/mysql-compat.js"></script>
 <script src="js/play.js"></script>
