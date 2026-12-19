@@ -7,7 +7,7 @@ img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 [id]{scroll-margin-top:84px}
 
-/* 「비전공 AI 개발」 시리즈 실습 사이트 공통 모양(보라 #7a5af5, Pretendard) */
+/* 기술서 실습 사이트 공통 모양(보라 #7a5af5, Pretendard) */
 /* 머리줄 */
 .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:18px;height:64px}
