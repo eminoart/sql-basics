@@ -48,7 +48,7 @@
     const p = MySQLCompat.prepare(src);
     if (p.use && p.use !== current && MySQLCompat.DOMAINS.includes(p.use)) await open(p.use);
     else if (!p.use && p.domain && p.domain !== current) await open(p.domain);
-    if (!p.stmts.length) { setStatus("실행할 문장이 없어요.", "err"); render(null); return; }
+    if (!p.stmts.length) { setStatus("실행할 문장이 없습니다.", "err"); render(null); return; }
     const t0 = performance.now();
     try {
       let last = null, changed = 0;
@@ -70,16 +70,16 @@
         setStatus(`${NAMES[current]} 작은 판 · ${n}행${n > 1000 ? "(1,000행까지만 보여 줌)" : ""} · ${ms}ms`, "ok");
       } else {
         render(null);
-        setStatus(`실행했어요. 바뀐 행 ${changed}개 · ${ms}ms`, "ok");
+        setStatus(`실행했습니다. 바뀐 행 ${changed}개 · ${ms}ms`, "ok");
       }
       if (/^\s*(CREATE|DROP|ALTER)\b/im.test(src)) showSchema();
     } catch (e) {
       render(null);
       const m = e.message;
       let hint = "";
-      if (/no such table/.test(m)) hint = ` — 표 이름과 위의 '회사 데이터'를 확인하세요(지금: ${NAMES[current]}). '표와 열 보기'에 표 목록이 있어요.`;
-      else if (/no such column/.test(m)) hint = " — 열 이름의 철자와 별칭 접두어를 확인하세요. '표와 열 보기'에 열 목록이 있어요.";
-      else if (/no such function|syntax error/.test(m)) hint = " — MySQL에서는 되는 문법이라면 이 연습장이 흉내 내지 못하는 것일 수 있어요. 내 PC의 MySQL에서 실행해 보세요.";
+      if (/no such table/.test(m)) hint = ` — 표 이름과 위의 '회사 데이터'를 확인하세요(지금: ${NAMES[current]}). '표와 열 보기'에 표 목록이 있습니다.`;
+      else if (/no such column/.test(m)) hint = " — 열 이름의 철자와 별칭 접두어를 확인하세요. '표와 열 보기'에 열 목록이 있습니다.";
+      else if (/no such function|syntax error/.test(m)) hint = " — MySQL에서는 되는 문법이라면 이 연습장이 흉내 내지 못하는 것일 수 있습니다. 내 PC의 MySQL에서 실행해 보세요.";
       setStatus(`오류: ${m}${hint}`, "err");
     }
   }
@@ -112,18 +112,18 @@
         });
         $("exlist").appendChild(det);
       }
-    } catch (e) { $("exlist").textContent = "쿼리 목록을 불러오지 못했어요."; }
+    } catch (e) { $("exlist").textContent = "쿼리 목록을 불러오지 못했습니다."; }
   }
 
   try {
     SQL = await initSqlJs({ locateFile: (f) => `vendor/${f}` });
     await open("shop");
     $("run").disabled = false;
-    setStatus("준비됐어요. 쿼리를 쓰고 실행을 누르세요.");
-  } catch (e) { setStatus("엔진을 불러오지 못했어요: " + e.message, "err"); }
+    setStatus("준비됐습니다. 쿼리를 쓰고 실행을 누르세요.");
+  } catch (e) { setStatus("엔진을 불러오지 못했습니다: " + e.message, "err"); }
   $("run").onclick = run;
-  $("reset").onclick = async () => { await open(current || "shop"); setStatus("작은 판 데이터를 처음 상태로 되돌렸어요."); render(null); };
-  domainEl.onchange = async () => { await open(domainEl.value); setStatus(`${NAMES[current]} 작은 판으로 바꿨어요.`); render(null); };
+  $("reset").onclick = async () => { await open(current || "shop"); setStatus("작은 판 데이터를 처음 상태로 되돌렸습니다."); render(null); };
+  domainEl.onchange = async () => { await open(domainEl.value); setStatus(`${NAMES[current]} 작은 판으로 바꿨습니다.`); render(null); };
   sqlBox.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); }
     if (e.key === "Tab") { e.preventDefault(); const s = sqlBox.selectionStart; sqlBox.setRangeText("  ", s, sqlBox.selectionEnd, "end"); }
