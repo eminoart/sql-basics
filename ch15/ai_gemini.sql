@@ -16,7 +16,7 @@ FROM
 WHERE 
     coupon_code IS NOT NULL 
     AND coupon_code != ''
-    -- 취소/환불 주문 제외 (상태값은 실제 사용하는 코드에 맞게 수정합니다)
+    -- 취소/환불 주문 제외 (상태값은 실제 사용하는 코드에 맞게 수정하세요)
     AND status NOT IN ('CANCELLED', 'REFUNDED');
 
 -- 응답 2. 쿠폰 코드별 매출 집계

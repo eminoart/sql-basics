@@ -64,7 +64,7 @@ WHERE d.region_level = '동'
 ORDER BY d.region_name, d.region_id;
 
 -- Gemini gemini-3.8-flash 응답(2026-12-10, 원문 그대로)
--- 연도 조건이 없어요: 어느 해든 11월이면 거릅니다.
+-- 연도 조건이 없습니다: 어느 해든 11월이면 거릅니다.
 -- 예측: 15행 / 실제: 15행
 WITH RECURSIVE city_regions AS (
     -- 1. '푸른시'의 기본 정보 조회
