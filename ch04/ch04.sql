@@ -1,7 +1,7 @@
 SET NAMES utf8mb4;
 -- 4장 완성물: 집계 함수, GROUP BY·HAVING, 조건부 집계와 검산
--- 쿼리마다 '예측 / 실제'를 적어요. 예측은 실행 전에 적어요.
--- 한 행만 나오는 쿼리는 괄호 안에 실제 값을 적었어요.
+-- 쿼리마다 '예측 / 실제'를 적습니다. 예측은 실행 전에 적습니다.
+-- 한 행만 나오는 쿼리는 괄호 안에 실제 값을 적었습니다.
 
 USE shop;
 
@@ -16,13 +16,13 @@ ORDER BY grade;
 
 -- 여러 행을 한 줄로: 집계 함수
 
--- 2장에서 검산으로 구한 완료 주문 1,803건을 직접 세요.
+-- 2장에서 검산으로 구한 완료 주문 1,803건을 직접 셉니다.
 -- 예측: 1803 / 실제: 1행 (1803)
 SELECT COUNT(*) AS order_count
 FROM orders
 WHERE status = '완료';
 
--- 주문 2,003건이 한 줄로 접혀요.
+-- 주문 2,003건이 한 줄로 접힙니다.
 -- 예측: 1행 / 실제: 1행 (2003, 114096300, 6900, 408500)
 SELECT COUNT(*) AS order_count,
        SUM(total_amount) AS total_sales,
@@ -37,14 +37,14 @@ SELECT COUNT(*) AS order_count,
 FROM orders
 WHERE status = '완료';
 
--- AVG는 NULL을 빼고 나눠요. 배송일이 없는 주문은 빠져요.
+-- AVG는 NULL을 빼고 나눕니다. 배송일이 없는 주문은 빠집니다.
 -- 예측: 2003으로 나눌 듯 / 실제: 1행 (2003, 1836, 2.4771)
 SELECT COUNT(*) AS order_count,
        COUNT(delivered_date) AS delivered_count,
        AVG(DATEDIFF(delivered_date, order_date)) AS avg_days
 FROM orders;
 
--- 배송일 없는 주문을 0으로 채우면 2003으로 나눠 평균이 작아져요.
+-- 배송일 없는 주문을 0으로 채우면 2003으로 나눠 평균이 작아집니다.
 -- 예측: 2.4771 그대로 / 실제: 1행 (2.4771, 2.2706)
 SELECT AVG(DATEDIFF(delivered_date, order_date)) AS avg_days,
        AVG(IFNULL(DATEDIFF(delivered_date, order_date), 0))
@@ -98,7 +98,7 @@ ORDER BY order_month, pay_method;
 
 -- WHERE와 HAVING
 
--- 주문이 20건 이상인 날. 묶은 뒤 그룹을 걸러요.
+-- 주문이 20건 이상인 날. 묶은 뒤 그룹을 거릅니다.
 -- 예측: 몇 날 안 될 듯 / 실제: 12행
 SELECT order_date,
        COUNT(*) AS order_count
@@ -116,7 +116,7 @@ GROUP BY order_date
 HAVING COUNT(*) >= 25
 ORDER BY order_date;
 
--- WHERE로 완료만 남긴 뒤 묶으면 날마다 건수가 줄어요.
+-- WHERE로 완료만 남긴 뒤 묶으면 날마다 건수가 줄어듭니다.
 -- 예측: 12행 / 실제: 9행
 SELECT order_date,
        COUNT(*) AS order_count
@@ -151,7 +151,7 @@ FROM orders
 GROUP BY DATE_FORMAT(order_date, '%Y-%m')
 ORDER BY order_month;
 
--- 검산: 세 열을 전체로 다시 세면 2장의 숫자와 같아야 해요.
+-- 검산: 세 열을 전체로 다시 세면 2장의 숫자와 같아야 합니다.
 -- 예측: 1803, 141, 59, 2003 / 실제: 1행 (1803, 141, 59, 2003)
 SELECT SUM(CASE WHEN status = '완료' THEN 1 ELSE 0 END) AS completed,
        SUM(CASE WHEN status = '취소' THEN 1 ELSE 0 END) AS canceled,
@@ -159,7 +159,7 @@ SELECT SUM(CASE WHEN status = '완료' THEN 1 ELSE 0 END) AS completed,
        COUNT(*) AS order_count
 FROM orders;
 
--- 3장의 금액 구간을 세요. 검산: 세 구간 합 = 2003
+-- 3장의 금액 구간을 셉니다. 검산: 세 구간 합 = 2003
 -- 예측: 1행 / 실제: 1행 (652, 794, 557, 2003)
 SELECT SUM(CASE WHEN total_amount < 30000 THEN 1 ELSE 0 END)
          AS small_count,
@@ -171,7 +171,7 @@ SELECT SUM(CASE WHEN total_amount < 30000 THEN 1 ELSE 0 END)
        COUNT(*) AS order_count
 FROM orders;
 
--- 비율과 ROUND: MySQL의 /는 정수끼리 나눠도 소수가 나와요.
+-- 비율과 ROUND: MySQL의 /는 정수끼리 나눠도 소수가 나옵니다.
 -- 예측: 0 / 실제: 1행 (0.2936, 0)
 SELECT 588 / 2003 AS ratio,
        588 DIV 2003 AS int_div;
@@ -190,7 +190,7 @@ FROM orders;
 SELECT COUNT(*) AS customer_count
 FROM customers;
 
--- 완료 매출 전체. 월별 total_sales 합과 같아야 해요.
+-- 완료 매출 전체. 월별 total_sales 합과 같아야 합니다.
 -- 21021600 + 19516900 + 19152500 + 18808800 + 25572400
 -- 예측: 104072200 / 실제: 1행 (104072200)
 SELECT SUM(total_amount) AS total_sales
@@ -198,4 +198,4 @@ FROM orders
 WHERE status = '완료';
 
 -- 5장 예고: 완료 주문에 주문상품 표를 붙여 total_amount를 더하면
--- 219815200이 나와요. 두 배 넘게 부풀어요. 붙이는 법은 5장에서.
+-- 219815200이 나옵니다. 두 배 넘게 부풉니다. 붙이는 법은 5장에서.

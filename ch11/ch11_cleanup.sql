@@ -5,7 +5,7 @@
 -- 예측: 오류 없음 / 실제: 영향 0행
 USE sandbox;
 
--- 지우기 전에 무엇이 있는지 먼저 봐요(뷰도 보여요).
+-- 지우기 전에 무엇이 있는지 먼저 봅니다(뷰도 보입니다).
 -- 예측: 4행 / 실제: 4행
 SHOW TABLES;
 
@@ -19,7 +19,7 @@ DROP TABLE IF EXISTS shop_orders;
 -- 예측: 오류 없음 / 실제: 영향 0행
 DROP TABLE IF EXISTS shop_customers;
 
--- 4절에서 이미 지웠으면 경고만 나요(Unknown table).
+-- 4절에서 이미 지웠으면 경고만 납니다(Unknown table).
 -- 예측: 오류 없음 / 실제: 영향 0행, 경고 1051
 DROP TABLE IF EXISTS shop_order_items;
 

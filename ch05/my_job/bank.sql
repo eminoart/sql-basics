@@ -22,7 +22,7 @@ INNER JOIN accounts a ON a.branch_id = b.branch_id
 GROUP BY b.branch_id, b.branch_name
 ORDER BY b.branch_id;
 
--- 검산: 지점을 붙여도 계좌 수와 잔액 합이 그대로예요.
+-- 검산: 지점을 붙여도 계좌 수와 잔액 합이 그대로입니다.
 -- 예측: 1행 / 실제: 1행 (536, 2604294400)
 SELECT COUNT(*) AS account_count,
        SUM(a.balance) AS total_balance

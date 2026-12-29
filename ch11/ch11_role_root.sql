@@ -13,7 +13,7 @@ GRANT SELECT ON sandbox.* TO 'sandbox_reader';
 SHOW GRANTS FOR 'sandbox_reader';
 
 -- 사람에게 주려면 GRANT 'sandbox_reader' TO 계정; 받은 사람은
--- SET ROLE 'sandbox_reader';로 켜야 쓸 수 있어요.
+-- SET ROLE 'sandbox_reader';로 켜야 쓸 수 있습니다.
 
 -- 예측: 오류 없음 / 실제: 영향 0행
 REVOKE SELECT ON sandbox.* FROM 'sandbox_reader';

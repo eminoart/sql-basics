@@ -68,7 +68,7 @@ INSERT INTO quiz_acct (acct_no, owner) VALUES (2, '세린');
 -- 예측: 1행 / 실제: 영향 1행
 INSERT INTO quiz_acct VALUES (3, '도윤', 0);
 
--- 보기 ③ 정답: 값을 NULL로 적으면 DEFAULT가 아니라 NULL이 들어가요.
+-- 보기 ③ 정답: 값을 NULL로 적으면 DEFAULT가 아니라 NULL이 들어갑니다.
 -- 예측: 오류 / 실제: 오류 ORA-01400
 INSERT INTO quiz_acct VALUES (4, '하늘', NULL);
 
@@ -88,7 +88,7 @@ TRUNCATE TABLE quiz_acct;
 -- 예측: 오류 없음 / 실제: 영향 0행
 ROLLBACK;
 
--- 커밋 전이어도 TRUNCATE는 돌아오지 않아요(④가 틀림).
+-- 커밋 전이어도 TRUNCATE는 돌아오지 않습니다(④가 틀림).
 -- 예측: 0 / 실제: 1행 (0)
 SELECT COUNT(*) AS row_count
 FROM quiz_acct;
@@ -97,14 +97,14 @@ FROM quiz_acct;
 -- 예측: 1행 / 실제: 영향 1행
 INSERT INTO quiz_tcl VALUES (3, 300);
 
--- PUBLIC은 모든 사용자. 내 표의 조회 권한을 줘요.
+-- PUBLIC은 모든 사용자. 내 표의 조회 권한을 줍니다.
 -- 예측: 오류 없음 / 실제: 영향 0행
 GRANT SELECT ON quiz_tcl TO PUBLIC;
 
 -- 예측: 오류 없음 / 실제: 영향 0행
 ROLLBACK;
 
--- 정답 ③: GRANT 앞의 INSERT까지 확정됐어요.
+-- 정답 ③: GRANT 앞의 INSERT까지 확정됐습니다.
 -- 예측: 3 / 실제: 1행 (3)
 SELECT COUNT(*) AS row_count
 FROM quiz_tcl;

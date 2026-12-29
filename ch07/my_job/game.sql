@@ -3,7 +3,7 @@ SET NAMES utf8mb4;
 USE game;
 
 -- 문제 1. 11월 일별 접속 건수와 그날까지의 누적
--- 날마다 먼저 센 뒤(GROUP BY) 누적해요. 검산: 마지막 누적 = 4204(3장)
+-- 날마다 먼저 센 뒤(GROUP BY) 누적합니다. 검산: 마지막 누적 = 4204(3장)
 -- 예측: 30행 / 실제: 30행
 WITH daily AS (
     SELECT DATE(login_at) AS login_date,

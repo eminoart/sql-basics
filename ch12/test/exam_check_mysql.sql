@@ -78,7 +78,7 @@ SELECT COUNT(NULLIF(grade, '실버')) AS not_silver,
                 THEN 1 ELSE 0 END) AS basic_count
 FROM customers;
 
--- ■ 12-18 MySQL: 같은 결과(GROUP BY에 별칭도 돼요)
+-- ■ 12-18 MySQL: 같은 결과(GROUP BY에 별칭도 됩니다)
 -- 예측: 2행 / 실제: 2행
 SELECT CASE WHEN price >= 30000 THEN '중'
             WHEN price >= 50000 THEN '고'
@@ -165,7 +165,7 @@ FROM orders
 WHERE status = '반품'
 GROUP BY status;
 
--- ■ 12-25 MySQL: 내림차순에서 NULL이 맨 뒤라 결과가 달라요
+-- ■ 12-25 MySQL: 내림차순에서 NULL이 맨 뒤라 결과가 다릅니다
 USE ch12_bank;
 
 -- 예측: 3행 / 실제: 3행
@@ -210,7 +210,7 @@ FROM orders o
 INNER JOIN order_items oi ON oi.order_id = o.order_id
 WHERE o.order_id = 10021;
 
--- ■ 12-29 MySQL: (가)는 같음, FULL OUTER JOIN은 없어요
+-- ■ 12-29 MySQL: (가)는 같음, FULL OUTER JOIN은 없습니다
 USE ch12_bank;
 
 -- 예측: 1행 / 실제: 1행 (8)
@@ -220,7 +220,7 @@ LEFT OUTER JOIN accounts a
              ON a.branch_id = b.branch_id
             AND a.product_type = '예금';
 
--- ■ 12-30 MySQL: CROSS JOIN … ON이 오류 없이 INNER JOIN처럼 돌아요
+-- ■ 12-30 MySQL: CROSS JOIN … ON이 오류 없이 INNER JOIN처럼 실행됩니다
 -- 예측: 14행 / 실제: 14행
 SELECT b.branch_name, a.account_id
 FROM branches b
@@ -297,7 +297,7 @@ FROM (SELECT pay_method, status, COUNT(*) AS order_count
       FROM orders
       GROUP BY pay_method, status WITH ROLLUP) r;
 
--- ■ 12-37 MySQL: 같은 결과(같은 날은 함께 더해요)
+-- ■ 12-37 MySQL: 같은 결과(같은 날은 함께 더합니다)
 -- 예측: 4행 / 실제: 4행
 WITH sales (sale_day, amount) AS (
     SELECT DATE '2026-11-01', 1000 UNION ALL
@@ -332,7 +332,7 @@ FROM regions c
 INNER JOIN regions p ON p.region_id = c.parent_id;
 
 -- ■ 12-44 MySQL: REGEXP_SUBSTR·REGEXP_REPLACE는 같음
--- (REGEXP_COUNT는 MySQL에 없어요)
+-- (REGEXP_COUNT는 MySQL에 없습니다)
 -- 예측: 1행 / 실제: 1행 (NOV, FALL-NOV)
 SELECT REGEXP_SUBSTR('FALL2026-NOV11', '[A-Z]+', 1, 2) AS r1,
        REGEXP_REPLACE('FALL2026-NOV11', '[0-9]', '') AS r3;

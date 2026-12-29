@@ -1,6 +1,6 @@
 SET NAMES utf8mb4;
 -- 5절 중간 상태: 제2정규형까지 나눈 세 조각
--- 키 (주문, 상품)의 한쪽에만 종속된 열을 떼어 냈어요.
+-- 키 (주문, 상품)의 한쪽에만 종속된 열을 떼어 냈습니다.
 USE shop;
 
 -- 세 조각의 행 수
@@ -40,8 +40,8 @@ SELECT (SELECT COUNT(*) FROM split_orders) AS order_rows,
        (SELECT COUNT(*) FROM split_products) AS product_rows,
        (SELECT COUNT(*) FROM split_lines) AS line_rows;
 
--- 주문 조각에 아직 남은 되풀이: 고객 이름이 주문 수만큼 적혀요.
--- 고객 번호(키가 아닌 열)가 이름·등급을 정해요(이행 종속).
+-- 주문 조각에 아직 남은 되풀이: 고객 이름이 주문 수만큼 적힙니다.
+-- 고객 번호(키가 아닌 열)가 이름·등급을 정합니다(이행 종속).
 -- 예측: 3행 / 실제: 3행
 WITH order_sheet AS (
     SELECT o.order_id,

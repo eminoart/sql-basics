@@ -31,7 +31,7 @@ WHERE p.joined_at >= '2026-10-01'
       AND DATEDIFF(l.login_at, p.joined_at) BETWEEN 1 AND 7
   );
 
--- ③ 경계값: 7일째 날에만 다시 온 사람. '<= 7일째 0시'면 빠져요
+-- ③ 경계값: 7일째 날에만 다시 온 사람. '<= 7일째 0시'면 빠집니다
 -- 예측: 1행 (12) / 실제: 1행 (12)
 SELECT COUNT(DISTINCT p.player_id) AS only_day7
 FROM players AS p
@@ -46,7 +46,7 @@ WHERE p.joined_at >= '2026-10-01'
       AND DATEDIFF(k.login_at, p.joined_at) BETWEEN 1 AND 6
   );
 
--- ③ 경계값: 가입 시각부터 24시간 × 7로 재면 가입 당일 접속까지 들어가요
+-- ③ 경계값: 가입 시각부터 24시간 × 7로 재면 가입 당일 접속까지 들어갑니다
 -- 예측: 1행 (421) / 실제: 1행 (421)
 SELECT COUNT(DISTINCT p.player_id) AS returned_24h_window
 FROM players AS p
@@ -63,7 +63,7 @@ FROM players
 WHERE joined_at >= '2026-11-24';
 
 -- ③ 경계값: 가입 당일 밤에 시작해 자정을 넘긴 접속(3장). 시작 시각
---    기준이라 0일째 접속이지 재접속이 아니에요
+--    기준이라 0일째 접속이지 재접속이 아닙니다
 -- 예측: 1행 (11) / 실제: 1행 (11)
 SELECT COUNT(*) AS cross_midnight
 FROM players AS p
@@ -74,7 +74,7 @@ WHERE p.joined_at >= '2026-10-01'
   AND DATE(l.logout_at) = DATE_ADD(DATE(p.joined_at), INTERVAL 1 DAY);
 
 -- ④ NULL: 재접속 기간의 접속 가운데 logout_at이 NULL(비정상 종료)
---    인 줄. logout_at으로 거르면 1명이 빠져요(221 → 220)
+--    인 줄. logout_at으로 거르면 1명이 빠집니다(221 → 220)
 -- 예측: 1행 (14, 221, 220) / 실제: 1행 (14, 221, 220)
 SELECT SUM(l.logout_at IS NULL) AS null_logout_rows,
        COUNT(DISTINCT p.player_id) AS returned_players,
@@ -87,7 +87,7 @@ WHERE p.joined_at >= '2026-10-01'
   AND l.login_at >= DATE_ADD(DATE(p.joined_at), INTERVAL 1 DAY)
   AND l.login_at < DATE_ADD(DATE(p.joined_at), INTERVAL 8 DAY);
 
--- ⑤ 중복: 하루 여러 번 접속. 접속 줄을 세면 사람 수의 세 배가 넘어요
+-- ⑤ 중복: 하루 여러 번 접속. 접속 줄을 세면 사람 수의 세 배가 넘습니다
 -- 예측: 1행 (804, 221) / 실제: 1행 (804, 221)
 SELECT COUNT(*) AS login_rows,
        COUNT(DISTINCT p.player_id) AS players

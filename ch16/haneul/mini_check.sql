@@ -1,13 +1,13 @@
 SET NAMES utf8mb4;
 -- 16장 하늘: 방언 바꾸기를 대 볼 MySQL 쪽 결과(작은 판)
--- data/mini/civic_mini.sql을 sandbox에 넣은 뒤 실행해요(dbfiddle
--- MySQL 8.4에 붙여 넣어도 같아요). Oracle 쪽은 oracle_setup.sql.
+-- data/mini/civic_mini.sql을 sandbox에 넣은 뒤 실행합니다(dbfiddle
+-- MySQL 8.4에 붙여 넣어도 같습니다). Oracle 쪽은 oracle_setup.sql.
 USE sandbox;
 
 -- 이 책의 정답(answer.sql과 같은 쿼리)
 -- 예측: 5행 / 실제: 5행
 WITH cleaned AS (
-  -- 처리일은 글자 열이라 빈 글자를 NULL로 바꾼 뒤 날짜로 읽어요
+  -- 처리일은 글자 열이라 빈 글자를 NULL로 바꾼 뒤 날짜로 읽습니다
   SELECT c.complaint_id,
          c.region_id,
          DATE(c.received_at) AS received_day,

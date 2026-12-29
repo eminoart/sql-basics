@@ -2,10 +2,10 @@ SET NAMES utf8mb4;
 -- 2장 내 직무로 풀기: 공공(푸른시)
 USE civic;
 
--- 문제 1. 아직 처리되지 않은 민원을 찾아요.
--- processed_date는 글자 열이고, 미처리면 NULL 또는 ''예요.
+-- 문제 1. 아직 처리되지 않은 민원을 찾습니다.
+-- processed_date는 글자 열이고, 미처리면 NULL 또는 ''입니다.
 
--- 처음 시도: = NULL 은 아무 행도 안 남아요.
+-- 처음 시도: = NULL 은 아무 행도 안 남습니다.
 -- 예측: 수백 건 / 실제: 0행
 SELECT complaint_id, status, processed_date
 FROM complaints
@@ -17,7 +17,7 @@ SELECT complaint_id, status, processed_date
 FROM complaints
 WHERE processed_date IS NULL;
 
--- 처리일이 빈 문자열('')인 민원. 화면에는 빈칸으로 보여요.
+-- 처리일이 빈 문자열('')인 민원. 화면에는 빈칸으로 보입니다.
 -- 예측: 모름 / 실제: 38행
 SELECT complaint_id, status, processed_date
 FROM complaints
@@ -30,13 +30,13 @@ FROM complaints
 WHERE processed_date IS NULL
    OR processed_date = '';
 
--- 검산 1: 상태가 '완료'가 아닌 민원도 221건이어야 해요.
+-- 검산 1: 상태가 '완료'가 아닌 민원도 221건이어야 합니다.
 -- 예측: 221행 / 실제: 221행
 SELECT complaint_id, status, processed_date
 FROM complaints
 WHERE status <> '완료';
 
--- 검산 2: 완료인데 처리일이 비어 있는 민원은 없어야 해요.
+-- 검산 2: 완료인데 처리일이 비어 있는 민원은 없어야 합니다.
 -- 예측: 0행 / 실제: 0행
 SELECT complaint_id, status, processed_date
 FROM complaints

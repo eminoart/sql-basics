@@ -10,7 +10,7 @@ WHERE logout_at IS NULL;
 
 -- 문제 2. 레벨 상위 10명. 레벨이 같으면 경험치가 많은 순
 -- 56번과 401번은 레벨·경험치가 같아 player_id를 셋째 기준으로
--- 넣어 순서를 고정해요(동점은 7장에서).
+-- 넣어 순서를 고정합니다(동점은 7장에서).
 -- 예측: 10행 / 실제: 10행
 SELECT player_id, nickname, level, exp
 FROM players

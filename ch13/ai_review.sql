@@ -1,4 +1,4 @@
--- 13장 AI 검수: 두 AI가 짠 쿼리를 글자 그대로 옮겼어요(ai_response.md).
+-- 13장 AI 검수: 두 AI가 짠 쿼리를 글자 그대로 옮겼습니다(ai_response.md).
 -- 둘 다 채점기(test/grade.py, expected/13-1.tsv)에서 15행, 통과.
 USE game;
 

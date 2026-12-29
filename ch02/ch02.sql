@@ -1,6 +1,6 @@
 SET NAMES utf8mb4;
 -- 2장 완성물: 조건 조회, NULL 찾기, 상위 N개
--- 쿼리마다 '예측 / 실제' 행 수를 적어요. 예측은 실행 전에 적어요.
+-- 쿼리마다 '예측 / 실제' 행 수를 적습니다. 예측은 실행 전에 적습니다.
 
 USE shop;
 
@@ -16,15 +16,15 @@ SELECT order_id, order_date, status, total_amount
 FROM orders
 WHERE status = '환불';
 
--- 완료 주문은 1,000행이 넘어요. 상태 줄은 'OK, 1000 records
--- retrieved'이고 다음 쪽 버튼이 켜져요(1,000행보다 많다는 뜻).
--- 그래서 검산으로 구해요: 2,003 - 141 - 59 = 1,803 (4장에서 세요)
+-- 완료 주문은 1,000행이 넘습니다. 상태 줄은 'OK, 1000 records
+-- retrieved'이고 다음 쪽 버튼이 켜집니다(1,000행보다 많다는 뜻).
+-- 그래서 검산으로 구합니다: 2,003 - 141 - 59 = 1,803 (4장에서 셉니다)
 -- 예측: 1,803행 / 화면: 1000 + 다음 쪽 / 실제: 1,803행
 SELECT order_id, order_date, status, total_amount
 FROM orders
 WHERE status = '완료';
 
--- 완료가 아닌 주문은 141 + 59 예요.
+-- 완료가 아닌 주문은 141 + 59 입니다.
 -- 예측: 200행 / 실제: 200행
 SELECT order_id, order_date, status, total_amount
 FROM orders
@@ -53,14 +53,14 @@ WHERE NOT status = '완료';
 
 -- BETWEEN·IN·LIKE
 
--- 11월 완료 주문. order_date는 DATE라 11월 30일도 들어가요.
+-- 11월 완료 주문. order_date는 DATE라 11월 30일도 들어갑니다.
 -- 예측: 464행 / 실제: 464행
 SELECT order_id, order_date, status, total_amount
 FROM orders
 WHERE status = '완료'
   AND order_date BETWEEN '2026-11-01' AND '2026-11-30';
 
--- IN으로 쓰면 OR를 괄호로 묶을 일이 없어요.
+-- IN으로 쓰면 OR를 괄호로 묶을 일이 없습니다.
 -- 예측: 106행 / 실제: 106행
 SELECT order_id, status, pay_method, total_amount
 FROM orders
@@ -97,8 +97,8 @@ FROM customers
 WHERE grade <> 'VIP';
 
 -- 12 + 183 + 5 = 200. 등급이 NULL인 5명은 위 두 결과
--- 어디에도 없어요. NULL과 비교하면 참도 거짓도 아닌 '모름'이에요.
--- VIP가 아닌 고객을 빠짐없이 뽑으려면 NULL도 함께 물어요.
+-- 어디에도 없습니다. NULL과 비교하면 참도 거짓도 아닌 '모름'입니다.
+-- VIP가 아닌 고객을 빠짐없이 뽑으려면 NULL도 함께 묻습니다.
 -- 예측: 188행 / 실제: 188행
 SELECT customer_id, name, grade
 FROM customers
@@ -106,7 +106,7 @@ WHERE grade <> 'VIP' OR grade IS NULL;
 
 -- ORDER BY와 상위 N개
 
--- 금액이 가장 큰 주문 5건. 첫 행이 408,500원이에요.
+-- 금액이 가장 큰 주문 5건. 첫 행이 408,500원입니다.
 -- 예측: 5행 / 실제: 5행
 SELECT order_id, order_date, status, total_amount
 FROM orders
@@ -120,7 +120,7 @@ FROM orders
 ORDER BY order_date DESC, total_amount DESC
 LIMIT 5;
 
--- NULL의 자리: MySQL은 오름차순에서 NULL을 맨 앞에 둬요.
+-- NULL의 자리: MySQL은 오름차순에서 NULL을 맨 앞에 둡니다.
 -- 예측: 7행 / 실제: 7행
 SELECT customer_id, name, grade
 FROM customers

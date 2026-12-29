@@ -1,9 +1,9 @@
 SET NAMES utf8mb4;
--- 16장 지안(금융) 요청서에 OpenAI가 준 쿼리예요.
+-- 16장 지안(금융) 요청서에 OpenAI가 준 쿼리입니다.
 -- 요청: prompts/jian-prompt.txt
 -- 응답 원문: ai_response.md (모델 gpt-6.2-sol, 2026-12-11)
--- 쿼리는 받은 글자 그대로 옮겼어요(줄 끝 공백도 그대로).
--- 채점기(test/grade.py)로 expected/jian.tsv와 대 봐요.
+-- 쿼리는 받은 글자 그대로 옮겼습니다(줄 끝 공백도 그대로).
+-- 채점기(test/grade.py)로 expected/jian.tsv와 대 봅니다.
 USE bank;
 
 -- 채점: 통과

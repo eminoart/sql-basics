@@ -1,5 +1,5 @@
 SET NAMES utf8mb4;
--- 6장 SQLD 맛보기 확인용: 실행해서 답을 맞춰 봐요.
+-- 6장 SQLD 맛보기 확인용: 실행해서 답을 맞춰 봅니다.
 USE shop;
 
 -- 문제 1. 서브쿼리가 놓인 자리와 이름
@@ -44,7 +44,7 @@ FROM (
       AND order_date < '2026-12-01'
 ) mc;
 
--- UNION ALL(중복을 지우지 않아 주문 370 + 519행이 다 남아요)
+-- UNION ALL(중복을 지우지 않아 주문 370 + 519행이 다 남습니다)
 -- 예측: 1행 / 실제: 1행 (889)
 SELECT COUNT(*) AS row_count
 FROM (

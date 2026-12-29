@@ -1,5 +1,5 @@
 SET NAMES utf8mb4;
--- 4장 SQLD 맛보기 확인용: 실행해서 답을 맞춰 봐요.
+-- 4장 SQLD 맛보기 확인용: 실행해서 답을 맞춰 봅니다.
 USE shop;
 
 -- 문제 1. COUNT 세 가지 (customers, 고객 200명, 등급 NULL 5명)
@@ -9,7 +9,7 @@ SELECT COUNT(*) AS row_count,
        COUNT(DISTINCT grade) AS grade_kinds
 FROM customers;
 
--- 견주기: DISTINCT로 본 등급 줄 수는 NULL까지 한 줄로 남아요.
+-- 견주기: DISTINCT로 본 등급 줄 수는 NULL까지 한 줄로 남습니다.
 -- 예측: 4행 / 실제: 5행
 SELECT DISTINCT grade
 FROM customers

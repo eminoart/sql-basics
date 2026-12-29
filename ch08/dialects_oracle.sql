@@ -1,5 +1,5 @@
 -- 8장 대조표 Oracle 쪽: 1부 쿼리 열 개 (D1~D10)
--- oracle_setup.sql을 넣은 뒤 실행해요. 숫자는 MySQL 작은 판과 같아요.
+-- oracle_setup.sql을 넣은 뒤 실행합니다. 숫자는 MySQL 작은 판과 같습니다.
 -- 같은 번호의 MySQL 쪽은 dialects_mysql.sql, 표는 dialects.md.
 
 -- D1 (1장) 표 없이 계산하기: 시험에서는 FROM DUAL
@@ -70,7 +70,7 @@ MINUS
 SELECT customer_id FROM orders
 ORDER BY customer_id;
 
--- D10 (7장) 상태별 가장 큰 주문: 윈도우 함수는 같아요
+-- D10 (7장) 상태별 가장 큰 주문: 윈도우 함수는 같습니다
 -- 예측: 3행 / 실제: 3행
 SELECT status, order_id, total_amount
 FROM (

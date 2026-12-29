@@ -1,12 +1,12 @@
 SET NAMES utf8mb4;
 -- 9장 완성물: 한 장 표를 만들고, ERD를 읽고, 나누어 보기
--- 테이블은 새로 만들지 않아요(CREATE TABLE은 11장). SELECT만 써요.
--- 한 장 표는 쿼리마다 맨 앞 WITH order_sheet로 다시 불러요.
+-- 테이블은 새로 만들지 않아요(CREATE TABLE은 11장). SELECT만 씁니다.
+-- 한 장 표는 쿼리마다 맨 앞 WITH order_sheet로 다시 부릅니다.
 
 -- ■ 여는 장면: MD 회의용 한 장 표(주문·고객·상품·주문상품)
 USE shop;
 
--- 고객은 LEFT JOIN으로 이어 고객 표에 없는 번호의 주문도 남겨요.
+-- 고객은 LEFT JOIN으로 이어 고객 표에 없는 번호의 주문도 남깁니다.
 -- 예측: 5행 / 실제: 5행
 WITH order_sheet AS (
     SELECT o.order_id,
@@ -34,7 +34,7 @@ FROM order_sheet
 ORDER BY order_id, product_id
 LIMIT 5;
 
--- 행 수 검산: 주문상품 3,467행과 같으면 빠진 줄이 없어요.
+-- 행 수 검산: 주문상품 3,467행과 같으면 빠진 줄이 없습니다.
 -- 예측: 3467 / 실제: 1행 (3467)
 WITH order_sheet AS (
     SELECT o.order_id,
@@ -58,7 +58,7 @@ SELECT COUNT(*) AS row_count
 FROM order_sheet;
 
 -- 지안: "그 표, 고객이 몇 명이에요?" 고객 표 200명 가운데
--- 한 장 표에 한 줄이라도 있는 사람을 세요.
+-- 한 장 표에 한 줄이라도 있는 사람을 셉니다.
 -- 예측: 200 / 실제: 1행 (188)
 WITH order_sheet AS (
     SELECT o.order_id,
@@ -86,7 +86,7 @@ WHERE EXISTS (
     WHERE s.customer_id = c.customer_id
 );
 
--- 한 장 표에 없는 고객: 주문이 없으면 적을 줄이 없어요.
+-- 한 장 표에 없는 고객: 주문이 없으면 적을 줄이 없습니다.
 -- 예측: 12행 / 실제: 12행
 WITH order_sheet AS (
     SELECT o.order_id,
@@ -148,7 +148,7 @@ ORDER BY row_count DESC
 LIMIT 3;
 
 -- 회의엔 완료 주문만 두자며 취소·환불 줄을 지우면 누가 사라질까요?
--- 완료 줄이 하나도 없는 고객을 찾아요(지우는 DELETE는 11장).
+-- 완료 줄이 하나도 없는 고객을 찾습니다(지우는 DELETE는 11장).
 -- 예측: 0행 / 실제: 1행 (165, 한서수, 일반, 환불, 2026-07-07)
 WITH order_sheet AS (
     SELECT o.order_id,
@@ -186,8 +186,8 @@ WHERE NOT EXISTS (
 SELECT COUNT(*) AS instance_count
 FROM orders;
 
--- 속성(열) 수는 information_schema(0장)의 columns 표에서 세요.
--- 열 이름이 대문자로 나와서 AS로 소문자 이름을 붙였어요.
+-- 속성(열) 수는 information_schema(0장)의 columns 표에서 셉니다.
+-- 열 이름이 대문자로 나와서 AS로 소문자 이름을 붙였습니다.
 -- 예측: 4행 / 실제: 4행
 SELECT table_name AS table_name,
        COUNT(*) AS column_count
@@ -196,7 +196,7 @@ WHERE table_schema = 'shop'
 GROUP BY table_name
 ORDER BY table_name;
 
--- ■ 3절 관계: ERD가 없을 때 관계 목록을 뽑아요(외래 키 목록).
+-- ■ 3절 관계: ERD가 없을 때 관계 목록을 뽑습니다(외래 키 목록).
 -- 네 회사 DB에서 부모 표를 가리키는 열
 -- 예측: 13행 / 실제: 13행
 SELECT table_schema AS db_name,
@@ -245,7 +245,7 @@ ORDER BY db_name, table_name, key_order;
 
 USE civic;
 
--- 복합 식별자: 같은 동·같은 해가 두 줄인 곳(있으면 식별자가 못 돼요)
+-- 복합 식별자: 같은 동·같은 해가 두 줄인 곳(있으면 식별자가 못 됩니다)
 -- 예측: 0행 / 실제: 0행
 SELECT region_id,
        year,
@@ -254,7 +254,7 @@ FROM population
 GROUP BY region_id, year
 HAVING COUNT(*) > 1;
 
--- 동 번호 하나만으로는? 행 수와 서로 다른 동 수를 견줘요.
+-- 동 번호 하나만으로는? 행 수와 서로 다른 동 수를 견줍니다.
 -- 예측: 1행 / 실제: 1행 (120, 24)
 SELECT COUNT(*) AS row_count,
        COUNT(DISTINCT region_id) AS region_count
@@ -551,7 +551,7 @@ FROM split_customers
 WHERE customer_name IS NULL
 ORDER BY customer_id;
 
--- 나눈 네 조각을 다시 이어요. 행 수와 합이 나누기 전과 같나요?
+-- 나눈 네 조각을 다시 잇습니다. 행 수와 합이 나누기 전과 같나요?
 -- 예측: 1행 / 실제: 1행 (3467, 114090300)
 WITH order_sheet AS (
     SELECT o.order_id,
@@ -628,7 +628,7 @@ FROM orders_by_name obn
 LEFT JOIN customers_by_name cbn
   ON cbn.customer_name = obn.customer_name;
 
--- 반정규화 꼴: total_amount는 주문상품 합을 미리 적어 둔 값이에요.
+-- 반정규화 꼴: total_amount는 주문상품 합을 미리 적어 둔 값입니다.
 -- 두 곳의 값이 어긋난 주문(6장에서 찾은 5건)
 -- 예측: 0행 / 실제: 5행
 SELECT o.order_id,
@@ -640,7 +640,7 @@ GROUP BY o.order_id, o.total_amount
 HAVING o.total_amount <> SUM(oi.quantity * oi.unit_price)
 ORDER BY o.order_id;
 
--- ■ 6절 모델이 표현하는 트랜잭션: 이체 한 번은 두 줄이에요.
+-- ■ 6절 모델이 표현하는 트랜잭션: 이체 한 번은 두 줄입니다.
 USE bank;
 
 -- 첫 이체(transfer_id 1)의 두 줄
@@ -654,7 +654,7 @@ FROM transactions
 WHERE transfer_id = 1
 ORDER BY txn_id;
 
--- 두 줄이 아닌 이체 번호(한 줄만 들어가면 돈이 사라져요)
+-- 두 줄이 아닌 이체 번호(한 줄만 들어가면 돈이 사라집니다)
 -- 예측: 0행 / 실제: 0행
 SELECT transfer_id,
        COUNT(*) AS row_count
@@ -670,4 +670,4 @@ SELECT COUNT(*) AS account_count,
        COUNT(closed_date) AS closed_count
 FROM accounts;
 
--- 10장 예고: 푸른시 시-구-동(regions의 parent_id)을 한 번에 펼쳐요.
+-- 10장 예고: 푸른시 시-구-동(regions의 parent_id)을 한 번에 펼칩니다.

@@ -44,7 +44,7 @@ FROM purchases
 WHERE status = '완료'
 GROUP BY player_id;
 
--- 플레이어 평균은 211명의 합계를 다시 평균 낸 값이에요.
+-- 플레이어 평균은 211명의 합계를 다시 평균 낸 값입니다.
 -- 예측: 100명쯤 / 실제: 62행
 WITH player_totals AS (
     SELECT player_id,

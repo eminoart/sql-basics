@@ -14,13 +14,13 @@ WHERE address <> TRIM(address)
    OR address LIKE '%  %'
 ORDER BY complaint_id;
 
--- 정리한 뒤에도 공백 두 칸이 남은 주소는 없어야 해요.
+-- 정리한 뒤에도 공백 두 칸이 남은 주소는 없어야 합니다.
 -- 예측: 0행 / 실제: 0행
 SELECT complaint_id, address
 FROM complaints
 WHERE REPLACE(TRIM(address), '  ', ' ') LIKE '%  %';
 
--- 공백만 든 주소(' ')는 이 데이터에 없어요.
+-- 공백만 든 주소(' ')는 이 데이터에 없습니다.
 -- 예측: 모름 / 실제: 0행
 SELECT complaint_id, address
 FROM complaints
@@ -28,9 +28,9 @@ WHERE address <> ''
   AND TRIM(address) = '';
 
 -- 문제 2. 11월에 접수한 민원의 처리 기간(일)
--- processed_date는 글자 열이라 CAST로 날짜로 바꿔요.
--- 미처리(NULL·'')는 처리 기간도 NULL이에요. ''는 경고가 붙어요.
--- NULLIF로 감싸 CAST하면 MySQL 8.4에선 값이 있는 행도 NULL이 돼요.
+-- processed_date는 글자 열이라 CAST로 날짜로 바꿉니다.
+-- 미처리(NULL·'')는 처리 기간도 NULL입니다. ''는 경고가 붙습니다.
+-- NULLIF로 감싸 CAST하면 MySQL 8.4에선 값이 있는 행도 NULL이 됩니다.
 -- 예측: 모름 / 실제: 213행
 SELECT complaint_id,
        received_at,

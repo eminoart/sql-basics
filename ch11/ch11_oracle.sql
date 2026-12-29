@@ -7,11 +7,11 @@
 -- 끝나면 ch11_oracle_cleanup.sql로 지운다.
 
 -- ■ 6절 Oracle에서 다른 점
--- 다시 실행할 때 앞에서 만든 표를 지워요(처음이면 아무 일 없음).
+-- 다시 실행할 때 앞에서 만든 표를 지웁니다(처음이면 아무 일 없음).
 -- 예측: 오류 없음 / 실제: 영향 0행
 DROP TABLE IF EXISTS sb_accounts PURGE;
 
--- MySQL accounts와 같은 규칙. 자료형 이름과 DEFAULT 자리가 달라요.
+-- MySQL accounts와 같은 규칙. 자료형 이름과 DEFAULT 자리가 다릅니다.
 -- 예측: 오류 없음 / 실제: 영향 0행
 CREATE TABLE sb_accounts (
   account_id    NUMBER(10)         NOT NULL,
@@ -22,7 +22,7 @@ CREATE TABLE sb_accounts (
   CONSTRAINT sb_chk_balance CHECK (balance >= 0)
 );
 
--- 이체할 두 계좌만 넣어요(다온은행 마감 잔액).
+-- 이체할 두 계좌만 넣습니다(다온은행 마감 잔액).
 -- 예측: 1행 / 실제: 영향 1행
 INSERT INTO sb_accounts (account_id, product_type, balance)
 VALUES (10213, '입출금', 1570000);
@@ -72,7 +72,7 @@ WHERE account_id IN (10213, 10419);
 -- 예측: 오류 없음 / 실제: 영향 0행
 ROLLBACK;
 
--- MySQL(자동 커밋)과 달리 출금 줄이 돌아와요.
+-- MySQL(자동 커밋)과 달리 출금 줄이 돌아옵니다.
 -- 예측: 1569300 / 실제: 1행 (1619300)
 SELECT SUM(balance) AS pair_total
 FROM sb_accounts
@@ -97,7 +97,7 @@ WHERE account_id IN (10213, 10419);
 -- 예측: 오류 없음 / 실제: 영향 0행
 COMMIT;
 
--- DDL은 앞의 변경까지 확정해요(Oracle도 같아요).
+-- DDL은 앞의 변경까지 확정합니다(Oracle도 같습니다).
 -- 예측: 1행 / 실제: 영향 1행
 UPDATE sb_accounts
 SET balance = balance - 30000
@@ -115,7 +115,7 @@ SELECT SUM(balance) AS pair_total
 FROM sb_accounts
 WHERE account_id IN (10213, 10419);
 
--- 손으로 되돌려 놓고 확정해요.
+-- 손으로 되돌려 놓고 확정합니다.
 -- 예측: 1행 / 실제: 영향 1행
 UPDATE sb_accounts
 SET balance = balance + 30000
@@ -125,7 +125,7 @@ WHERE account_id = 10213;
 COMMIT;
 
 -- MERGE: 있으면 고치고 없으면 넣기(MySQL ON DUPLICATE KEY UPDATE)
--- 먼저 99001을 휴면으로 넣어 둬요.
+-- 먼저 99001을 휴면으로 넣어 둡니다.
 -- 예측: 1행 / 실제: 영향 1행
 INSERT INTO sb_accounts (account_id, product_type, status)
 VALUES (99001, '입출금', '휴면');
@@ -179,7 +179,7 @@ SELECT original_name, operation
 FROM user_recyclebin
 WHERE original_name = 'SB_ACCOUNTS';
 
--- 휴지통에서 꺼내요(MySQL에는 없는 기능).
+-- 휴지통에서 꺼냅니다(MySQL에는 없는 기능).
 -- 예측: 오류 없음 / 실제: 영향 0행
 FLASHBACK TABLE sb_accounts TO BEFORE DROP;
 
@@ -187,7 +187,7 @@ FLASHBACK TABLE sb_accounts TO BEFORE DROP;
 SELECT COUNT(*) AS account_count
 FROM sb_accounts;
 
--- TRUNCATE는 ROLLBACK으로도, FLASHBACK으로도 돌아오지 않아요.
+-- TRUNCATE는 ROLLBACK으로도, FLASHBACK으로도 돌아오지 않습니다.
 -- 예측: 오류 없음 / 실제: 영향 0행
 TRUNCATE TABLE sb_accounts;
 

@@ -1,8 +1,8 @@
 -- 16장 하늘: MySQL 쿼리를 Oracle로 바꿔 달라는 요청에 OpenAI가 준 쿼리
 -- 요청: prompts/haneul-oracle-prompt.txt
 -- 응답 원문: ai_response.md (모델 gpt-6.2-sol, 2026-12-11)
--- 받은 글자 그대로 옮겼어요. Oracle 작은 판(oracle_setup.sql)에서
--- 실행하고, 같은 작은 판의 MySQL 결과(mini_check.sql)와 대 봐요.
+-- 받은 글자 그대로 옮겼습니다. Oracle 작은 판(oracle_setup.sql)에서
+-- 실행하고, 같은 작은 판의 MySQL 결과(mini_check.sql)와 대 봅니다.
 -- 예측: 5행 / 실제: 5행
 WITH complaint_stats AS (
     SELECT

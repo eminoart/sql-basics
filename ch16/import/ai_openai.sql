@@ -1,9 +1,9 @@
 SET NAMES utf8mb4;
--- 16장 민원 CSV 불러오기 요청서에 OpenAI가 준 INSERT 문이에요.
+-- 16장 민원 CSV 불러오기 요청서에 OpenAI가 준 INSERT 문입니다.
 -- 요청: prompts/import-prompt.txt
 -- 응답 원문: ai_response.md (모델 gpt-6.2-sol, 2026-12-11)
--- 받은 글자 그대로 옮겼어요. 01_create_tables.sql로 빈 테이블을
--- 만든 뒤 실행하고 04_check_import.sql로 확인해요.
+-- 받은 글자 그대로 옮겼습니다. 01_create_tables.sql로 빈 테이블을
+-- 만든 뒤 실행하고 04_check_import.sql로 확인합니다.
 USE sandbox;
 
 INSERT INTO complaints_raw (complaint_no, received_date, type_name, address, status, processed_date) VALUES

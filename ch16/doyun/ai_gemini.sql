@@ -1,9 +1,9 @@
 SET NAMES utf8mb4;
--- 16장 도윤(게임) 요청서에 Gemini가 준 쿼리예요.
+-- 16장 도윤(게임) 요청서에 Gemini가 준 쿼리입니다.
 -- 요청: prompts/doyun-prompt.txt
 -- 응답 원문: ai_response.md (모델 gemini-3.8-flash, 2026-12-11)
--- 쿼리는 받은 글자 그대로 옮겼어요(줄 끝 공백도 그대로).
--- 채점기(test/grade.py)로 expected/doyun.tsv와 대 봐요.
+-- 쿼리는 받은 글자 그대로 옮겼습니다(줄 끝 공백도 그대로).
+-- 채점기(test/grade.py)로 expected/doyun.tsv와 대 봅니다.
 USE game;
 
 -- 채점: 통과

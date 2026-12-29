@@ -1,17 +1,17 @@
 SET NAMES utf8mb4;
 -- 15장 작은 검증용 데이터: 손으로 셀 수 있는 주문 10건
--- 6장 WITH 안에 SELECT … UNION ALL …로 표를 만들어요. 테이블을
--- 만들지 않아요. 이름을 orders로 붙여, AI 쿼리를 한 글자도 바꾸지
--- 않고 그 아래에 얹어요(WITH 이름이 진짜 orders 테이블을 가려요).
+-- 6장 WITH 안에 SELECT … UNION ALL …로 표를 만듭니다. 테이블을
+-- 만들지 않습니다. 이름을 orders로 붙여, AI 쿼리를 한 글자도 바꾸지
+-- 않고 그 아래에 얹습니다(WITH 이름이 진짜 orders 테이블을 가립니다).
 --
 -- 손으로 센 정답
 --  쿠폰을 쓴 주문(NULL도 ''도 아님): 1·2·5·6·7번, 5건 100,000원
 --  그 가운데 완료: 1·2·7번, 3건 75,000원  ← 맞는 답
 --  섞이면 안 되는 것: 5번 취소 10,000원, 6번 환불 15,000원
---  4번은 쿠폰 칸이 ''(빈 문자열)라 쿠폰을 안 쓴 주문으로 봐요.
+--  4번은 쿠폰 칸이 ''(빈 문자열)라 쿠폰을 안 쓴 주문으로 봅니다.
 USE shop;
 
--- 먼저 10건을 눈으로 봐요.
+-- 먼저 10건을 눈으로 봅니다.
 -- 예측: 10행 / 실제: 10행
 WITH orders AS (
   SELECT 1 AS order_id, '완료' AS status,
@@ -28,7 +28,7 @@ WITH orders AS (
 )
 SELECT * FROM orders;
 
--- OpenAI 쿼리를 그대로 얹어요.
+-- OpenAI 쿼리를 그대로 얹습니다.
 -- 예측: 75000 / 실제: 1행 (100000)
 WITH orders AS (
   SELECT 1 AS order_id, '완료' AS status,
@@ -48,7 +48,7 @@ FROM orders
 WHERE coupon_code IS NOT NULL
   AND TRIM(coupon_code) <> '';
 
--- Gemini 응답 1을 그대로 얹어요.
+-- Gemini 응답 1을 그대로 얹습니다.
 -- 예측: 3, 75000 / 실제: 1행 (5, 100000)
 WITH orders AS (
   SELECT 1 AS order_id, '완료' AS status,
@@ -71,10 +71,10 @@ FROM
 WHERE 
     coupon_code IS NOT NULL 
     AND coupon_code != ''
-    -- 취소/환불 주문 제외 (상태값은 실제 사용하는 코드에 맞게 수정하세요)
+    -- 취소/환불 주문 제외 (상태값은 실제 사용하는 코드에 맞게 수정합니다)
     AND status NOT IN ('CANCELLED', 'REFUNDED');
 
--- 쿠폰 칸을 COUNT(열)로만 세면 ''까지 쿠폰으로 세요(NULL만 빠져요).
+-- 쿠폰 칸을 COUNT(열)로만 세면 ''까지 쿠폰으로 셉니다(NULL만 빠집니다).
 -- 예측: 1행 (6, 5) / 실제: 1행 (6, 5)
 WITH orders AS (
   SELECT 1 AS order_id, '완료' AS status,
@@ -94,7 +94,7 @@ SELECT COUNT(coupon_code) AS not_null,
                 THEN 1 ELSE 0 END) AS used_coupon
 FROM orders;
 
--- 고친 쿼리(fixed.sql)를 얹어요.
+-- 고친 쿼리(fixed.sql)를 얹습니다.
 -- 예측: 1행 (3, 75000) / 실제: 1행 (3, 75000)
 WITH orders AS (
   SELECT 1 AS order_id, '완료' AS status,
@@ -116,7 +116,7 @@ WHERE coupon_code IS NOT NULL
   AND coupon_code <> ''
   AND status = '완료';
 
--- 요청서로 다시 받은 OpenAI 쿼리(v2)를 그대로 얹어요.
+-- 요청서로 다시 받은 OpenAI 쿼리(v2)를 그대로 얹습니다.
 -- 예측: 1행 (3, 75000) / 실제: 1행 (3, 75000)
 WITH orders AS (
   SELECT 1 AS order_id, '완료' AS status,
@@ -139,7 +139,7 @@ WHERE status = '완료'
   AND coupon_code IS NOT NULL
   AND CHAR_LENGTH(coupon_code) > 0;
 
--- 요청서로 다시 받은 Gemini 쿼리(v2)를 그대로 얹어요.
+-- 요청서로 다시 받은 Gemini 쿼리(v2)를 그대로 얹습니다.
 -- 예측: 1행 (3, 75000) / 실제: 1행 (3, 75000)
 WITH orders AS (
   SELECT 1 AS order_id, '완료' AS status,

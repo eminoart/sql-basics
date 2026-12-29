@@ -5,7 +5,7 @@ USE civic;
 
 -- 예측: 5행 / 실제: 5행
 WITH cleaned AS (
-  -- 처리일은 글자 열이라 빈 글자를 NULL로 바꾼 뒤 날짜로 읽어요
+  -- 처리일은 글자 열이라 빈 글자를 NULL로 바꾼 뒤 날짜로 읽습니다
   SELECT c.complaint_id,
          c.region_id,
          DATE(c.received_at) AS received_day,

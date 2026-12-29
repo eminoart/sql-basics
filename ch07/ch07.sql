@@ -1,7 +1,7 @@
 SET NAMES utf8mb4;
 -- 7장 완성물: 윈도우 함수(OVER), 순위 함수와 동점, 그룹별 Top-N,
 -- 누적과 LAG, 별빛농장 레벨별 상위 3명
--- 쿼리마다 '예측 / 실제'를 적어요. 예측은 실행 전에 적어요.
+-- 쿼리마다 '예측 / 실제'를 적습니다. 예측은 실행 전에 적습니다.
 
 -- ■ 여는 장면: 레벨별 1등의 경험치. 그런데 1등이 누구죠?
 USE game;
@@ -16,8 +16,8 @@ ORDER BY level;
 -- ■ 1절 GROUP BY와 OVER, 나란히
 USE shop;
 
--- 같은 분류 평균 가격을 GROUP BY와 OVER로 구해요.
--- GROUP BY: 분류마다 한 줄로 접혀요.
+-- 같은 분류 평균 가격을 GROUP BY와 OVER로 구합니다.
+-- GROUP BY: 분류마다 한 줄로 접힙니다.
 -- 예측: 5행 / 실제: 5행
 SELECT category,
        AVG(price) AS category_avg
@@ -25,7 +25,7 @@ FROM products
 GROUP BY category
 ORDER BY category;
 
--- OVER: 상품 행은 그대로 두고 옆에 분류 평균을 붙여요.
+-- OVER: 상품 행은 그대로 두고 옆에 분류 평균을 붙입니다.
 -- 예측: ?행 / 실제: 40행
 SELECT product_name,
        category,
@@ -34,7 +34,7 @@ SELECT product_name,
 FROM products
 ORDER BY category, price DESC;
 
--- OVER ()처럼 괄호가 비면 표 전체가 한 묶음이에요.
+-- OVER ()처럼 괄호가 비면 표 전체가 한 묶음입니다.
 -- 예측: 40행 / 실제: 40행
 SELECT product_name,
        price,
@@ -43,7 +43,7 @@ FROM products
 ORDER BY price DESC;
 
 -- ■ 2절 순위 함수와 동점: 비싼 상품부터 번호 셋
--- 39900원과 34900원이 두 개씩이에요.
+-- 39900원과 34900원이 두 개씩입니다.
 -- 예측: 10행 / 실제: 10행
 SELECT product_id,
        price,
@@ -72,7 +72,7 @@ SELECT COUNT(*) AS row_count,
        SUM(total_sales) AS total_sales
 FROM product_sales;
 
--- 순위를 WHERE에서 바로 거르면 오류예요.
+-- 순위를 WHERE에서 바로 거르면 오류입니다.
 -- 예측: 15행 / 결과: 오류 3593
 WITH product_sales AS (
     SELECT p.category,
@@ -91,7 +91,7 @@ FROM product_sales
 WHERE RANK() OVER (PARTITION BY category
                    ORDER BY total_sales DESC) <= 3;
 
--- 순위를 붙이는 단계를 하나 더 두고, 바깥에서 걸러요.
+-- 순위를 붙이는 단계를 하나 더 두고, 바깥에서 거릅니다.
 -- 예측: 15행 / 실제: 15행
 WITH product_sales AS (
     SELECT p.category,
@@ -140,7 +140,7 @@ ORDER BY order_month;
 -- ■ 5절 별빛농장: 레벨별 경험치 상위 3명(중간 단계는 _steps/)
 USE game;
 
--- 완성: RANK는 3위가 여럿이면 모두 3위로 남겨요.
+-- 완성: RANK는 3위가 여럿이면 모두 3위로 남깁니다.
 -- 예측: 67행보다 많음 / 실제: 71행
 WITH ranked AS (
     SELECT level,

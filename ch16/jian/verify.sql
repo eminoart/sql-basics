@@ -2,7 +2,7 @@ SET NAMES utf8mb4;
 -- 지안(금융) 검증 다섯 가지: answer.sql 결과를 무엇에 대 봤나
 USE bank;
 
--- ① 행 수: 상품 3가지 × 7~11월 5달 = 15행이어야 해요
+-- ① 행 수: 상품 3가지 × 7~11월 5달 = 15행이어야 합니다
 -- 예측: 1행 (3) / 실제: 1행 (3)
 SELECT COUNT(DISTINCT product_type) AS product_types
 FROM accounts;
@@ -20,7 +20,7 @@ SELECT COUNT(*) AS open_now
 FROM accounts
 WHERE closed_date IS NULL;
 
--- ③ 경계값: 11월 30일 낮·밤 거래. 날짜만 쓴 BETWEEN이면 빠져요(3장)
+-- ③ 경계값: 11월 30일 낮·밤 거래. 날짜만 쓴 BETWEEN이면 빠집니다(3장)
 -- 예측: 1행 (35, 1372900) / 실제: 1행 (35, 1372900)
 SELECT COUNT(*) AS txn_count,
        SUM(CASE WHEN txn_type IN ('입금', '이체입금')
@@ -59,7 +59,7 @@ FROM accounts AS a
 LEFT JOIN transactions AS t ON t.account_id = a.account_id
 WHERE a.closed_date IS NOT NULL;
 
--- ⑤ 중복: 이체는 두 줄(이체출금·이체입금)이라 합쳐서 0이 돼요
+-- ⑤ 중복: 이체는 두 줄(이체출금·이체입금)이라 합쳐서 0이 됩니다
 -- 예측: 2행 / 실제: 2행
 SELECT txn_type, COUNT(*) AS txn_count, SUM(amount) AS amount_sum
 FROM transactions
@@ -67,7 +67,7 @@ WHERE transfer_id IS NOT NULL
 GROUP BY txn_type
 ORDER BY txn_type;
 
--- ⑤ 중복: 계좌를 거래와 이은 뒤 세면 거래 줄 수가 돼요(5장 부풀림)
+-- ⑤ 중복: 계좌를 거래와 이은 뒤 세면 거래 줄 수가 됩니다(5장 부풀림)
 --    11월 입출금 계좌: 거래 줄 944, 계좌 265, 열린 계좌는 323
 -- 예측: 2행 / 실제: 2행
 SELECT a.product_type,

@@ -3,7 +3,7 @@ SET NAMES utf8mb4;
 USE shop;
 
 -- 문제 1. 11월 완료 주문의 배송 기간(일). 배송 전이면 NULL
--- order_date는 DATE라 BETWEEN에 30일을 적어도 돼요(2장).
+-- order_date는 DATE라 BETWEEN에 30일을 적어도 됩니다(2장).
 -- 예측: 464행 / 실제: 464행
 SELECT order_id,
        order_date,

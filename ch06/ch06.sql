@@ -1,7 +1,7 @@
 SET NAMES utf8mb4;
 -- 6장 완성물: 서브쿼리(값·조건·테이블 자리), WITH, 집합 연산
--- 쿼리마다 '예측 / 실제'를 적어요. 예측은 실행 전에 적어요.
--- 안쪽 쿼리는 따로 적어 둔 문장에 커서를 두고 실행해 봐요.
+-- 쿼리마다 '예측 / 실제'를 적습니다. 예측은 실행 전에 적습니다.
+-- 안쪽 쿼리는 따로 적어 둔 문장에 커서를 두고 실행해 봅니다.
 
 USE civic;
 
@@ -19,7 +19,7 @@ WHERE region_level = '동'
         AND received_at < '2026-12-01'
   );
 
--- 0행이면 안쪽부터. 괄호 안 쿼리만 따로 실행해요.
+-- 0행이면 안쪽부터. 괄호 안 쿼리만 따로 실행합니다.
 -- 예측: 동 번호만 / 실제: 16행
 SELECT region_id
 FROM complaints
@@ -27,7 +27,7 @@ WHERE channel = '방문'
   AND received_at >= '2026-11-01'
   AND received_at < '2026-12-01';
 
--- 안쪽 결과를 세어 봐요. 16행 가운데 동 번호가 있는 행은?
+-- 안쪽 결과를 세어 봅니다. 16행 가운데 동 번호가 있는 행은?
 -- 예측: 16, 16 / 실제: 1행 (16, 14)
 SELECT COUNT(*) AS row_count,
        COUNT(region_id) AS region_count
@@ -59,7 +59,7 @@ WHERE total_amount > (
 SELECT MAX(price) AS max_price
 FROM products;
 
--- 가장 비싼 상품의 행. 4장 MAX는 값만, 이제 그 행을 꺼내요.
+-- 가장 비싼 상품의 행. 4장 MAX는 값만, 이제 그 행을 꺼냅니다.
 -- 예측: 1행 / 실제: 1행 (122, 무선 핸디 청소기, 생활, 89000)
 SELECT product_id,
        product_name,
@@ -71,7 +71,7 @@ WHERE price = (
     FROM products
 );
 
--- SELECT 자리에도 값 하나를 둘 수 있어요. 비싼 상품 셋과 평균의 차이
+-- SELECT 자리에도 값 하나를 둘 수 있습니다. 비싼 상품 셋과 평균의 차이
 -- 예측: 3행 / 실제: 3행
 SELECT product_name,
        price,
@@ -82,7 +82,7 @@ LIMIT 3;
 
 -- 조건 자리: IN·EXISTS와 NOT IN
 
--- 11월에 주문한 고객. 4장의 170명과 비교해 봐요.
+-- 11월에 주문한 고객. 4장의 170명과 비교해 봅니다.
 -- 예측: 170 / 실제: 1행 (167)
 SELECT COUNT(*) AS customer_count
 FROM customers
@@ -93,7 +93,7 @@ WHERE customer_id IN (
       AND order_date < '2026-12-01'
 );
 
--- 주문한 적이 있는 고객: 바깥 행마다 안쪽에 짝이 있는지 봐요.
+-- 주문한 적이 있는 고객: 바깥 행마다 안쪽에 짝이 있는지 봅니다.
 -- 예측: 1행 / 실제: 1행 (188)
 SELECT COUNT(*) AS customer_count
 FROM customers c
@@ -113,7 +113,7 @@ WHERE NOT EXISTS (
     WHERE o.customer_id = c.customer_id
 );
 
--- 같은 질문을 NOT IN으로. orders.customer_id에는 NULL이 없어요.
+-- 같은 질문을 NOT IN으로. orders.customer_id에는 NULL이 없습니다.
 -- 예측: 12 / 실제: 1행 (12)
 SELECT COUNT(*) AS customer_count
 FROM customers
@@ -136,7 +136,7 @@ SELECT 101 NOT IN (102, 103) AS without_null,
 
 USE civic;
 
--- 여는 장면 고치기: NOT EXISTS는 행이 있는지만 봐요.
+-- 여는 장면 고치기: NOT EXISTS는 행이 있는지만 봅니다.
 -- 예측: 0보다 많음 / 실제: 15행
 SELECT r.region_id,
        r.region_name
@@ -151,7 +151,7 @@ WHERE r.region_level = '동'
         AND c.received_at < '2026-12-01'
   );
 
--- 여는 장면 고치기: 또는 안쪽에서 NULL을 먼저 빼요.
+-- 여는 장면 고치기: 또는 안쪽에서 NULL을 먼저 뺍니다.
 -- 예측: 15행 / 실제: 15행
 SELECT region_id,
        region_name
@@ -170,15 +170,15 @@ USE shop;
 
 -- 테이블 자리: 인라인 뷰
 
--- 안쪽만: 주문별 상품 금액 합. 주문 한 건이 한 행이에요.
--- Workbench는 1,000행씩 쪽으로 나눠 보여요(행 수는 아래에서 세요).
+-- 안쪽만: 주문별 상품 금액 합. 주문 한 건이 한 행입니다.
+-- Workbench는 1,000행씩 쪽으로 나눠 보입니다(행 수는 아래에서 셉니다).
 -- 예측: 2003행 / 실제: 2003행
 SELECT order_id,
        SUM(quantity * unit_price) AS item_sum
 FROM order_items
 GROUP BY order_id;
 
--- 안쪽을 괄호로 싸서 FROM에 두면 행 수를 셀 수 있어요.
+-- 안쪽을 괄호로 싸서 FROM에 두면 행 수를 셀 수 있습니다.
 -- 예측: 2003 / 실제: 1행 (2003)
 SELECT COUNT(*) AS row_count
 FROM (
@@ -188,7 +188,7 @@ FROM (
     GROUP BY order_id
 ) ol;
 
--- 주문별로 먼저 묶은 뒤 주문 표와 이어요. 행이 부풀지 않아요.
+-- 주문별로 먼저 묶은 뒤 주문 표와 잇습니다. 행이 부풀지 않습니다.
 -- 예측: 1803, 104072200, ? / 실제: 1행 (1803, 104072200, 104066200)
 SELECT COUNT(*) AS order_count,
        SUM(o.total_amount) AS total_sales,
@@ -202,7 +202,7 @@ INNER JOIN (
 ) ol ON ol.order_id = o.order_id
 WHERE o.status = '완료';
 
--- 같은 쿼리를 WITH로: 안쪽을 앞으로 꺼내 이름을 붙여요.
+-- 같은 쿼리를 WITH로: 안쪽을 앞으로 꺼내 이름을 붙입니다.
 -- 예측: 1행 / 실제: 1행 (1803, 104072200, 104066200)
 WITH order_lines AS (
     SELECT order_id,
@@ -219,7 +219,7 @@ WHERE o.status = '완료';
 
 -- 집합 연산: 10월 주문 고객과 11월 주문 고객
 -- 10월 주문 370건, 11월 주문 519건(4장 따라 풀기)
--- 정렬은 맨 끝 ORDER BY 한 번으로 전체에 걸어요.
+-- 정렬은 맨 끝 ORDER BY 한 번으로 전체에 겁니다.
 
 -- UNION: 둘을 합치고 겹친 행은 하나로
 -- 예측: 370 + 519 / 실제: 185행
@@ -300,7 +300,7 @@ FROM (
     RIGHT JOIN orders o ON o.customer_id = c.customer_id
 ) fo;
 
--- UNION ALL로 바꾸면 겹친 1995행이 두 번씩 남아요.
+-- UNION ALL로 바꾸면 겹친 1995행이 두 번씩 남습니다.
 -- 예측: 2015 / 실제: 1행 (4010)
 SELECT COUNT(*) AS row_count
 FROM (
@@ -330,7 +330,7 @@ RIGHT JOIN orders o ON o.customer_id = c.customer_id
 WHERE c.customer_id IS NULL;
 
 -- 따라 풀기: 완료 주문의 고객별 매출과 산 상품 줄 수를 한 줄에
--- 단계마다의 쿼리는 _steps/ 폴더에 있어요.
+-- 단계마다의 쿼리는 _steps/ 폴더에 있습니다.
 
 -- 예측: 190행 / 실제: 190행
 WITH line_counts AS (
@@ -354,7 +354,7 @@ FROM done_orders
 GROUP BY customer_id
 ORDER BY total_sales DESC;
 
--- 검산: 마지막 SELECT만 바꿔요. 매출 104072200(5장 219815200 아님),
+-- 검산: 마지막 SELECT만 바꿉니다. 매출 104072200(5장 219815200 아님),
 -- 상품 줄 수 합 = 완료 주문에 붙은 주문상품 행 수(3124)
 -- 예측: 1행 / 실제: 1행 (190, 104072200, 3124)
 WITH line_counts AS (
@@ -383,4 +383,4 @@ SELECT COUNT(*) AS customer_count,
        SUM(line_count) AS line_count
 FROM customer_sales;
 
--- WITH는 자기 자신을 부를 수도 있어요(WITH RECURSIVE, 10장).
+-- WITH는 자기 자신을 부를 수도 있습니다(WITH RECURSIVE, 10장).

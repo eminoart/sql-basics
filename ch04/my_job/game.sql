@@ -11,7 +11,7 @@ FROM logins
 WHERE login_at >= '2026-11-01'
   AND login_at < '2026-12-01';
 
--- 3장 처음 시도(BETWEEN 날짜)로 세면 30일 0시 뒤가 빠져요.
+-- 3장 처음 시도(BETWEEN 날짜)로 세면 30일 0시 뒤가 빠집니다.
 -- 예측: 4204보다 적음 / 실제: 1행 (4045, 534)
 SELECT COUNT(*) AS login_count,
        COUNT(DISTINCT player_id) AS player_count
@@ -19,7 +19,7 @@ FROM logins
 WHERE login_at BETWEEN '2026-11-01' AND '2026-11-30';
 
 -- 일별 접속 수. 검산: login_count 30일 합 = 4204
--- player_count는 더해도 536이 안 돼요(여러 날 온 사람이 겹쳐요).
+-- player_count는 더해도 536이 안 됩니다(여러 날 온 사람이 겹칩니다).
 -- 예측: 30행 / 실제: 30행
 SELECT DATE(login_at) AS login_date,
        COUNT(*) AS login_count,
@@ -48,7 +48,7 @@ SELECT COUNT(*) AS purchase_count,
 FROM purchases
 WHERE status = '완료';
 
--- 환불까지 넣으면 결제한 사람이 둘 늘어요(환불만 한 사람).
+-- 환불까지 넣으면 결제한 사람이 둘 늘어납니다(환불만 한 사람).
 -- 예측: 211 / 실제: 1행 (948, 213)
 SELECT COUNT(*) AS purchase_count,
        COUNT(DISTINCT player_id) AS player_count

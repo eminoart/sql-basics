@@ -12,14 +12,14 @@ FROM customers
 GROUP BY grade
 ORDER BY customer_count DESC;
 
--- 검산: 나눠 센 합 = 전체. 고객 전체를 한 번에 세요.
+-- 검산: 나눠 센 합 = 전체. 고객 전체를 한 번에 셉니다.
 -- 위 결과의 합: 109 + 45 + 29 + 12 + 5 = 200
 -- 예측: 200 / 실제: 1행 (200)
 SELECT COUNT(*) AS customer_count
 FROM customers;
 
--- 함정: 같은 묶음을 COUNT(grade)로 세면 NULL 그룹이 0이에요.
--- 합: 109 + 45 + 29 + 12 + 0 = 195. 전체 200과 안 맞아요.
+-- 함정: 같은 묶음을 COUNT(grade)로 세면 NULL 그룹이 0입니다.
+-- 합: 109 + 45 + 29 + 12 + 0 = 195. 전체 200과 안 맞습니다.
 -- 예측: 5행 / 실제: 5행
 SELECT
     grade,
@@ -28,8 +28,8 @@ FROM customers
 GROUP BY grade
 ORDER BY customer_count DESC;
 
--- Gemini(gemini-3.8-flash)는 COUNT(customer_id)를 썼어요.
--- customer_id는 기본 키라 NULL이 없어 COUNT(*)와 같아요.
+-- Gemini(gemini-3.8-flash)는 COUNT(customer_id)를 썼습니다.
+-- customer_id는 기본 키라 NULL이 없어 COUNT(*)와 같습니다.
 -- 예측: 200, 195, 200 / 실제: 1행 (200, 195, 200)
 SELECT COUNT(*) AS row_count,
        COUNT(grade) AS grade_count,

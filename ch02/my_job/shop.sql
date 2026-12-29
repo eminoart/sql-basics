@@ -11,7 +11,7 @@ WHERE coupon_code IS NULL
   AND order_date BETWEEN '2026-11-01' AND '2026-11-30';
 
 -- 문제 2. 11월 완료 주문. 문제 1과 견주면 쿠폰을 쓴 주문은
--- 464 - 315 = 149건이에요.
+-- 464 - 315 = 149건입니다.
 -- 예측: 464행 / 실제: 464행
 SELECT order_id, order_date, status, total_amount
 FROM orders

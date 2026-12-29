@@ -1,8 +1,8 @@
 SET NAMES utf8mb4;
 -- 5장 완성물: 테이블 잇기(INNER JOIN·LEFT JOIN), 짝 없는 행,
 -- 1:N 부풀림, 셋 이상 잇기, 다온은행 잔액 다시 구하기
--- 쿼리마다 '예측 / 실제'를 적어요. 예측은 실행 전에 적어요.
--- 한 행만 나오는 쿼리는 괄호 안에 실제 값을 적었어요.
+-- 쿼리마다 '예측 / 실제'를 적습니다. 예측은 실행 전에 적습니다.
+-- 한 행만 나오는 쿼리는 괄호 안에 실제 값을 적었습니다.
 
 USE shop;
 
@@ -14,7 +14,7 @@ SELECT COUNT(*) AS order_count
 FROM orders
 WHERE customer_id = 67;
 
--- 같은 고객의 이름·등급은 고객 표에 한 번만 적혀 있어요.
+-- 같은 고객의 이름·등급은 고객 표에 한 번만 적혀 있습니다.
 -- 예측: 1행 / 실제: 1행 (67, 김유아, VIP)
 SELECT customer_id,
        name,
@@ -29,7 +29,7 @@ WHERE customer_id = 67;
 SELECT COUNT(*) AS row_count
 FROM orders;
 
--- 주문에 고객 이름·등급을 붙여요. 앞 5행만 봐요.
+-- 주문에 고객 이름·등급을 붙입니다. 앞 5행만 봅니다.
 -- 예측: 5행 / 실제: 5행
 SELECT o.order_id,
        o.customer_id,
@@ -47,8 +47,8 @@ SELECT COUNT(*) AS row_count
 FROM orders o
 INNER JOIN customers c ON c.customer_id = o.customer_id;
 
--- 8행은 어디 갔을까요? 주문 표의 고객 번호를 큰 쪽부터 봐요.
--- 고객 표의 번호는 1~200이에요.
+-- 8행은 어디 갔을까요? 주문 표의 고객 번호를 큰 쪽부터 봅니다.
+-- 고객 표의 번호는 1~200입니다.
 -- 예측: 5행 / 실제: 5행
 SELECT customer_id,
        COUNT(*) AS order_count
@@ -59,8 +59,8 @@ LIMIT 5;
 
 -- LEFT JOIN과 짝 없는 행
 
--- 고객 표를 모두 남기고 주문을 붙여요. 짝 없는 쪽은 NULL이에요.
--- 12번은 주문 1건, 13번은 4건, 14번은 주문이 없어요.
+-- 고객 표를 모두 남기고 주문을 붙입니다. 짝 없는 쪽은 NULL입니다.
+-- 12번은 주문 1건, 13번은 4건, 14번은 주문이 없습니다.
 -- 예측: 6행 / 실제: 6행
 SELECT c.customer_id,
        c.name,
@@ -103,7 +103,7 @@ SELECT COUNT(DISTINCT o.customer_id) AS customer_count
 FROM orders o
 INNER JOIN customers c ON c.customer_id = o.customer_id;
 
--- 고객을 붙이면 완료 매출이 줄어요.
+-- 고객을 붙이면 완료 매출이 줄어듭니다.
 -- 검산: 완료 주문 1803행 → 잇기 뒤 1796행
 -- 예측: 104072200 / 실제: 1행 (1796, 103507700)
 SELECT COUNT(*) AS row_count,
@@ -122,7 +122,7 @@ LEFT JOIN customers c ON c.customer_id = o.customer_id
 WHERE c.customer_id IS NULL
   AND o.status = '완료';
 
--- 주문 표를 모두 남기면 완료 매출이 그대로예요.
+-- 주문 표를 모두 남기면 완료 매출이 그대로입니다.
 -- 예측: 1행 / 실제: 1행 (1803, 104072200)
 SELECT COUNT(*) AS row_count,
        SUM(o.total_amount) AS total_sales
@@ -138,7 +138,7 @@ SELECT COUNT(*) AS row_count
 FROM orders
 WHERE status = '완료';
 
--- 주문 10005번에 주문상품을 붙여요. 상품이 세 줄이에요.
+-- 주문 10005번에 주문상품을 붙입니다. 상품이 세 줄입니다.
 -- 예측: 1행 / 실제: 3행
 SELECT o.order_id,
        o.total_amount,
@@ -157,7 +157,7 @@ FROM orders o
 INNER JOIN order_items oi ON oi.order_id = o.order_id
 WHERE o.status = '완료';
 
--- 붙인 뒤 주문 금액을 더하면 두 배가 넘어요.
+-- 붙인 뒤 주문 금액을 더하면 두 배가 넘습니다.
 -- 예측: 104072200 / 실제: 1행 (3124, 219815200)
 SELECT COUNT(*) AS row_count,
        SUM(o.total_amount) AS total_sales
@@ -177,16 +177,16 @@ GROUP BY o.order_id, o.total_amount
 ORDER BY item_rows DESC, o.order_id
 LIMIT 5;
 
--- DISTINCT로 덮어도 맞지 않아요(4장 자주 하는 실수).
--- 금액이 같은 다른 주문까지 한 번만 더해져요.
+-- DISTINCT로 덮어도 맞지 않습니다(4장 자주 하는 실수).
+-- 금액이 같은 다른 주문까지 한 번만 더해집니다.
 -- 예측: 104072200 / 실제: 1행 (44150800)
 SELECT SUM(DISTINCT o.total_amount) AS total_sales
 FROM orders o
 INNER JOIN order_items oi ON oi.order_id = o.order_id
 WHERE o.status = '완료';
 
--- total_amount는 주문 표 한 행의 값이에요.
--- 주문상품이 필요 없으면 붙이지 않아요.
+-- total_amount는 주문 표 한 행의 값입니다.
+-- 주문상품이 필요 없으면 붙이지 않습니다.
 -- 예측: 1행 / 실제: 1행 (1803, 104072200)
 SELECT COUNT(*) AS row_count,
        SUM(total_amount) AS total_sales
@@ -195,7 +195,7 @@ WHERE status = '완료';
 
 -- 셋 이상 잇기
 
--- 주문–주문상품–상품: 상품 이름과 분류를 붙여요. 앞 5행만.
+-- 주문–주문상품–상품: 상품 이름과 분류를 붙입니다. 앞 5행만.
 -- 예측: 5행 / 실제: 5행
 SELECT o.order_id,
        p.product_name,
@@ -208,7 +208,7 @@ WHERE o.status = '완료'
 ORDER BY o.order_id, oi.order_item_id
 LIMIT 5;
 
--- 검산: 주문상품 한 줄에 상품은 하나라 행 수가 그대로예요.
+-- 검산: 주문상품 한 줄에 상품은 하나라 행 수가 그대로입니다.
 -- 주문+주문상품 3124행 → 상품까지 3124행
 -- 예측: 3124 / 실제: 1행 (3124)
 SELECT COUNT(*) AS row_count
@@ -217,7 +217,7 @@ INNER JOIN order_items oi ON oi.order_id = o.order_id
 INNER JOIN products p ON p.product_id = oi.product_id
 WHERE o.status = '완료';
 
--- 고객까지 넷을 이으면 고객 표에 없는 번호의 상품 줄이 빠져요.
+-- 고객까지 넷을 이으면 고객 표에 없는 번호의 상품 줄이 빠집니다.
 -- 검산: 3124행 → 3107행
 -- 예측: 3124 / 실제: 1행 (3107)
 SELECT COUNT(*) AS row_count
@@ -264,7 +264,7 @@ INNER JOIN accounts a ON a.customer_id = c.customer_id
 INNER JOIN transactions t ON t.account_id = a.account_id;
 
 -- 계좌마다 거래가 몇 줄인가: 고객 1~4번
--- 잔액이 거래 줄 수만큼 되풀이돼요. 0줄이면 INNER JOIN에서 빠져요.
+-- 잔액이 거래 줄 수만큼 되풀이됩니다. 0줄이면 INNER JOIN에서 빠집니다.
 -- 예측: 7행 / 실제: 7행
 SELECT a.customer_id,
        a.account_id,
@@ -284,7 +284,7 @@ FROM accounts a
 LEFT JOIN transactions t ON t.account_id = a.account_id
 WHERE t.txn_id IS NULL;
 
--- 따라 풀기 완성: 거래 표를 빼고 고객·계좌만 이어요.
+-- 따라 풀기 완성: 거래 표를 빼고 고객·계좌만 잇습니다.
 -- 예측: 286행 / 실제: 286행
 SELECT c.customer_id,
        c.name,

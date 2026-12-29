@@ -1,6 +1,6 @@
 SET NAMES utf8mb4;
 -- 8장 대조표 MySQL 쪽: 1부 쿼리 열 개 (D1~D10)
--- 새싹마켓 작은 판(data/mini/shop_mini.sql)을 넣은 곳에서 실행해요.
+-- 새싹마켓 작은 판(data/mini/shop_mini.sql)을 넣은 곳에서 실행합니다.
 -- 같은 번호의 Oracle 쪽은 dialects_oracle.sql, 표는 dialects.md.
 
 -- D1 (1장) 표 없이 계산하기
@@ -76,7 +76,7 @@ WHERE rnk = 1
 ORDER BY status;
 
 -- 덧붙임 (3장) 글자 잇기와 NULL: 등급이 NULL인 30번
--- D6은 city에 NULL이 없어 같았어요. NULL을 이으면 결과도 NULL.
+-- D6은 city에 NULL이 없어 같았습니다. NULL을 이으면 결과도 NULL.
 -- 예측: 1행 / 실제: 1행 (30, NULL)
 SELECT customer_id, CONCAT(name, '/', grade) AS label
 FROM customers

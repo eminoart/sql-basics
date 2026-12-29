@@ -1,14 +1,14 @@
 -- 12장 SQLD 실전 1회분: 결과 고르기·오류 고르기 문항 실행 파일
 -- Oracle에서 8장 준비 파일을 먼저 넣은 뒤, 틀린 문항의 ■ 표시만
--- 찾아 실행해요. 준비 파일은 FreeSQL이면 ../ch08/oracle_setup.sql,
--- dbfiddle Oracle 26ai면 ../ch08/oracle_setup_dbfiddle.sql 19칸이에요.
+-- 찾아 실행합니다. 준비 파일은 FreeSQL이면 ../ch08/oracle_setup.sql,
+-- dbfiddle Oracle 26ai면 ../ch08/oracle_setup_dbfiddle.sql 19칸입니다.
 -- 작은 표는 WITH … FROM DUAL로 문장 안에서 만들어 새 테이블이
--- 필요 없어요. 맨 끝 '표를 만드는 문항'(12-46~12-49)만 표를
--- 잠깐 만들고 지워요(FreeSQL은 로그인해야 돼요).
--- 숫자는 축소판 기준이에요(1부 내 PC 데이터와 달라요).
+-- 필요 없습니다. 맨 끝 '표를 만드는 문항'(12-46~12-49)만 표를
+-- 잠깐 만들고 지웁니다(FreeSQL은 로그인해야 됩니다).
+-- 숫자는 축소판 기준입니다(1부 내 PC 데이터와 다릅니다).
 
 -- ■ 12-05 식별자: 행 하나를 가려내는 더 줄일 수 없는 묶음
--- 묶음마다 '겹쳐서 남는 행 수'를 세요. 0이면 가려내요.
+-- 묶음마다 '겹쳐서 남는 행 수'를 셉니다. 0이면 가려냅니다.
 -- 예측: 1행 / 실제: 1행 (3, 1, 1, 1, 0, 0)
 WITH harvests (player_id, plot_no, harvest_day, crop) AS (
     SELECT 7, 1, DATE '2026-11-01', '감자' FROM DUAL UNION ALL
@@ -125,7 +125,7 @@ SELECT COUNT(NULLIF(grade, '실버')) AS not_silver,
                 THEN 1 ELSE 0 END) AS basic_count
 FROM customers;
 
--- ■ 12-18 함수: CASE는 처음 맞는 WHEN에서 멈춰요
+-- ■ 12-18 함수: CASE는 처음 맞는 WHEN에서 멈춥니다
 -- 예측: 2행 / 실제: 2행
 SELECT CASE WHEN price >= 30000 THEN '중'
             WHEN price >= 50000 THEN '고'
@@ -550,7 +550,7 @@ ORDER BY sale_day, amount DESC;
 
 -- 해설 확인: 한 줄씩 더하려면 같은 날 안의 순서(amount DESC)까지
 -- OVER의 ORDER BY에 적고 ROWS. 순서 열이 없으면 같은 날 두 행을
--- 더하는 차례가 정해지지 않아요(Oracle 문서: nondeterministic).
+-- 더하는 차례가 정해지지 않습니다(Oracle 문서: nondeterministic).
 -- 예측: 4행 / 실제: 4행
 WITH sales (sale_day, amount) AS (
     SELECT DATE '2026-11-01', 1000 FROM DUAL UNION ALL
@@ -591,7 +591,7 @@ FROM orders
 ORDER BY total_amount
 FETCH FIRST 3 ROWS WITH TIES;
 
--- (다) ROWNUM은 15,800원 조건을 통과한 행에만 매겨져요.
+-- (다) ROWNUM은 15,800원 조건을 통과한 행에만 매겨집니다.
 -- 예측: 2행 / 실제: 2행
 SELECT order_id, total_amount
 FROM (SELECT order_id, total_amount
@@ -644,7 +644,7 @@ WHERE region_level <> '구'
 START WITH parent_id IS NULL
 CONNECT BY PRIOR region_id = parent_id;
 
--- ■ 12-42 PIVOT 절과 UNPIVOT절: 남은 열이 행을 나눠요
+-- ■ 12-42 PIVOT 절과 UNPIVOT절: 남은 열이 행을 나눕니다
 -- (가)
 -- 예측: 6행 / 실제: 6행
 SELECT *
@@ -696,9 +696,9 @@ FROM DUAL;
 
 -- ============================================================
 -- 표를 만드는 문항(12-46~12-49)
--- 트랜잭션·제약조건은 표가 있어야 확인돼요. ■ 묶음마다 표를 새로
--- 만들고 끝에서 지워요. 묶음 안 문장을 위에서부터 차례로 실행해요.
--- 첫 DROP은 앞서 지우지 못한 표가 있을 때를 위한 것이에요.
+-- 트랜잭션·제약조건은 표가 있어야 확인됩니다. ■ 묶음마다 표를 새로
+-- 만들고 끝에서 지웁니다. 묶음 안 문장을 위에서부터 차례로 실행합니다.
+-- 첫 DROP은 앞서 지우지 못한 표가 있을 때를 위한 것입니다.
 -- ============================================================
 
 -- ■ 12-46 DML: MERGE

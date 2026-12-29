@@ -8,12 +8,12 @@
 -- 예측: 오류 없음 / 실제: 영향 1행
 CREATE DATABASE IF NOT EXISTS sandbox;
 
--- 이 줄 다음부터 모든 문장이 sandbox 안에서 실행돼요.
+-- 이 줄 다음부터 모든 문장이 sandbox 안에서 실행됩니다.
 -- 예측: 오류 없음 / 실제: 영향 0행
 USE sandbox;
 
--- 안전장치: 키 열을 쓰는 WHERE가 없는 UPDATE·DELETE를 막아요.
--- Workbench를 다시 열면 꺼지니 열 때마다 실행해요.
+-- 안전장치: 키 열을 쓰는 WHERE가 없는 UPDATE·DELETE를 막습니다.
+-- Workbench를 다시 열면 꺼지니 열 때마다 실행합니다.
 -- 예측: 오류 없음 / 실제: 영향 0행
 SET SQL_SAFE_UPDATES = 1;
 
@@ -24,7 +24,7 @@ SELECT DATABASE() AS db,
        @@autocommit AS autocommit;
 
 -- ■ 2절 테이블 만들기와 제약조건
--- 다온은행 계좌를 옮겨 담을 표. 규칙은 넣기 전에 걸어 둬요.
+-- 다온은행 계좌를 옮겨 담을 표. 규칙은 넣기 전에 걸어 둡니다.
 -- 예측: 오류 없음 / 실제: 영향 0행
 CREATE TABLE accounts (
   account_id    INT          NOT NULL,
@@ -35,7 +35,7 @@ CREATE TABLE accounts (
   CONSTRAINT chk_balance CHECK (balance >= 0)
 );
 
--- 해지하지 않은 계좌만 옮겨요. status를 빼면 DEFAULT '정상'이 들어가요.
+-- 해지하지 않은 계좌만 옮깁니다. status를 빼면 DEFAULT '정상'이 들어갑니다.
 -- 예측: 507행 / 실제: 영향 507행
 INSERT INTO accounts (account_id, product_type, balance)
 SELECT account_id, product_type, balance
@@ -108,7 +108,7 @@ ALTER TABLE shop_orders
   FOREIGN KEY (customer_id)
   REFERENCES shop_customers (customer_id);
 
--- 외래 키는 걸리지 않았고 주문은 그대로예요.
+-- 외래 키는 걸리지 않았고 주문은 그대로입니다.
 -- 예측: 2003 / 실제: 1행 (2003)
 SELECT COUNT(*) AS order_count
 FROM shop_orders;
@@ -123,19 +123,19 @@ WHERE c.customer_id IS NULL
 GROUP BY o.customer_id
 ORDER BY o.customer_id;
 
--- 처음부터 외래 키를 걸어 둔 표로 옮기면? 먼저 비워요.
--- (WHERE 없는 DELETE는 안전장치가 막아요. TRUNCATE는 4절에서 다시)
+-- 처음부터 외래 키를 걸어 둔 표로 옮기면? 먼저 비웁니다.
+-- (WHERE 없는 DELETE는 안전장치가 막습니다. TRUNCATE는 4절에서 다시)
 -- 예측: 오류 없음 / 실제: 영향 0행
 TRUNCATE TABLE shop_orders;
 
--- 빈 표에는 외래 키가 걸려요.
+-- 빈 표에는 외래 키가 걸립니다.
 -- 예측: 오류 없음 / 실제: 영향 0행
 ALTER TABLE shop_orders
   ADD CONSTRAINT fk_orders_customer
   FOREIGN KEY (customer_id)
   REFERENCES shop_customers (customer_id);
 
--- 같은 2,003건을 다시 옮겨요.
+-- 같은 2,003건을 다시 옮깁니다.
 -- 예측: 1995행(8건만 빠짐) / 실제: 오류 1452
 INSERT INTO shop_orders (order_id, customer_id, status, total_amount)
 SELECT order_id, customer_id, status, total_amount
@@ -146,7 +146,7 @@ FROM shop.orders;
 SELECT COUNT(*) AS order_count
 FROM shop_orders;
 
--- 처리 방법을 고르기 전에 숫자만 대 봐요(고르는 일은 업무가 정해요).
+-- 처리 방법을 고르기 전에 숫자만 대 봅니다(고르는 일은 업무가 정합니다).
 -- 전체 / 옮길 수 있음 / 걸림 / 걸리게 하는 고객 번호 수
 -- 예측: 2003, 1995, 8, 3 / 실제: 1행 (2003, 1995, 8, 3)
 SELECT COUNT(*) AS all_orders,
@@ -168,7 +168,7 @@ CREATE TABLE shop_order_items (
   CONSTRAINT uq_order_product UNIQUE (order_id, product_id)
 );
 
--- 겹치는 짝이 없으니(9장 0행) 모두 들어가요.
+-- 겹치는 짝이 없으니(9장 0행) 모두 들어갑니다.
 -- 예측: 3467행 / 실제: 영향 3467행
 INSERT INTO shop_order_items
   (order_item_id, order_id, product_id, quantity)
@@ -182,7 +182,7 @@ INSERT INTO shop_order_items
 VALUES (99001, 10002, 121, 1);
 
 -- ■ 3절 넣고, 고치고, 지우기
--- 바꾸기 전에 같은 WHERE로 먼저 봐요.
+-- 바꾸기 전에 같은 WHERE로 먼저 봅니다.
 -- 예측: 1행 / 실제: 1행 (99001, 입출금, 0, 정상)
 SELECT *
 FROM accounts
@@ -193,7 +193,7 @@ UPDATE accounts
 SET status = '휴면'
 WHERE account_id = 99001;
 
--- WHERE를 빠뜨리면 안전장치가 막아요(모든 계좌가 휴면이 될 뻔).
+-- WHERE를 빠뜨리면 안전장치가 막습니다(모든 계좌가 휴면이 될 뻔).
 -- 예측: 오류 / 실제: 오류 1175
 UPDATE accounts
 SET status = '휴면';
@@ -205,7 +205,7 @@ FROM accounts
 WHERE status = '휴면';
 
 -- 있으면 고치고 없으면 넣기(Oracle MERGE의 짝).
--- 99001은 있으니 상태만 '정상'으로, 99002는 없으니 새로 넣어요.
+-- 99001은 있으니 상태만 '정상'으로, 99002는 없으니 새로 넣습니다.
 -- 예측: 2행 / 실제: 영향 3행
 INSERT INTO accounts (account_id, product_type, status)
 VALUES (99001, '입출금', '정상'),
@@ -218,7 +218,7 @@ FROM accounts
 WHERE account_id IN (99001, 99002)
 ORDER BY account_id;
 
--- 지우기 전에도 같은 WHERE로 먼저 세어요.
+-- 지우기 전에도 같은 WHERE로 먼저 셉니다.
 -- 예측: 2 / 실제: 1행 (2)
 SELECT COUNT(*) AS target_count
 FROM accounts
@@ -241,7 +241,7 @@ FROM accounts
 WHERE account_id IN (10213, 10419)
 ORDER BY account_id;
 
--- 두 계좌 합: 이체 앞뒤로 같아야 해요.
+-- 두 계좌 합: 이체 앞뒤로 같아야 합니다.
 -- 예측: 1619300 / 실제: 1행 (1619300)
 SELECT SUM(balance) AS pair_total
 FROM accounts
@@ -274,7 +274,7 @@ SELECT SUM(balance) AS pair_total
 FROM accounts
 WHERE account_id IN (10213, 10419);
 
--- 자동 커밋이라 출금 줄은 이미 확정됐어요. 손으로 되돌려 놓아요.
+-- 자동 커밋이라 출금 줄은 이미 확정됐습니다. 손으로 되돌려 놓습니다.
 -- 예측: 1행 / 실제: 영향 1행
 UPDATE accounts
 SET balance = balance + 50000
@@ -285,7 +285,7 @@ SELECT SUM(balance) AS pair_total
 FROM accounts
 WHERE account_id IN (10213, 10419);
 
--- 이번에는 묶어요. 같은 실수를 그대로 해 봐요.
+-- 이번에는 묶습니다. 같은 실수를 그대로 해 봅니다.
 -- 예측: 오류 없음 / 실제: 영향 0행
 START TRANSACTION;
 
@@ -299,7 +299,7 @@ UPDATE accounts
 SET balance = balance - 50000
 WHERE account_id = 10419;
 
--- 묶음 안에서는 출금만 보여요.
+-- 묶음 안에서는 출금만 보입니다.
 -- 예측: 1569300 / 실제: 1행 (1569300)
 SELECT SUM(balance) AS pair_total
 FROM accounts
@@ -313,7 +313,7 @@ SELECT SUM(balance) AS pair_total
 FROM accounts
 WHERE account_id IN (10213, 10419);
 
--- 바르게 묶어서 확정해요.
+-- 바르게 묶어서 확정합니다.
 -- 예측: 오류 없음 / 실제: 영향 0행
 START TRANSACTION;
 
@@ -361,7 +361,7 @@ WHERE account_id = 10419;
 -- 예측: 오류 없음 / 실제: 영향 0행
 SAVEPOINT first_done;
 
--- 둘째 이체 20,000원(이것만 취소할 거예요)
+-- 둘째 이체 20,000원(이것만 취소할 것입니다)
 -- 예측: 1행 / 실제: 영향 1행
 UPDATE accounts
 SET balance = balance - 20000
@@ -385,7 +385,7 @@ FROM accounts
 WHERE account_id IN (10213, 10419)
 ORDER BY account_id;
 
--- DDL은 묶음을 확정해 버려요.
+-- DDL은 묶음을 확정해 버립니다.
 -- 예측: 오류 없음 / 실제: 영향 0행
 START TRANSACTION;
 
@@ -395,7 +395,7 @@ UPDATE accounts
 SET balance = balance - 30000
 WHERE account_id = 10213;
 
--- 메모 열을 더해요(ALTER는 DDL).
+-- 메모 열을 더합니다(ALTER는 DDL).
 -- 예측: 오류 없음 / 실제: 영향 0행
 ALTER TABLE accounts
   ADD COLUMN memo VARCHAR(50) NULL;
@@ -408,7 +408,7 @@ SELECT SUM(balance) AS pair_total
 FROM accounts
 WHERE account_id IN (10213, 10419);
 
--- ALTER 앞의 출금이 확정됐어요. 손으로 되돌려 놓아요.
+-- ALTER 앞의 출금이 확정됐습니다. 손으로 되돌려 놓습니다.
 -- 예측: 1행 / 실제: 영향 1행
 UPDATE accounts
 SET balance = balance + 30000
@@ -441,7 +441,7 @@ FROM shop_order_items;
 -- 예측: 오류 없음 / 실제: 영향 0행
 START TRANSACTION;
 
--- TRUNCATE는 DDL이에요(안전장치도 막지 않아요).
+-- TRUNCATE는 DDL입니다(안전장치도 막지 않습니다).
 -- 예측: 오류 없음 / 실제: 영향 0행
 TRUNCATE TABLE shop_order_items;
 
@@ -470,7 +470,7 @@ FROM shop_order_items;
 -- 예측: 6행 / 실제: 6행
 SHOW GRANTS;
 
--- 상품 종류별 잔액을 보는 쿼리를 뷰로 저장해요(6장).
+-- 상품 종류별 잔액을 보는 쿼리를 뷰로 저장합니다(6장).
 -- 예측: 오류 없음 / 실제: 영향 0행
 CREATE VIEW balance_by_type AS
 SELECT product_type,
@@ -479,11 +479,11 @@ SELECT product_type,
 FROM accounts
 GROUP BY product_type;
 
--- 뷰는 표처럼 SELECT 해요. 이체를 몇 번 했어도 합은 그대로예요.
+-- 뷰는 표처럼 SELECT 합니다. 이체를 몇 번 했어도 합은 그대로입니다.
 -- 예측: 3행 / 실제: 3행
 SELECT *
 FROM balance_by_type
 ORDER BY product_type;
 
--- 6절(Oracle에서 다른 점)은 ch11_oracle.sql에서 해요.
--- 다 했으면 ch11_cleanup.sql로 이 장에서 만든 것을 지워요.
+-- 6절(Oracle에서 다른 점)은 ch11_oracle.sql에서 합니다.
+-- 다 했으면 ch11_cleanup.sql로 이 장에서 만든 것을 지웁니다.

@@ -18,8 +18,8 @@ SELECT COUNT(*) AS account_count,
        SUM(balance) AS total_balance
 FROM accounts;
 
--- 문제 2. 금리 평균. 입출금 계좌는 금리가 NULL이에요.
--- AVG는 금리가 있는 194개로, 0으로 채우면 536개로 나눠요.
+-- 문제 2. 금리 평균. 입출금 계좌는 금리가 NULL입니다.
+-- AVG는 금리가 있는 194개로, 0으로 채우면 536개로 나눕니다.
 -- 예측: 1행 / 실제: 1행 (536, 194, 3.275258, 1.185448)
 SELECT COUNT(*) AS account_count,
        COUNT(interest_rate) AS rate_count,

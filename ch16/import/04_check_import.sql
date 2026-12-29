@@ -1,6 +1,6 @@
 SET NAMES utf8mb4;
 -- 16장 불러온 뒤 확인 쿼리 (02·03의 INSERT를 실행한 다음)
--- 기준은 CSV를 직접 센 값이에요(README '불러오기 기준 숫자').
+-- 기준은 CSV를 직접 센 값입니다(README '불러오기 기준 숫자').
 USE sandbox;
 
 -- ■ 푸른시 민원 원본형 → complaints_raw

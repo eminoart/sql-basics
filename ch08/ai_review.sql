@@ -1,6 +1,6 @@
 -- 8장 AI 검수: "이 MySQL 쿼리를 Oracle에서 돌아가게 바꿔 줘."
--- 응답 원문은 ai_response.md. 쿼리는 고치지 않고 Oracle에서 실행해요.
--- MySQL 작은 판 결과(30번 미정부터 31번 골드까지 7행)와 대 봐요.
+-- 응답 원문은 ai_response.md. 쿼리는 고치지 않고 Oracle에서 실행합니다.
+-- MySQL 작은 판 결과(30번 미정부터 31번 골드까지 7행)와 대 봅니다.
 
 -- OpenAI gpt-6.2-sol 응답 그대로
 -- 예측: 7행 / 실제: 7행
@@ -38,7 +38,7 @@ FROM (
 )
 WHERE ROWNUM <= 7;
 
--- 검산: NULLS FIRST 없이 이름만 바꾸면 30번이 빠지고 51번이 들어와요.
+-- 검산: NULLS FIRST 없이 이름만 바꾸면 30번이 빠지고 51번이 들어옵니다.
 -- 예측: 7행 / 실제: 7행
 SELECT customer_id,
        name,

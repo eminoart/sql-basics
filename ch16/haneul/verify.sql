@@ -25,7 +25,7 @@ GROUP BY status
 ORDER BY status;
 
 -- ③ 경계값: 처리 기간을 날짜 차(DATEDIFF)로 잴지, 24시간 단위
---    (TIMESTAMPDIFF)로 잴지에 따라 평균이 하루 가까이 달라요
+--    (TIMESTAMPDIFF)로 잴지에 따라 평균이 하루 가까이 다릅니다
 -- 예측: 1행 (6.1, 5.1) / 실제: 1행 (6.1, 5.1)
 SELECT ROUND(AVG(DATEDIFF(processed_date, received_at)), 1)
          AS by_date,
@@ -34,20 +34,20 @@ SELECT ROUND(AVG(DATEDIFF(processed_date, received_at)), 1)
 FROM complaints
 WHERE TRIM(processed_date) <> '';
 
--- ③ 경계값: 접수한 날 처리한 민원(0일)도 평균에 들어가요
+-- ③ 경계값: 접수한 날 처리한 민원(0일)도 평균에 들어갑니다
 -- 예측: 1행 (209) / 실제: 1행 (209)
 SELECT COUNT(*) AS same_day
 FROM complaints
 WHERE TRIM(processed_date) <> ''
   AND DATEDIFF(processed_date, received_at) = 0;
 
--- ④ NULL: 처리일 IS NULL만 보면 빈 문자열 38건이 처리된 것처럼 남아요
+-- ④ NULL: 처리일 IS NULL만 보면 빈 문자열 38건이 처리된 것처럼 남습니다
 -- 예측: 1행 (183, 38) / 실제: 1행 (183, 38)
 SELECT SUM(processed_date IS NULL) AS null_date,
        SUM(processed_date = '') AS empty_date
 FROM complaints;
 
--- ④ NULL: 지역(region_id)이 NULL인 민원. INNER JOIN이면 빠져요
+-- ④ NULL: 지역(region_id)이 NULL인 민원. INNER JOIN이면 빠집니다
 -- 예측: 1행 (269, 2131) / 실제: 1행 (269, 2131)
 SELECT SUM(c.region_id IS NULL) AS no_region,
        COUNT(r.region_id) AS joined_rows

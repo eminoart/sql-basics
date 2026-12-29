@@ -3,9 +3,9 @@ SET NAMES utf8mb4;
 USE bank;
 
 -- 문제 1. 금리가 없는(NULL) 입출금 계좌를 '해당 없음'으로 보이기
--- 0으로 채우면 '금리 0%'라는 다른 뜻이 돼요(4장 평균에서 다시 봐요).
--- Oracle NVL(interest_rate, '해당 없음')은 숫자·글자라 오류예요
--- (ORA-01722). Oracle에선 TO_CHAR(interest_rate)로 감싸요(8장).
+-- 0으로 채우면 '금리 0%'라는 다른 뜻이 됩니다(4장 평균에서 다시 봅니다).
+-- Oracle NVL(interest_rate, '해당 없음')은 숫자·글자라 오류입니다
+-- (ORA-01722). Oracle에선 TO_CHAR(interest_rate)로 감쌉니다(8장).
 -- 예측: 536행 / 실제: 536행
 SELECT product_type,
        interest_rate,

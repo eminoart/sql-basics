@@ -1,18 +1,18 @@
 SET NAMES utf8mb4;
--- 15장 검증 다섯 가지: AI가 준 쿠폰 매출 쿼리를 대 봐요.
--- 순서는 7장 '1부를 마치며'와 같아요(행 수 · 기준 숫자 · 경계값 ·
--- NULL · 중복). 데이터는 읽기만 해요.
+-- 15장 검증 다섯 가지: AI가 준 쿠폰 매출 쿼리를 대 봅니다.
+-- 순서는 7장 '1부를 마치며'와 같습니다(행 수 · 기준 숫자 · 경계값 ·
+-- NULL · 중복). 데이터는 읽기만 합니다.
 USE shop;
 
 -- ■ 1. 행 수: AI 쿼리가 몇 건을 더했나
--- 1a. AI 조건(쿠폰을 썼다)으로 센 주문 수. 상태 조건이 없어요.
+-- 1a. AI 조건(쿠폰을 썼다)으로 센 주문 수. 상태 조건이 없습니다.
 -- 예측: 539(완료한 쿠폰 주문) / 실제: 1행 (588)
 SELECT COUNT(*) AS ai_orders
 FROM orders
 WHERE coupon_code IS NOT NULL
   AND coupon_code <> '';
 
--- 1b. 그 588건을 상태별로 나눠 봐요.
+-- 1b. 그 588건을 상태별로 나눠 봅니다.
 -- 예측: 3행 / 실제: 3행
 SELECT status,
        COUNT(*) AS orders,
@@ -53,7 +53,7 @@ FROM orders
 WHERE status = '완료';
 
 -- ■ 3. 경계값: 기간 끝에 걸린 주문이 들어갔나
--- 3a. 질문에 기간이 없으니 전체 기간이 다 들어갔는지 봐요.
+-- 3a. 질문에 기간이 없으니 전체 기간이 다 들어갔는지 봅니다.
 -- 예측: 1행 / 실제: 1행 (2026-07-01, 2026-11-30)
 SELECT MIN(order_date) AS first_day,
        MAX(order_date) AS last_day
@@ -67,7 +67,7 @@ FROM orders
 WHERE coupon_code IS NOT NULL;
 
 -- ■ 4. NULL: 쿠폰을 안 쓴 주문은 무엇으로 들어 있나
--- NULL 수와 빈 문자열('') 수를 따로 세요. 금액 NULL도 봐요.
+-- NULL 수와 빈 문자열('') 수를 따로 셉니다. 금액 NULL도 봅니다.
 -- 예측: 1행 / 실제: 1행 (1415, 0, 0, 0)
 SELECT COUNT(*) - COUNT(coupon_code) AS null_coupon,
        SUM(CASE WHEN coupon_code = ''
@@ -78,14 +78,14 @@ SELECT COUNT(*) - COUNT(coupon_code) AS null_coupon,
 FROM orders;
 
 -- ■ 5. 중복: 같은 주문이 두 번 더해지지 않나
--- 5a. AI 쿼리는 orders만 써요. 주문 하나가 한 행이에요.
+-- 5a. AI 쿼리는 orders만 씁니다. 주문 하나가 한 행입니다.
 -- 예측: 1행 (588, 588) / 실제: 1행 (588, 588)
 SELECT COUNT(*) AS rows_counted,
        COUNT(DISTINCT order_id) AS orders
 FROM orders
 WHERE coupon_code IS NOT NULL;
 
--- 5b. 주문상품과 이었다면: 주문 금액이 상품 줄 수만큼 더해져요.
+-- 5b. 주문상품과 이었다면: 주문 금액이 상품 줄 수만큼 더해집니다.
 -- 예측: 1행 / 실제: 1행 (1029, 588, 75447500, 34544000)
 SELECT COUNT(*) AS joined_rows,
        COUNT(DISTINCT o.order_id) AS orders,

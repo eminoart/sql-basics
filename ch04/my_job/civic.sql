@@ -11,7 +11,7 @@ FROM complaints
 GROUP BY status
 ORDER BY status;
 
--- 문제 2. 연도별 인구 합계. 한 해에 동 24곳씩이에요.
+-- 문제 2. 연도별 인구 합계. 한 해에 동 24곳씩입니다.
 -- 예측: 5행 / 실제: 5행
 SELECT year,
        COUNT(*) AS region_count,

@@ -1,9 +1,9 @@
 SET NAMES utf8mb4;
--- 15장 세린의 한 줄 질문에 Google Gemini가 준 쿼리예요.
+-- 15장 세린의 한 줄 질문에 Google Gemini가 준 쿼리입니다.
 -- 요청: prompts/serin-coupon-prompt.txt
 -- 응답 원문: ai_response.md (모델 gemini-3.8-flash, 2026-12-11)
--- 쿼리는 받은 글자 그대로 옮겼어요(줄 끝 공백도 그대로).
--- 고친 쿼리는 fixed.sql에 따로 있어요.
+-- 쿼리는 받은 글자 그대로 옮겼습니다(줄 끝 공백도 그대로).
+-- 고친 쿼리는 fixed.sql에 따로 있습니다.
 USE shop;
 
 -- 응답 1. 쿠폰 적용 주문의 전체 매출 합계
@@ -16,7 +16,7 @@ FROM
 WHERE 
     coupon_code IS NOT NULL 
     AND coupon_code != ''
-    -- 취소/환불 주문 제외 (상태값은 실제 사용하는 코드에 맞게 수정하세요)
+    -- 취소/환불 주문 제외 (상태값은 실제 사용하는 코드에 맞게 수정합니다)
     AND status NOT IN ('CANCELLED', 'REFUNDED');
 
 -- 응답 2. 쿠폰 코드별 매출 집계

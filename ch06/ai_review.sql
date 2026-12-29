@@ -3,9 +3,9 @@ SET NAMES utf8mb4;
 -- 테이블: regions(region_id, region_name, region_level, parent_id),
 -- complaints(complaint_id, received_at, type_id, region_id, address,
 -- channel, status, processed_date)
--- AI 쿼리는 받은 그대로예요(빈 줄의 끝 공백만 지움). 두 모델 모두
--- WITH RECURSIVE로 시 아래 지역을 모았어요. 자기 자신을 부르는 WITH는
--- 10장에서 배워요. 여기서는 결과와 안쪽 조건만 확인해요.
+-- AI 쿼리는 받은 그대로입니다(빈 줄의 끝 공백만 지움). 두 모델 모두
+-- WITH RECURSIVE로 시 아래 지역을 모았습니다. 자기 자신을 부르는 WITH는
+-- 10장에서 배웁니다. 여기서는 결과와 안쪽 조건만 확인합니다.
 USE civic;
 
 -- OpenAI gpt-6.2-sol 응답(2026-12-10, 원문). PostgreSQL 기준이라 함.
@@ -64,7 +64,7 @@ WHERE d.region_level = '동'
 ORDER BY d.region_name, d.region_id;
 
 -- Gemini gemini-3.8-flash 응답(2026-12-10, 원문 그대로)
--- 연도 조건이 없어요: 어느 해든 11월이면 걸러요.
+-- 연도 조건이 없어요: 어느 해든 11월이면 거릅니다.
 -- 예측: 15행 / 실제: 15행
 WITH RECURSIVE city_regions AS (
     -- 1. '푸른시'의 기본 정보 조회
@@ -98,8 +98,8 @@ WHERE NOT EXISTS (
       -- AND EXTRACT(YEAR FROM c.received_at) = 2023
 );
 
--- 안쪽만 떼어 보기: 바깥과 잇는 줄을 빼면 방문 민원 있는 동이 보여요.
--- 동 9곳 + NULL 한 줄 = 10행. 동 24곳 - 9곳 = 15곳이 답이에요.
+-- 안쪽만 떼어 보기: 바깥과 잇는 줄을 빼면 방문 민원 있는 동이 보입니다.
+-- 동 9곳 + NULL 한 줄 = 10행. 동 24곳 - 9곳 = 15곳이 답입니다.
 -- 예측: 10행 / 실제: 10행
 SELECT DISTINCT c.region_id
 FROM complaints c
@@ -107,7 +107,7 @@ WHERE c.channel = '방문'
   AND EXTRACT(MONTH FROM c.received_at) = 11
 ORDER BY c.region_id;
 
--- 연도 없는 11월 조건: 이 데이터는 2026년 1~11월뿐이라 결과가 같아요.
+-- 연도 없는 11월 조건: 이 데이터는 2026년 1~11월뿐이라 결과가 같습니다.
 -- 예측: 1행 / 실제: 1행 (2026-01-01 07:14:36, 2026-11-30 22:53:26)
 SELECT MIN(received_at) AS first_at,
        MAX(received_at) AS last_at
@@ -129,8 +129,8 @@ FROM regions
 GROUP BY region_level
 ORDER BY region_count;
 
--- 재귀 없이: 시가 하나뿐이라 동은 region_level로 바로 골라요.
--- ch06.sql 여는 장면 고치기(NOT EXISTS)와 같아요. AI 답과 대 봐요.
+-- 재귀 없이: 시가 하나뿐이라 동은 region_level로 바로 고릅니다.
+-- ch06.sql 여는 장면 고치기(NOT EXISTS)와 같습니다. AI 답과 대 봅니다.
 -- 예측: 15행 / 실제: 15행
 SELECT r.region_id,
        r.region_name
@@ -146,7 +146,7 @@ WHERE r.region_level = '동'
   );
 
 -- Gemini가 덧붙인 "시 바로 아래 동" 판(원문 그대로). 이 데이터는
--- 시 → 구 → 동이라 시 바로 아래에는 동이 없어 0행이에요.
+-- 시 → 구 → 동이라 시 바로 아래에는 동이 없어 0행입니다.
 -- 예측: 15행 / 실제: 0행
 SELECT d.region_id, d.region_name
 FROM regions d

@@ -1,8 +1,8 @@
 SET NAMES utf8mb4;
 -- 14장 완성물: 유형별 세트 12문제, 한 단계 위 4문제, 모의 코테 5문제
--- 문제지는 problems.md(유형별·한 단계 위)와 mock.md(모의 코테)예요.
+-- 문제지는 problems.md(유형별·한 단계 위)와 mock.md(모의 코테)입니다.
 -- 문제마다 '먼저 떠올릴 것' 한 줄 → 행 수 먼저 → 풀이 → (시간이
--- 남으면) 더 볼 검산. '채점'은 이 책의 채점기(test/grade.py) 결과예요.
+-- 남으면) 더 볼 검산. '채점'은 이 책의 채점기(test/grade.py) 결과입니다.
 
 -- ■■ 유형별 세트: 여섯 카테고리 × 2
 
@@ -43,7 +43,7 @@ WHERE order_date = '2026-11-11'
 GROUP BY coupon_code
 ORDER BY coupon_code;
 
--- 제출 1: <>만 쓰면 쿠폰이 NULL인 주문도 빠져요(2장)
+-- 제출 1: <>만 쓰면 쿠폰이 NULL인 주문도 빠집니다(2장)
 -- 채점: 틀렸습니다 (행 수)
 -- 예측: 28행 / 실제: 1행
 SELECT order_id, customer_id, coupon_code, total_amount
@@ -78,7 +78,7 @@ GROUP BY amount
 ORDER BY amount DESC
 LIMIT 1;
 
--- 제출 1: 정렬해 한 행만 자르면 같은 금액인 결제가 빠져요
+-- 제출 1: 정렬해 한 행만 자르면 같은 금액인 결제가 빠집니다
 -- 채점: 틀렸습니다 (행 수)
 -- 예측: 2행 / 실제: 1행
 SELECT purchase_id, player_id, item_id, amount
@@ -128,7 +128,7 @@ SELECT MIN(birth_year) AS first_year,
        MAX(birth_year) AS last_year
 FROM customers;
 
--- 풀이: TRUNCATE(…, -1)은 일의 자리를 버려요(3장)
+-- 풀이: TRUNCATE(…, -1)은 일의 자리를 버립니다(3장)
 -- 채점: 통과
 -- 예측: 6행 / 실제: 6행
 SELECT TRUNCATE(birth_year, -1) AS birth_decade,
@@ -421,7 +421,7 @@ GROUP BY order_count
 ORDER BY order_count DESC
 LIMIT 5;
 
--- 제출 1: 정렬해 5행에서 자름 — 3위 동점 다섯 명 가운데 둘이 잘려요
+-- 제출 1: 정렬해 5행에서 자름 — 3위 동점 다섯 명 가운데 둘이 잘립니다
 -- 채점: 틀렸습니다 (행 수)
 -- 예측: 7행 / 실제: 5행
 SELECT RANK() OVER (ORDER BY COUNT(*) DESC) AS order_rank,
@@ -458,7 +458,7 @@ WHERE order_rank <= 5
 ORDER BY order_rank, customer_id;
 
 -- 제출 3: RANK로 매기고 바깥에서 5위까지(윈도우 함수는 WHERE에
--- 바로 못 써서 인라인 뷰로 감싸요, 7장)
+-- 바로 못 써서 인라인 뷰로 감쌉니다, 7장)
 -- 채점: 통과
 -- 예측: 7행 / 실제: 7행
 SELECT order_rank, customer_id, name, order_count
@@ -491,7 +491,7 @@ WITH RECURSIVE nums (n) AS (
 SELECT n
 FROM nums;
 
--- 제출 1: 민원만 묶으면 민원이 있는 시간만 나와요
+-- 제출 1: 민원만 묶으면 민원이 있는 시간만 나옵니다
 -- 채점: 틀렸습니다 (행 수)
 -- 예측: 24행 / 실제: 15행
 SELECT HOUR(received_at) AS received_hour,
@@ -503,7 +503,7 @@ WHERE type_id = 3
 GROUP BY received_hour
 ORDER BY received_hour;
 
--- 제출 2: 숫자 줄에 붙였는데 COUNT(*) — 빈 시간도 1로 세요
+-- 제출 2: 숫자 줄에 붙였는데 COUNT(*) — 빈 시간도 1로 셉니다
 -- 채점: 틀렸습니다 (값)
 -- 예측: 24행 / 실제: 24행
 WITH RECURSIVE nums (n) AS (
@@ -572,7 +572,7 @@ FROM (
 ) days;
 
 -- 제출 1: 접속 행마다 순번을 매김 — 같은 날 두 번이면 순번만 늘어
--- 떨어진 날끼리 같은 묶음이 돼요
+-- 떨어진 날끼리 같은 묶음이 됩니다
 -- 채점: 틀렸습니다 (행 수)
 -- 예측: 24행 / 실제: 41행
 WITH grouped AS (
@@ -631,7 +631,7 @@ HAVING MAX(s.streak_days) >= 7
 ORDER BY longest_days DESC, s.player_id;
 
 -- 검산(남은 시간에): 7일 이상 이어진 묶음 수와 플레이어 수
--- 한 사람이 7일 이상 묶음을 둘 가진 경우가 있어요
+-- 한 사람이 7일 이상 묶음을 둘 가진 경우가 있습니다
 -- 예측: 1행 / 실제: 1행 (25, 24)
 WITH login_days AS (
     SELECT DISTINCT player_id, DATE(login_at) AS login_date
@@ -794,7 +794,7 @@ ORDER BY n.player_id;
 -- 풀이 핵심: COUNT(주문 번호), 금액 합은 IFNULL(…, 0)
 USE shop;
 
--- 검산 1(행 수): 11월은 30일 → 30행. 쿼리 없이 끝나요.
+-- 검산 1(행 수): 11월은 30일 → 30행. 쿼리 없이 끝납니다.
 
 -- 풀이: 금액 합이 NULL인 날은 0으로(3장 IFNULL)
 -- 채점: 통과

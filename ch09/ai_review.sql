@@ -3,8 +3,8 @@ SET NAMES utf8mb4;
 -- 테이블: order_sheet(order_id, order_date, status, customer_id,
 -- customer_name, grade, product_id, product_name, category, price,
 -- quantity, unit_price)
--- 두 모델 모두 쿼리 없이 표 넷을 냈어요(원문은 ai_response.md).
--- 표를 만들지 않고(11장) SELECT DISTINCT로 AI 설계를 흉내 내요.
+-- 두 모델 모두 쿼리 없이 표 넷을 냈습니다(원문은 ai_response.md).
+-- 표를 만들지 않고(11장) SELECT DISTINCT로 AI 설계를 흉내 냅니다.
 USE shop;
 
 -- 1. AI가 정한 주문상품 키 (order_id, product_id)가 겹치는 짝
@@ -75,7 +75,7 @@ SELECT (SELECT COUNT(*) FROM ai_orders) AS order_rows,
        (SELECT COUNT(*) FROM ai_products) AS product_rows,
        (SELECT COUNT(*) FROM ai_order_items) AS item_rows;
 
--- 3. 네 표를 다시 이어요. 나누기 전과 행 수·합이 같나요?
+-- 3. 네 표를 다시 잇습니다. 나누기 전과 행 수·합이 같나요?
 -- 예측: 1행 / 실제: 1행 (3467, 114090300)
 WITH order_sheet AS (
     SELECT o.order_id,
@@ -162,7 +162,7 @@ WHERE NOT EXISTS (
     WHERE ac.customer_id = c.customer_id
 );
 
--- 6. AI는 price(지금 값)와 unit_price(주문 당시 값)를 따로 뒀어요.
+-- 6. AI는 price(지금 값)와 unit_price(주문 당시 값)를 따로 뒀습니다.
 -- 이 데이터에서 두 값이 다른 줄은?
 -- 예측: 여러 줄 / 실제: 1행 (0)
 WITH order_sheet AS (
